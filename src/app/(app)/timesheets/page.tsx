@@ -1,6 +1,6 @@
 import { requireScope } from "@/lib/tenant";
 import { isAdmin } from "@/lib/roles";
-import { opsWhere } from "@/lib/scope";
+import { opsWhere, visibleBranchWhere } from "@/lib/scope";
 import { prisma } from "@/lib/prisma";
 import { fmtDate, fmtTime, initials } from "@/lib/format";
 import { kmOf, netHoursOf } from "@/lib/payroll";
@@ -39,12 +39,13 @@ export default async function TimesheetsPage({
     month?: string;
     client?: string;
     staff?: string;
+    branch?: string;
   }>;
 }) {
   const { tenant, scope, session } = await requireScope();
   // Changing the rota changes what is paid, so it is admin level only.
   const adminLevel = isAdmin(session.role);
-  const { q, from, to, month, client, staff } = await searchParams;
+  const { q, from, to, month, client, staff, branch } = await searchParams;
   const query = (q ?? "").trim().toLowerCase();
 
   // Date window: a chosen month takes precedence, else the from/to range.
@@ -95,6 +96,7 @@ export default async function TimesheetsPage({
       ...opsWhere(scope),
       ...(client ? { clientId: client } : {}),
       ...(staff ? { staffId: staff } : {}),
+      ...(branch ? { branchId: branch } : {}),
       // The date window filters the HISTORY. Anything still awaiting approval
       // comes through regardless: a shift from six weeks ago that nobody has
       // signed off is the single most important row on this page, and the
@@ -208,10 +210,10 @@ export default async function TimesheetsPage({
       label: d.toLocaleDateString("en-AU", { month: "long", year: "numeric" }),
     };
   });
-  const hasFilter = !!(query || from || to || month || client || staff);
+  const hasFilter = !!(query || from || to || month || client || staff || branch);
 
   // Dropdown options for the participant / worker filters.
-  const [clientOptions, staffOptions] = await Promise.all([
+  const [clientOptions, staffOptions, branchOptions] = await Promise.all([
     prisma.client.findMany({
       where: { tenantId: tenant.id, ...opsWhere(scope) },
       select: { id: true, firstName: true, lastName: true },
@@ -221,6 +223,13 @@ export default async function TimesheetsPage({
       where: { tenantId: tenant.id, ...opsWhere(scope) },
       select: { id: true, firstName: true, lastName: true },
       orderBy: [{ firstName: "asc" }, { lastName: "asc" }],
+    }),
+    // Only the branches this account is allowed to look at, so the dropdown
+    // can never offer a branch whose shifts would then come back empty.
+    prisma.branch.findMany({
+      where: { tenantId: tenant.id, ...visibleBranchWhere(scope) },
+      select: { id: true, name: true, state: true },
+      orderBy: { name: "asc" },
     }),
   ]);
 
@@ -278,6 +287,7 @@ export default async function TimesheetsPage({
   if (from) notesParams.set("from", from);
   if (to) notesParams.set("to", to);
   if (query) notesParams.set("q", query);
+  if (branch) notesParams.set("branch", branch);
   const notesQs = notesParams.toString() ? `?${notesParams}` : "";
   // print=1 opens the print dialog with the on-screen version, for anyone who
   // wants to read it first. The download needs no printer at all.
@@ -396,6 +406,26 @@ export default async function TimesheetsPage({
             ))}
           </select>
         </div>
+        {/* Only worth showing to someone who can see more than one branch.
+            A Perth-only account would get a dropdown with one entry. */}
+        {branchOptions.length > 1 && (
+          <div>
+            <label className="block text-xs font-medium text-slate-500">Branch</label>
+            <select
+              name="branch"
+              defaultValue={branch ?? ""}
+              className="mt-1 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
+            >
+              <option value="">All branches</option>
+              {branchOptions.map((b) => (
+                <option key={b.id} value={b.id}>
+                  {b.name}
+                  {b.state ? ` (${b.state})` : ""}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
         <div>
           <label className="block text-xs font-medium text-slate-500">Worker</label>
           <select

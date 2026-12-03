@@ -19,6 +19,7 @@ export type NotesFilters = {
   month?: string;
   client?: string;
   staff?: string;
+  branch?: string;
 };
 
 export type NoteRow = {
@@ -85,6 +86,9 @@ export async function loadShiftNotes(
         status: "COMPLETED",
         ...(f.client ? { clientId: f.client } : {}),
         ...(f.staff ? { staffId: f.staff } : {}),
+        // The screen and this document must never disagree: a filtered
+        // timesheet that downloads as every branch is worse than no filter.
+        ...(f.branch ? { branchId: f.branch } : {}),
         ...(start || end
           ? {
               start: {

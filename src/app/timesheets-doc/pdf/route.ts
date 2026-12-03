@@ -26,6 +26,7 @@ export async function GET(req: NextRequest) {
     month: p.get("month") ?? undefined,
     client: p.get("client") ?? undefined,
     staff: p.get("staff") ?? undefined,
+    branch: p.get("branch") ?? undefined,
   });
 
   const mode = p.get("mode") === "hours" ? "hours" : "notes";

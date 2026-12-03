@@ -26,6 +26,7 @@ export default async function TimesheetNotesDoc({
     month?: string;
     client?: string;
     staff?: string;
+    branch?: string;
     print?: string;
   }>;
 }) {
@@ -35,11 +36,11 @@ export default async function TimesheetNotesDoc({
   const { tenant, session } = ctx;
   if (!isManager(session.role)) redirect("/dashboard");
 
-  const { q, from, to, month, client, staff, print } = await searchParams;
+  const { q, from, to, month, client, staff, branch, print } = await searchParams;
 
   // Same filters, straight to the PDF writer.
   const dl = new URLSearchParams();
-  for (const [k, v] of Object.entries({ q, from, to, month, client, staff })) {
+  for (const [k, v] of Object.entries({ q, from, to, month, client, staff, branch })) {
     if (v) dl.set(k, v);
   }
   const downloadQs = dl.toString() ? `?${dl}` : "";
@@ -66,6 +67,7 @@ export default async function TimesheetNotesDoc({
       status: "COMPLETED",
       ...(client ? { clientId: client } : {}),
       ...(staff ? { staffId: staff } : {}),
+      ...(branch ? { branchId: branch } : {}),
       ...(start || end
         ? {
             start: {
