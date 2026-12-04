@@ -966,6 +966,7 @@ model Staff {
   payrollLines   PayrollLine[]
   dutyAttendance DutyAttendee[]
   qrScans        QrScan[]
+  phonePings     PhonePing[]
 
   @@index([tenantId])
   @@index([branchId])
@@ -1078,6 +1079,7 @@ model Shift {
   transports    Transport[]
   clockAttempts ClockAttempt[]
   qrScans       QrScan[]
+  phonePings    PhonePing[]
 
   // Publish / acceptance lifecycle.
   // publishState ∈ DRAFT | PUBLISHED | ACCEPTED | REJECTED
@@ -1411,6 +1413,40 @@ model QrScan {
   @@index([tenantId, scannedAt])
   @@index([clientId, scannedAt])
   @@index([staffId, scannedAt])
+}
+
+/// A position fix from a worker's phone during a shift window.
+///
+/// The app already pings the phone's location from 10 minutes before an
+/// accepted shift to 30 minutes after, and the signed worker terms disclose
+/// exactly this ("your device's location around shift times, only around a
+/// shift you accepted"). What changed is that we now KEEP the fixes instead
+/// of overwriting the last one, so the office can confirm a worker was at the
+/// participant's address while a shift ran - the honest answer to "did the
+/// work actually happen", especially when a shift's times were typed in by
+/// hand rather than clocked.
+///
+/// Not covert and not wider than the terms: only inside an accepted shift's
+/// window, only while the worker app is open, never outside a shift.
+model PhonePing {
+  id       String  @id @default(cuid())
+  tenantId String
+  staffId  String
+  staff    Staff   @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  shiftId  String?
+  shift    Shift?  @relation(fields: [shiftId], references: [id], onDelete: SetNull)
+  clientId String?
+
+  lat       Float
+  lng       Float
+  /// Metres from the participant's registered address, when both are known.
+  distanceM Float?
+
+  at DateTime @default(now())
+
+  @@index([tenantId, at])
+  @@index([staffId, at])
+  @@index([shiftId])
 }
 
 /// One GPS sample along a transport trip (builds the route polyline).

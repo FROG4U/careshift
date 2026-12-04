@@ -768,10 +768,79 @@ export async function pingLocation(lat: number, lng: number) {
   const session = await getSession();
   if (!session?.staffId) return;
   if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+  const now = new Date();
   await prisma.staff.update({
     where: { id: session.staffId },
-    data: { lastLat: lat, lastLng: lng, lastSeenAt: new Date() },
+    data: { lastLat: lat, lastLng: lng, lastSeenAt: now },
   });
+
+  // Keep the fix, not just the latest one. The worker app only calls this
+  // inside an accepted shift's window (10 min before to 30 min after - see
+  // the layout's liveShiftCount), which is exactly what the signed terms
+  // disclose. Storing the history lets the office confirm the phone was at
+  // the participant's address while the shift ran, which is the honest check
+  // on a shift whose times were typed in rather than clocked.
+  try {
+    // Which accepted shift's window are we in? If two overlap, the nearest.
+    const live = await prisma.shift.findMany({
+      where: {
+        tenantId: session.tenantId,
+        staffId: session.staffId,
+        publishState: "ACCEPTED",
+        status: { not: "COMPLETED" },
+        start: { lte: new Date(now.getTime() + 10 * 60_000) },
+        end: { gte: new Date(now.getTime() - 30 * 60_000) },
+      },
+      select: {
+        id: true,
+        start: true,
+        clientId: true,
+        client: { select: { lat: true, lng: true } },
+      },
+      orderBy: { start: "asc" },
+    });
+    const shift =
+      live.sort(
+        (a, b) =>
+          Math.abs(a.start.getTime() - now.getTime()) -
+          Math.abs(b.start.getTime() - now.getTime()),
+      )[0] ?? null;
+
+    // Don't flood the table: a stationary phone pings every 90s, so collapse
+    // fixes that haven't moved much and are close together in time.
+    const last = await prisma.phonePing.findFirst({
+      where: { staffId: session.staffId },
+      orderBy: { at: "desc" },
+      select: { at: true, lat: true, lng: true },
+    });
+    if (last && now.getTime() - last.at.getTime() < 4 * 60_000) {
+      const moved = distanceMetres(lat, lng, last.lat, last.lng);
+      if (moved < 25) return; // same spot, moments apart - one fix is enough
+    }
+
+    const cLat = shift?.client?.lat ?? null;
+    const cLng = shift?.client?.lng ?? null;
+    const distanceM =
+      cLat != null && cLng != null
+        ? Math.round(distanceMetres(lat, lng, cLat, cLng))
+        : null;
+
+    await prisma.phonePing.create({
+      data: {
+        tenantId: session.tenantId,
+        staffId: session.staffId,
+        shiftId: shift?.id ?? null,
+        clientId: shift?.clientId ?? null,
+        lat,
+        lng,
+        distanceM,
+        at: now,
+      },
+    });
+  } catch {
+    // The live-view update above already succeeded; a failed history write
+    // must never break the worker's app.
+  }
 }
 
 /**
