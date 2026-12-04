@@ -72,6 +72,33 @@ function Key({ children }: { children: React.ReactNode }) {
   );
 }
 
+/**
+ * A worked example - a real tap-by-tap, or a sample of what good looks like.
+ * People copy a concrete example far more reliably than they follow a rule, so
+ * the guide leads with these for the things a worker actually has to do.
+ */
+function Example({ label, children }: { label?: string; children: React.ReactNode }) {
+  return (
+    <div className="rounded-xl border-l-4 border-[var(--brand)] bg-slate-50 px-3.5 py-2.5">
+      <p className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-500">
+        <span className="material-symbols-rounded text-[15px]">lightbulb</span>
+        {label ?? "For example"}
+      </p>
+      <div className="space-y-1.5 text-sm text-slate-800">{children}</div>
+    </div>
+  );
+}
+
+/** A sample of worker-written text - shown in quotes so it reads as a sample,
+ *  not an instruction. */
+function Sample({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="rounded-lg bg-white px-3 py-2 text-sm italic text-slate-700 shadow-sm ring-1 ring-slate-200">
+      &ldquo;{children}&rdquo;
+    </p>
+  );
+}
+
 export function GuideContent({ s }: { s: GuideSettings }) {
   return (
     <div className="space-y-4">
@@ -91,14 +118,39 @@ export function GuideContent({ s }: { s: GuideSettings }) {
           work? The app asks why and where you are. Pick the reason, type the
           place, and it will clock you in.
         </Key>
+        <Example label="Starting away from home">
+          <p>
+            You&apos;re meeting Hannu at his day program, not his house. Tap{" "}
+            <strong>Clock in</strong>. It says you&apos;re too far, so it asks
+            why.
+          </p>
+          <p>
+            Pick <em>&ldquo;Meeting the participant elsewhere&rdquo;</em>, type{" "}
+            <em>&ldquo;Day program, Cannington&rdquo;</em>, tap Clock in. Done -
+            you&apos;re on shift, and the office can see exactly where and why.
+          </p>
+        </Example>
         <p className="text-slate-500">
           Neither is a black mark. Your answer and your location are saved with
           the shift so the office can see what happened, which is what protects
           you if anyone asks later.
         </p>
+        <p className="font-semibold text-slate-900">No signal at the door?</p>
         <p>
-          If the app won&apos;t clock you in, call the office straight away.
-          They can clock you in from their end, and every failed try is
+          Some homes have no phone signal. Every participant has a{" "}
+          <strong>clock-in card</strong> on the wall - the office gives it to
+          you. Tap <strong>Scan the card at the door</strong>, hold the phone
+          about 20&nbsp;cm from the card until it beeps, and you&apos;re clocked
+          in. Scan the same card again at the end to clock out.
+        </p>
+        <Key>
+          The card works with <strong>no signal at all</strong>. The scan is
+          saved on your phone and sent to the office the moment you&apos;re back
+          in coverage - you don&apos;t have to do anything.
+        </Key>
+        <p>
+          If nothing works - no signal and no card - call the office straight
+          away. They can clock you in from their end, and every failed try is
           recorded, so there&apos;s proof you were trying.
         </p>
         <p className="text-slate-500">
@@ -146,6 +198,19 @@ export function GuideContent({ s }: { s: GuideSettings }) {
           Every shift needs notes. Write them at clock-out, or afterwards from{" "}
           <strong>Completed Shifts</strong>.
         </p>
+        <Example label="What a good note looks like">
+          <p>Say what you did, how they were, and anything the next person needs:</p>
+          <Sample>
+            Supported Hannu with breakfast and a shower. Good mood today, ate
+            well. Walked to the shops together, he managed the stairs with the
+            rail. Low on milk and bread - left a note on the fridge. No
+            concerns.
+          </Sample>
+          <p className="text-slate-500">
+            A few honest lines is plenty. &ldquo;All good&rdquo; on its own is
+            not - it tells the next worker and the office nothing.
+          </p>
+        </Example>
         <Key>
           No notes means your coordinator <strong>cannot approve the shift</strong>,
           and a shift that isn&apos;t approved <strong>cannot go into a pay
@@ -173,6 +238,18 @@ export function GuideContent({ s }: { s: GuideSettings }) {
           Optional. Use it when the next person genuinely needs to know
           something.
         </p>
+        <Example label="A useful handover">
+          <Sample>
+            Hannu didn&apos;t sleep well and is tired - go easy on the walk
+            today. New blister pack started this morning, next dose is dinner.
+            His daughter is visiting at 5, so try to be finished and tidied up
+            before then.
+          </Sample>
+          <p className="text-slate-500">
+            Short and practical. The things the next worker would otherwise have
+            to find out the hard way.
+          </p>
+        </Example>
         <p>
           Whoever works with that participant next sees your note the moment
           they clock in, and has to tap <strong>I&apos;ve read this</strong>{" "}
@@ -315,6 +392,14 @@ export function GuideContent({ s }: { s: GuideSettings }) {
           start a trip before you set off, then <strong>End transport</strong>{" "}
           when you arrive.
         </p>
+        <Example label="A typical trip">
+          <p>
+            Taking Hannu to his appointment: before you pull out of the
+            driveway, tap <strong>Driving</strong>. Drive there. When you park,
+            tap <strong>End transport</strong>. The kilometres are worked out
+            for you and added to the shift - you don&apos;t type anything in.
+          </p>
+        </Example>
         <Key>
           Keep PCG Shift Care open on your screen for the whole trip. Your phone only
           sends its location while the app is open, so the screen stays on
@@ -404,7 +489,27 @@ export function GuideContent({ s }: { s: GuideSettings }) {
         <p>
           Anything that hurt someone, nearly did, or that a manager needs to
           know about goes in as an incident report - the same day where you can.
+          Open <strong>Menu &gt; Report an incident</strong>, say what happened,
+          and send it.
         </p>
+        <Key>
+          You can add photos. Tap <strong>Take a photo</strong> to use the
+          camera there and then, or <strong>Attach a photo</strong> to pick one
+          already on your phone (up to 6), and write a caption on each. The
+          office gets them as part of the report.
+        </Key>
+        <Example label="When a photo helps">
+          <p>
+            Hannu grazed his arm on the door frame. Write what happened, take a
+            photo of the graze, caption it{" "}
+            <em>&ldquo;Graze to left forearm, cleaned and dressed&rdquo;</em>,
+            and send. The office now has the report and the evidence together.
+          </p>
+          <p className="text-slate-500">
+            Only photograph what matters to the incident, and only where
+            it&apos;s appropriate to do so.
+          </p>
+        </Example>
         <p className="text-slate-500">
           Report it even if you&apos;re not sure it counts. An unnecessary
           report costs nothing; a missing one is an NDIS problem.
