@@ -56,3 +56,4 @@ next-env.d.ts
 # Uploaded images (served by /api/files, never committed)
 /data/
 omexx-export.ts
+worker-watch.ts
