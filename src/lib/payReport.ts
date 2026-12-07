@@ -321,7 +321,7 @@ export async function buildPayReport(
         startIso: d.start.toISOString(),
         endIso: d.end.toISOString(),
         tz,
-        clientName: `${DUTY_LABELS[d.kind as DutyKind] ?? d.kind}: ${d.title}`,
+        clientName: `${d.backPay ? "Back-pay - " : ""}${DUTY_LABELS[d.kind as DutyKind] ?? d.kind}: ${d.title}`,
         dayType,
         stream,
         internal: true,

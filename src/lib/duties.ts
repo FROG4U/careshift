@@ -50,6 +50,9 @@ export type DutyPayLine = {
   end: Date;
   hours: number;
   km: number;
+  /// True when this is back-pay: the work's own pay period was already
+  /// completed, so it is paid in a later run. `start` is still the real date.
+  backPay: boolean;
   branchState: string | null;
 };
 
@@ -70,12 +73,27 @@ export async function payableDuties(
       approval: "APPROVED",
       ...(opts.staffId ? { staffId: opts.staffId } : {}),
       duty: {
-        start: window,
+        // An entry is paid in the run that covers its own date, UNLESS it was
+        // logged after its period was paid - then payDate carries it into a
+        // later run as back-pay. Exactly one run ever matches an entry.
+        OR: [
+          { payDate: null, start: window },
+          { payDate: window },
+        ],
         ...(opts.branchId ? { branchId: opts.branchId } : {}),
       },
     },
     include: {
-      duty: { include: { branch: { select: { state: true } } } },
+      duty: {
+        select: {
+          start: true,
+          end: true,
+          title: true,
+          kind: true,
+          payDate: true,
+          branch: { select: { state: true } },
+        },
+      },
       staff: { select: { id: true } },
     },
   });
@@ -89,6 +107,7 @@ export async function payableDuties(
     end: r.duty.end,
     hours: dutyHours(r, r.duty),
     km: r.mileageKm ?? 0,
+    backPay: r.duty.payDate != null,
     branchState: r.duty.branch?.state ?? null,
   }));
 }

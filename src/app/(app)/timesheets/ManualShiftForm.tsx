@@ -76,9 +76,12 @@ export function ManualShiftForm({
         const res = await createManualDuty(formData);
         if (res?.error) return setError(res.error);
         const what = kind === "OTHER" ? "hours" : "meeting";
-        setDone(
-          `Added ${res?.hours?.toFixed(2)} h of ${what} for ${res?.worker}. It's approved and will be in their next pay run.`,
-        );
+        const tail = !res?.approved
+          ? "Saved - it's waiting to be approved on the Schedule screen before it's paid."
+          : res?.backPay
+            ? "Approved. That date's pay run is already done, so it'll be paid as back-pay in the current run."
+            : "Approved and will be in the pay run for that date.";
+        setDone(`Added ${res?.hours?.toFixed(2)} h of ${what} for ${res?.worker}. ${tail}`);
       }
       formRef.current?.reset();
       router.refresh();
@@ -270,6 +273,24 @@ export function ManualShiftForm({
             className={field}
           />
         </label>
+
+        {kind !== "SHIFT" && (
+          <label className="flex items-start gap-2.5 rounded-xl bg-[var(--background)] px-3 py-2.5 text-sm text-[var(--text-primary)]">
+            <input
+              type="checkbox"
+              name="approve"
+              defaultChecked
+              className="mt-0.5 h-4 w-4 accent-[var(--brand)]"
+            />
+            <span>
+              <span className="font-semibold">Approve now and send to payroll</span>
+              <span className="mt-0.5 block text-xs text-[var(--text-secondary)]">
+                Leave ticked to pay it in the run for that date. Untick to just
+                log it and approve it later on the Schedule screen.
+              </span>
+            </span>
+          </label>
+        )}
 
         {error && (
           <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">

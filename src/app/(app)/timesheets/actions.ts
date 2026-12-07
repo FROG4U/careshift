@@ -583,15 +583,16 @@ export async function repairTripMileage(): Promise<{
  * happened, straight from the timesheets page.
  *
  * Both are Duties, not Shifts - the same model the scheduled meetings use, so
- * there is exactly one place that pays non-visit time. The difference from a
- * scheduled meeting is only that this one is entered after the fact by the
- * office, so the worker's attendance is recorded as attended AND approved in
- * one step: there is no clock on a meeting to measure against, and the manager
- * entering it is vouching for it the same way they vouch for a manual shift.
+ * there is exactly one place that pays non-visit time. Entered after the fact,
+ * so the worker's attendance is recorded as attended; approval is the office's
+ * call (the `approve` tick, on by default) since there is no clock to measure.
  *
- * `kind` MEETING | SUPERVISION | TRAINING is an online/in-person meeting and
- * takes no mileage. `kind` OTHER is "missing hours" - other paid time such as
- * travel or admin - and may carry mileage, paid at the worker's mileage rate.
+ * `kind` MEETING | SUPERVISION | TRAINING is an online meeting and takes no
+ * mileage. `kind` OTHER is "missing hours" - other paid time such as travel or
+ * admin - and may carry mileage, paid at the worker's mileage rate.
+ *
+ * If the entry's date falls in a pay run already completed for the branch, it
+ * is stamped with a payDate so a later run pays it as back-pay (see above).
  */
 export async function createManualDuty(formData: FormData) {
   const { tenant, session, scope } = await requireScope();
@@ -650,6 +651,30 @@ export async function createManualDuty(formData: FormData) {
     }
   }
 
+  // "Approve now and send to payroll" - on by default. Unticked logs it for
+  // someone to approve later (on the Schedule screen), the same as a meeting
+  // nobody has confirmed attendance for yet.
+  const approve = formData.get("approve") != null;
+
+  // Which run pays it. Normally the run covering its own date. But if that
+  // date sits inside a pay run already COMPLETED for this branch, that run is
+  // closed - so this is back-pay: stamp today's date and let the current/next
+  // run sweep it up, instead of the hours going unpaid. (See Duty.payDate.)
+  let payDate: Date | null = null;
+  if (staff.branchId) {
+    const paidPeriod = await prisma.payrollPeriod.findFirst({
+      where: {
+        tenantId: tenant.id,
+        branchId: staff.branchId,
+        status: "APPROVED",
+        startDate: { lte: start },
+        endDate: { gte: start },
+      },
+      select: { id: true },
+    });
+    if (paidPeriod) payDate = new Date();
+  }
+
   await prisma.duty.create({
     data: {
       tenantId: tenant.id,
@@ -658,6 +683,7 @@ export async function createManualDuty(formData: FormData) {
       kind,
       start,
       end,
+      payDate,
       notes: note || null,
       createdById: session.id,
       createdByName: session.name,
@@ -665,13 +691,14 @@ export async function createManualDuty(formData: FormData) {
         create: {
           tenantId: tenant.id,
           staffId: staff.id,
-          // Entered after the event by the office, so it is attended and
-          // approved in one step - it drops straight into the pay run.
+          // The work happened, so attendance is recorded as accepted. Approval
+          // is the office's call: ticked (the default) pays it now; unticked
+          // leaves it for someone to approve on the Schedule screen first.
           status: "ACCEPTED",
           respondedAt: new Date(),
-          approval: "APPROVED",
-          approvedBy: session.name,
-          approvedAt: new Date(),
+          approval: approve ? "APPROVED" : "PENDING",
+          approvedBy: approve ? session.name : null,
+          approvedAt: approve ? new Date() : null,
           mileageKm: km,
         },
       },
@@ -685,5 +712,7 @@ export async function createManualDuty(formData: FormData) {
     worker: `${staff.firstName} ${staff.lastName}`,
     hours,
     kind,
+    approved: approve,
+    backPay: payDate != null,
   };
 }

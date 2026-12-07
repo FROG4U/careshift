@@ -1654,6 +1654,13 @@ model Duty {
   location String?
   notes    String?
 
+  /// Normally null: the run that covers `start` pays it. Set to a later date
+  /// only when the work is logged after the fact and its own pay period is
+  /// already completed - then the run covering THIS date sweeps it up as
+  /// back-pay, so the worker is still paid. The original `start` is kept for
+  /// the record and shown on the payslip line.
+  payDate  DateTime?
+
   createdById   String
   createdByName String
   createdAt     DateTime @default(now())
