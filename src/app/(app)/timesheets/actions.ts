@@ -577,3 +577,113 @@ export async function repairTripMileage(): Promise<{
   revalidatePath("/payroll");
   return result;
 }
+
+/**
+ * Log a meeting or a block of non-participant paid hours that already
+ * happened, straight from the timesheets page.
+ *
+ * Both are Duties, not Shifts - the same model the scheduled meetings use, so
+ * there is exactly one place that pays non-visit time. The difference from a
+ * scheduled meeting is only that this one is entered after the fact by the
+ * office, so the worker's attendance is recorded as attended AND approved in
+ * one step: there is no clock on a meeting to measure against, and the manager
+ * entering it is vouching for it the same way they vouch for a manual shift.
+ *
+ * `kind` MEETING | SUPERVISION | TRAINING is an online/in-person meeting and
+ * takes no mileage. `kind` OTHER is "missing hours" - other paid time such as
+ * travel or admin - and may carry mileage, paid at the worker's mileage rate.
+ */
+export async function createManualDuty(formData: FormData) {
+  const { tenant, session, scope } = await requireScope();
+  if (!isManager(session.role)) return { error: "Managers only." };
+
+  const staffId = String(formData.get("staffId") ?? "");
+  const kindRaw = String(formData.get("kind") ?? "");
+  const title = String(formData.get("title") ?? "").trim();
+  const date = String(formData.get("date") ?? "");
+  const startTime = String(formData.get("startTime") ?? "");
+  const endTime = String(formData.get("endTime") ?? "");
+  const note = String(formData.get("note") ?? "").trim();
+  const kmRaw = String(formData.get("mileageKm") ?? "").trim();
+
+  const KINDS = ["MEETING", "SUPERVISION", "TRAINING", "OTHER"];
+  const kind = KINDS.includes(kindRaw) ? kindRaw : "MEETING";
+  const isOther = kind === "OTHER";
+
+  if (!staffId || !date || !startTime || !endTime) {
+    return { error: "Worker, date and both times are required." };
+  }
+  if (!title) {
+    return {
+      error: isOther
+        ? "Say what the hours were for."
+        : "Give the meeting a title.",
+    };
+  }
+
+  const staff = await prisma.staff.findFirst({
+    where: { id: staffId, tenantId: tenant.id, ...opsWhere(scope) },
+    select: {
+      id: true,
+      firstName: true,
+      lastName: true,
+      branchId: true,
+      branch: { select: { state: true } },
+    },
+  });
+  if (!staff) return { error: "That worker no longer exists." };
+
+  const tz = tzForState(staff.branch?.state ?? null);
+  const start = zonedTimeToUtc(date, startTime, tz);
+  const end = zonedTimeToUtc(date, endTime, tz);
+  if (!start || !end) return { error: "Check the date and times." };
+  if (end <= start) return { error: "The finish time must be after the start." };
+  const hours = (end.getTime() - start.getTime()) / 3_600_000;
+  if (hours > 24) return { error: "That's longer than 24 hours. Check the times." };
+
+  // Mileage only applies to "missing hours". An online meeting has none.
+  let km: number | null = null;
+  if (isOther && kmRaw) {
+    km = Number(kmRaw);
+    if (!Number.isFinite(km) || km < 0) {
+      return { error: "Mileage must be a number." };
+    }
+  }
+
+  await prisma.duty.create({
+    data: {
+      tenantId: tenant.id,
+      branchId: staff.branchId ?? null,
+      title,
+      kind,
+      start,
+      end,
+      notes: note || null,
+      createdById: session.id,
+      createdByName: session.name,
+      attendees: {
+        create: {
+          tenantId: tenant.id,
+          staffId: staff.id,
+          // Entered after the event by the office, so it is attended and
+          // approved in one step - it drops straight into the pay run.
+          status: "ACCEPTED",
+          respondedAt: new Date(),
+          approval: "APPROVED",
+          approvedBy: session.name,
+          approvedAt: new Date(),
+          mileageKm: km,
+        },
+      },
+    },
+  });
+
+  revalidatePath("/timesheets");
+  revalidatePath("/schedule");
+  return {
+    ok: true,
+    worker: `${staff.firstName} ${staff.lastName}`,
+    hours,
+    kind,
+  };
+}

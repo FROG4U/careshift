@@ -1685,6 +1685,9 @@ model DutyAttendee {
   approvedAt DateTime?
   /// Hours to pay, when it differs from the scheduled length.
   hours      Float?
+  /// Mileage to pay for this attendance, e.g. driving to an in-person training
+  /// day. Null/zero for online meetings. Paid at the worker's mileage rate.
+  mileageKm  Float?
 
   @@unique([dutyId, staffId])
   @@index([tenantId, staffId])

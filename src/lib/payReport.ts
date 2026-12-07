@@ -302,7 +302,7 @@ export async function buildPayReport(
       if (state) states.add(state);
       const tz = tzForState(state);
       const holidays = holidaysFor(state, null);
-      const { grid } = effectiveRates(person);
+      const { grid, mileageRate } = effectiveRates(person);
 
       const dayType = dayTypeFor(d.start, d.end, holidays.keys, tz);
       const stream = internalStream(grid, dayType);
@@ -328,9 +328,9 @@ export async function buildPayReport(
         holidayName: holidays.names.get(dateKey(d.start, tz)) ?? null,
         hours: d.hours,
         rate,
-        km: 0,
-        kmPay: 0,
-        pay: d.hours * rate,
+        km: d.km,
+        kmPay: d.km * mileageRate,
+        pay: d.hours * rate + d.km * mileageRate,
       };
 
       const key = person.id;

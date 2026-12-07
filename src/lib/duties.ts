@@ -49,6 +49,7 @@ export type DutyPayLine = {
   start: Date;
   end: Date;
   hours: number;
+  km: number;
   branchState: string | null;
 };
 
@@ -87,6 +88,7 @@ export async function payableDuties(
     start: r.duty.start,
     end: r.duty.end,
     hours: dutyHours(r, r.duty),
+    km: r.mileageKm ?? 0,
     branchState: r.duty.branch?.state ?? null,
   }));
 }

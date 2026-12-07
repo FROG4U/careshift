@@ -2,16 +2,39 @@
 
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { createManualShift } from "./actions";
+import { createManualShift, createManualDuty } from "./actions";
 
 const field =
   "mt-1 w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--brand)]";
+const labelCls = "block text-xs font-medium text-[var(--text-secondary)]";
+
+type Kind = "SHIFT" | "MEETING" | "OTHER";
+
+const TABS: { key: Kind; label: string; hint: string }[] = [
+  {
+    key: "SHIFT",
+    label: "Shift",
+    hint: "A participant visit that happened but was never clocked. Goes into the approval queue like any other shift, marked as entered by you.",
+  },
+  {
+    key: "MEETING",
+    label: "Meeting",
+    hint: "A team meeting, supervision or training - paid work that isn't a participant visit. No travel, so no mileage. It's paid once you add it.",
+  },
+  {
+    key: "OTHER",
+    label: "Missing hours",
+    hint: "Other paid time that isn't a participant visit - travel, admin, on-call. Add mileage if they drove. It's paid once you add it.",
+  },
+];
 
 /**
- * Add a shift the office knows happened but nobody clocked.
+ * Add work that happened but wasn't clocked - of three kinds.
  *
- * Collapsed by default: the clocked path should stay the normal one, and this
- * should feel like the exception it is.
+ * A participant Shift goes through createManualShift (the clocked path's
+ * exception). A Meeting or Missing-hours block is non-participant paid time:
+ * it becomes a Duty, the one model that pays non-visit work, so there is never
+ * a second payroll path. Collapsed by default - clocking stays the norm.
  */
 export function ManualShiftForm({
   staff,
@@ -23,22 +46,40 @@ export function ManualShiftForm({
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
   const [open, setOpen] = useState(false);
+  const [kind, setKind] = useState<Kind>("SHIFT");
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
+
+  function switchKind(k: Kind) {
+    setKind(k);
+    setError(null);
+    setDone(null);
+    formRef.current?.reset();
+  }
 
   function submit(formData: FormData) {
     setError(null);
     setDone(null);
     startTransition(async () => {
-      const res = await createManualShift(formData);
-      if (res?.error) {
-        setError(res.error);
-        return;
+      if (kind === "SHIFT") {
+        const res = await createManualShift(formData);
+        if (res?.error) return setError(res.error);
+        setDone(
+          `Added ${res?.hours?.toFixed(2)} h for ${res?.worker}. It's waiting for approval below.${res?.replacedRoster ? " It replaces the rostered shift that wasn't clocked into." : ""}${res?.closedOpenShift ? " It ends the shift they were still clocked into." : ""}`,
+        );
+      } else {
+        formData.set(
+          "kind",
+          kind === "OTHER" ? "OTHER" : String(formData.get("meetingKind") ?? "MEETING"),
+        );
+        const res = await createManualDuty(formData);
+        if (res?.error) return setError(res.error);
+        const what = kind === "OTHER" ? "hours" : "meeting";
+        setDone(
+          `Added ${res?.hours?.toFixed(2)} h of ${what} for ${res?.worker}. It's approved and will be in their next pay run.`,
+        );
       }
-      setDone(
-        `Added ${res?.hours?.toFixed(2)} h for ${res?.worker}. It's waiting for approval below.${res?.replacedRoster ? " It replaces the rostered shift that wasn't clocked into." : ""}${res?.closedOpenShift ? " It ends the shift they were still clocked into." : ""}`,
-      );
       formRef.current?.reset();
       router.refresh();
     });
@@ -53,24 +94,20 @@ export function ManualShiftForm({
         <span className="material-symbols-rounded text-[18px] text-[var(--brand)]">
           post_add
         </span>
-        Add a shift manually
+        Add manually
       </button>
     );
   }
 
+  const tab = TABS.find((t) => t.key === kind)!;
+  const showMileage = kind === "SHIFT" || kind === "OTHER";
+
   return (
     <div className="mb-5 rounded-2xl border border-[var(--border)] bg-white p-5 shadow-sm">
       <div className="flex items-start justify-between gap-3">
-        <div>
-          <h2 className="text-sm font-bold text-[var(--text-primary)]">
-            Add a shift manually
-          </h2>
-          <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-            For work that happened but was never clocked. It goes into the
-            approval queue like any other shift, and is marked on the record as
-            entered by you.
-          </p>
-        </div>
+        <h2 className="text-sm font-bold text-[var(--text-primary)]">
+          Add manually
+        </h2>
         <button
           onClick={() => setOpen(false)}
           className="text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -79,9 +116,30 @@ export function ManualShiftForm({
         </button>
       </div>
 
+      {/* What are we adding? */}
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {TABS.map((t) => (
+          <button
+            key={t.key}
+            type="button"
+            onClick={() => switchKind(t.key)}
+            className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
+              kind === t.key
+                ? "text-white shadow-sm"
+                : "border border-[var(--border)] bg-white text-[var(--text-secondary)] hover:bg-[var(--background)]"
+            }`}
+            style={kind === t.key ? { background: "var(--brand)" } : undefined}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+      <p className="mt-2 text-xs text-[var(--text-secondary)]">{tab.hint}</p>
+
       <form ref={formRef} action={submit} className="mt-4 space-y-4">
+        {/* Worker + (participant OR meeting type OR what-for) */}
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block text-xs font-medium text-[var(--text-secondary)]">
+          <label className={labelCls}>
             Support worker
             <select name="staffId" required defaultValue="" className={field}>
               <option value="" disabled>
@@ -94,68 +152,121 @@ export function ManualShiftForm({
               ))}
             </select>
           </label>
-          <label className="block text-xs font-medium text-[var(--text-secondary)]">
-            Participant
-            <select name="clientId" required defaultValue="" className={field}>
-              <option value="" disabled>
-                Choose a participant
-              </option>
-              {clients.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
+
+          {kind === "SHIFT" && (
+            <label className={labelCls}>
+              Participant
+              <select name="clientId" required defaultValue="" className={field}>
+                <option value="" disabled>
+                  Choose a participant
                 </option>
-              ))}
-            </select>
-          </label>
+                {clients.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+
+          {kind === "MEETING" && (
+            <label className={labelCls}>
+              Type
+              <select name="meetingKind" defaultValue="MEETING" className={field}>
+                <option value="MEETING">Meeting</option>
+                <option value="SUPERVISION">Supervision</option>
+                <option value="TRAINING">Training</option>
+              </select>
+            </label>
+          )}
+
+          {kind === "OTHER" && (
+            <label className={labelCls}>
+              What were the hours for?
+              <input
+                name="title"
+                required
+                maxLength={120}
+                placeholder="e.g. Driving to head office, admin"
+                className={field}
+              />
+            </label>
+          )}
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-4">
-          <label className="block text-xs font-medium text-[var(--text-secondary)]">
-            Date
-            <input type="date" name="date" required className={field} />
-          </label>
-          <label className="block text-xs font-medium text-[var(--text-secondary)]">
-            Start
-            <input type="time" name="startTime" required className={field} />
-          </label>
-          <label className="block text-xs font-medium text-[var(--text-secondary)]">
-            Finish
-            <input type="time" name="endTime" required className={field} />
-          </label>
-          <label className="block text-xs font-medium text-[var(--text-secondary)]">
-            Mileage km
+        {/* A meeting needs a title of its own. */}
+        {kind === "MEETING" && (
+          <label className={labelCls}>
+            What is it?
             <input
-              type="number"
-              name="mileageKm"
-              min="0"
-              step="0.1"
-              placeholder="optional"
+              name="title"
+              required
+              maxLength={120}
+              placeholder="e.g. Monday team meeting"
               className={field}
             />
           </label>
+        )}
+
+        {/* Date / times / mileage */}
+        <div className={`grid gap-4 ${showMileage ? "sm:grid-cols-4" : "sm:grid-cols-3"}`}>
+          <label className={labelCls}>
+            Date
+            <input type="date" name="date" required className={field} />
+          </label>
+          <label className={labelCls}>
+            Start
+            <input type="time" name="startTime" required className={field} />
+          </label>
+          <label className={labelCls}>
+            Finish
+            <input type="time" name="endTime" required className={field} />
+          </label>
+          {showMileage && (
+            <label className={labelCls}>
+              Mileage km
+              <input
+                type="number"
+                name="mileageKm"
+                min="0"
+                step="0.1"
+                placeholder="optional"
+                className={field}
+              />
+            </label>
+          )}
         </div>
         <p className="text-xs text-[var(--text-muted)]">
-          Times are read in the participant&apos;s local time.
+          {kind === "SHIFT"
+            ? "Times are read in the participant's local time."
+            : "Times are read in the worker's local time."}
         </p>
 
-        <label className="block text-xs font-medium text-[var(--text-secondary)]">
-          Why is this being entered by hand?
-          <input
-            name="reason"
-            required
-            maxLength={200}
-            placeholder="Phone battery died mid-shift"
-            className={field}
-          />
-        </label>
+        {/* Why by hand - only a clocked shift has a clock to explain away. */}
+        {kind === "SHIFT" && (
+          <label className={labelCls}>
+            Why is this being entered by hand?
+            <input
+              name="reason"
+              required
+              maxLength={200}
+              placeholder="Phone battery died mid-shift"
+              className={field}
+            />
+          </label>
+        )}
 
-        <label className="block text-xs font-medium text-[var(--text-secondary)]">
-          Shift notes
+        <label className={labelCls}>
+          {kind === "SHIFT" ? "Shift notes" : "Notes"}
           <textarea
             name="note"
-            required
+            required={kind === "SHIFT"}
             rows={3}
-            placeholder="What happened on the shift. Required, or it can't be approved or paid."
+            placeholder={
+              kind === "SHIFT"
+                ? "What happened on the shift. Required, or it can't be approved or paid."
+                : "Anything worth recording. Optional."
+            }
             className={field}
           />
         </label>
@@ -176,7 +287,13 @@ export function ManualShiftForm({
           className="rounded-xl px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:opacity-90 disabled:opacity-60"
           style={{ background: "var(--brand)" }}
         >
-          {pending ? "Adding…" : "Add shift"}
+          {pending
+            ? "Adding…"
+            : kind === "SHIFT"
+              ? "Add shift"
+              : kind === "MEETING"
+                ? "Add meeting"
+                : "Add hours"}
         </button>
       </form>
     </div>
