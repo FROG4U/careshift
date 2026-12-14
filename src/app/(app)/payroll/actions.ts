@@ -249,6 +249,7 @@ async function completeOne(
               rate: l.rate,
               km: l.km,
               kmPay: l.kmPay,
+              backPay: l.backPay,
               pay: l.pay,
               // The shift behind the figure, so a pay line can be traced back
               // to it - in the app, and by anything reading the export.

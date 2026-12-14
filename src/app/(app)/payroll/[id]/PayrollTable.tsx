@@ -48,6 +48,34 @@ function earningLines(r: WorkerRow) {
   );
 }
 
+/**
+ * Mileage split for the figures block: the period's own km on one "Transport"
+ * line, and each back-pay entry's km on its own dated line underneath, so
+ * catch-up mileage is never merged into the period's total.
+ */
+function kmRows(r: WorkerRow) {
+  const back = r.lines.filter((l) => l.backPay && l.km > 0);
+  const backKm = back.reduce((s, l) => s + l.km, 0);
+  const backKmPay = back.reduce((s, l) => s + l.kmPay, 0);
+  const out: { key: string; label: string; km: number; kmPay: number }[] = [];
+  const regKm = r.km - backKm;
+  if (regKm > 0.00005)
+    out.push({
+      key: "reg",
+      label: "Transport",
+      km: regKm,
+      kmPay: r.kmPay - backKmPay,
+    });
+  for (const l of back)
+    out.push({
+      key: l.id,
+      label: `Missing km from ${l.dateLabel}`,
+      km: l.km,
+      kmPay: l.kmPay,
+    });
+  return out;
+}
+
 const streamLabel = (s: string) =>
   STREAM_LABELS[s as StaffStream] ?? s;
 
@@ -365,18 +393,23 @@ export function PayrollTable({
                                   </td>
                                 </tr>
                               ))}
-                              {r.km > 0 && (
-                                <tr className="border-t border-[var(--border)]">
-                                  <td className="py-1.5">Transport</td>
+                              {kmRows(r).map((k) => (
+                                <tr
+                                  key={k.key}
+                                  className="border-t border-[var(--border)]"
+                                >
+                                  <td className="py-1.5">{k.label}</td>
                                   <td className="py-1.5 text-right font-semibold">
-                                    {r.km.toFixed(4)}
+                                    {k.km.toFixed(4)}
                                   </td>
                                   <td className="py-1.5 text-right">
-                                    {(r.kmPay / r.km).toFixed(2)}
+                                    {(k.kmPay / k.km).toFixed(2)}
                                   </td>
-                                  <td className="py-1.5 text-right">{money(r.kmPay)}</td>
+                                  <td className="py-1.5 text-right">
+                                    {money(k.kmPay)}
+                                  </td>
                                 </tr>
-                              )}
+                              ))}
                               <tr className="border-t-2 border-[var(--border)] font-bold">
                                 <td className="py-1.5" colSpan={3}>
                                   Total

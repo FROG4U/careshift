@@ -330,6 +330,7 @@ export async function buildPayReport(
         rate,
         km: d.km,
         kmPay: d.km * mileageRate,
+        backPay: !!d.backPay,
         pay: d.hours * rate + d.km * mileageRate,
       };
 

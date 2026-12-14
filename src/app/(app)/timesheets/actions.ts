@@ -591,8 +591,10 @@ export async function repairTripMileage(): Promise<{
  * mileage. `kind` OTHER is "missing hours" - other paid time such as travel or
  * admin - and may carry mileage, paid at the worker's mileage rate.
  *
- * If the entry's date falls in a pay run already completed for the branch, it
- * is stamped with a payDate so a later run pays it as back-pay (see above).
+ * An approved manual addition always lands on the CURRENT payroll. If its date
+ * already falls in the current open run it pays there; otherwise (a past date, a
+ * gap between fortnights, or an older still-open run) it is stamped with a
+ * payDate that pins it to the current run as back-pay (see above).
  */
 export async function createManualDuty(formData: FormData) {
   const { tenant, session, scope } = await requireScope();
@@ -656,23 +658,34 @@ export async function createManualDuty(formData: FormData) {
   // nobody has confirmed attendance for yet.
   const approve = formData.get("approve") != null;
 
-  // Which run pays it. Normally the run covering its own date. But if that
-  // date sits inside a pay run already COMPLETED for this branch, that run is
-  // closed - so this is back-pay: stamp today's date and let the current/next
-  // run sweep it up, instead of the hours going unpaid. (See Duty.payDate.)
+  // Rule: an approved manual addition always goes to the CURRENT payroll. If
+  // the entry's own date already falls in the current open (draft) run, it pays
+  // there naturally (payDate null). Otherwise - a past date, a gap between
+  // fortnights, or an older still-open run - it is pinned into the current run
+  // as back-pay, so it is never stranded on a date with no run. (See Duty.payDate.)
   let payDate: Date | null = null;
   if (staff.branchId) {
-    const paidPeriod = await prisma.payrollPeriod.findFirst({
+    // The current open run = the latest draft for this branch.
+    const currentRun = await prisma.payrollPeriod.findFirst({
       where: {
         tenantId: tenant.id,
         branchId: staff.branchId,
-        status: "APPROVED",
-        startDate: { lte: start },
-        endDate: { gte: start },
+        status: "DRAFT",
       },
-      select: { id: true },
+      orderBy: { startDate: "desc" },
+      select: { startDate: true, endDate: true },
     });
-    if (paidPeriod) payDate = new Date();
+    const inCurrent =
+      currentRun != null &&
+      start >= currentRun.startDate &&
+      start <= currentRun.endDate;
+    if (currentRun && !inCurrent) {
+      // Pin it into the current run's window so that run sweeps it up.
+      payDate = currentRun.startDate;
+    } else if (!currentRun) {
+      // No open run yet - stamp today so the next run created sweeps it up.
+      payDate = new Date();
+    }
   }
 
   await prisma.duty.create({

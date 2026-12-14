@@ -38,6 +38,8 @@ export type DayLine = {
   km: number;
   kmPay: number;
   pay: number;
+  /** True when this line is catch-up pay routed into a later run (Duty.payDate). */
+  backPay?: boolean;
 };
 
 export type WorkerRow = {
@@ -88,6 +90,8 @@ export type FrozenDetail = {
   internal?: boolean;
   startIso?: string;
   endIso?: string;
+  /** True when this line was catch-up pay routed into this run (Duty.payDate). */
+  backPay?: boolean;
 };
 
 export type Totals = {

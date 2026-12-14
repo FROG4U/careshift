@@ -622,7 +622,14 @@ export async function exportPayroll(
         });
       }
 
-      if (line.km > 0) {
+      // Mileage: the period's own km on the standard MILEAGE_KM line, and each
+      // back-pay entry's km on its own dated line, so catch-up mileage is
+      // itemised rather than merged into the period total. (See Duty.payDate.)
+      const backKmLines = detail.filter((d) => d.backPay && d.km > 0);
+      const backKm = backKmLines.reduce((s, d) => s + d.km, 0);
+      const backKmPay = backKmLines.reduce((s, d) => s + d.kmPay, 0);
+      const regKm = round(line.km - backKm, 2);
+      if (regKm > 0) {
         rows.push({
           ...header,
           worker_id: line.staffId ?? "",
@@ -630,10 +637,24 @@ export async function exportPayroll(
           pay_item: "MILEAGE_KM",
           day_type: "",
           funding_stream: "",
-          units: round(line.km, 2),
+          units: regKm,
           unit: "KM",
           rate: null,
-          amount_aud: round(line.kmPay, 2),
+          amount_aud: round(line.kmPay - backKmPay, 2),
+        });
+      }
+      for (const d of backKmLines) {
+        rows.push({
+          ...header,
+          worker_id: line.staffId ?? "",
+          worker_name: line.name,
+          pay_item: "MILEAGE_KM",
+          day_type: `Missing km from ${d.date}`,
+          funding_stream: "",
+          units: round(d.km, 2),
+          unit: "KM",
+          rate: null,
+          amount_aud: round(d.kmPay, 2),
         });
       }
 
