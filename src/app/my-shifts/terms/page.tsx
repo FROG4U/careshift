@@ -76,7 +76,7 @@ export default async function WorkerTermsPage() {
       )}
 
       <div
-        className="tc-body rounded-[20px] border border-[var(--border)] bg-white p-5 text-sm shadow-sm"
+        className="tc-body rounded-[20px] border border-[var(--border)] bg-white p-5 text-sm shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
         dangerouslySetInnerHTML={{ __html: renderTerms(terms.content) }}
       />
     </div>

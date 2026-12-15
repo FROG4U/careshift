@@ -61,12 +61,12 @@ export default async function SwapsPage({
           name="q"
           defaultValue={q ?? ""}
           placeholder="Search by participant or worker name…"
-          className="w-full max-w-md rounded-xl border border-[var(--border)] bg-white px-4 py-2.5 text-sm outline-none focus:border-[var(--brand)]"
+          className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-white px-4 py-2.5 text-sm outline-none focus:border-[var(--brand)]"
         />
       </form>
 
       {/* Pending */}
-      <section className="mb-6 overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
+      <section className="mb-6 overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <div className="border-b border-[var(--border)] px-5 py-3">
           <h2 className="font-bold text-[var(--text-primary)]">
             Awaiting approval{" "}
@@ -129,13 +129,13 @@ export default async function SwapsPage({
                   <div className="flex shrink-0 gap-2">
                     <form action={approveSwap}>
                       <input type="hidden" name="id" value={s.id} />
-                      <button className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90">
+                      <button className="rounded-2xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90">
                         Approve
                       </button>
                     </form>
                     <form action={rejectSwap}>
                       <input type="hidden" name="id" value={s.id} />
-                      <button className="rounded-xl border border-[var(--border)] px-4 py-2 text-sm font-semibold text-[var(--text-secondary)] transition hover:bg-[var(--background)]">
+                      <button className="rounded-2xl border border-[var(--border)] px-4 py-2 text-sm font-semibold text-[var(--text-secondary)] transition hover:bg-[var(--background)]">
                         Decline
                       </button>
                     </form>
@@ -149,7 +149,7 @@ export default async function SwapsPage({
 
       {/* History */}
       {decided.length > 0 && (
-        <section className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
+        <section className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
           <div className="border-b border-[var(--border)] px-5 py-3">
             <h2 className="font-bold text-[var(--text-primary)]">Recent decisions</h2>
           </div>

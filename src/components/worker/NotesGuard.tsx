@@ -81,7 +81,7 @@ export function NotesGuard({ dues }: { dues: NoteDue[] }) {
               setDismissed(true);
               router.push("/my-shifts/completed");
             }}
-            className="w-full rounded-xl px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:opacity-90"
+            className="w-full rounded-2xl px-4 py-3 text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90"
             style={{ background: "var(--brand)" }}
           >
             Fill now
@@ -89,7 +89,7 @@ export function NotesGuard({ dues }: { dues: NoteDue[] }) {
           {!overdue && (
             <button
               onClick={() => setDismissed(true)}
-              className="w-full rounded-xl px-4 py-3 text-sm font-semibold text-[#78716c] transition hover:bg-[#faf6ef]"
+              className="w-full rounded-2xl px-4 py-3 text-sm font-semibold text-[#78716c] transition hover:bg-[#faf6ef]"
             >
               Later
             </button>

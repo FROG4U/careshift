@@ -44,7 +44,7 @@ export function AttendanceTable({ rows }: { rows: WorkerRow[] }) {
     branch === "ALL" ? rows : rows.filter((r) => r.branch === branch);
 
   return (
-    <section className="overflow-x-auto rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
+    <section className="overflow-x-auto rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
       <div className="border-b border-[var(--border)] px-5 py-3">
         <h2 className="font-bold text-[var(--text-primary)]">
           Worker reliability
@@ -67,7 +67,7 @@ export function AttendanceTable({ rows }: { rows: WorkerRow[] }) {
                 onClick={() => setBranch(b)}
                 className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
                   active
-                    ? "bg-[var(--brand)] text-white shadow-sm"
+                    ? "bg-[var(--brand)] text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
                     : "bg-white border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--background)]"
                 }`}
               >
@@ -158,7 +158,7 @@ export function AttendanceTable({ rows }: { rows: WorkerRow[] }) {
                 {isOpen && (
                   <tr className="bg-[var(--background)]">
                     <td colSpan={9} className="px-5 py-4">
-                      <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-white">
+                      <div className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-white">
                         <table className="w-full text-xs">
                           <thead className="border-b border-[var(--border)] text-left uppercase tracking-wide text-[var(--text-muted)]">
                             <tr>

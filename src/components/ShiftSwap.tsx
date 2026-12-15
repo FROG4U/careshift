@@ -29,7 +29,7 @@ export function ShiftSwap({
   // Already requested — show status + let them cancel.
   if (pending) {
     return (
-      <div className="mt-3 flex items-center justify-between gap-2 rounded-xl bg-amber-50 px-3 py-2">
+      <div className="mt-3 flex items-center justify-between gap-2 rounded-2xl bg-amber-50 px-3 py-2">
         <span className="text-xs font-medium text-amber-800">
           Swap to {pending.toName} — waiting for admin approval
         </span>
@@ -107,7 +107,7 @@ export function ShiftSwap({
                 <select
                   name="toStaffId"
                   required
-                  className="mt-1 w-full rounded-xl border border-[#e8e2d9] bg-[#faf6ef] px-3 py-2.5 text-sm outline-none focus:border-[var(--brand)]"
+                  className="mt-1 w-full rounded-2xl border border-[#e8e2d9] bg-[#faf6ef] px-3 py-2.5 text-sm outline-none focus:border-[var(--brand)]"
                 >
                   <option value="">Choose a worker…</option>
                   {candidates.map((c) => (
@@ -123,12 +123,12 @@ export function ShiftSwap({
                 <input
                   name="reason"
                   placeholder="e.g. Doctor's appointment"
-                  className="mt-1 w-full rounded-xl border border-[#e8e2d9] bg-[#faf6ef] px-3 py-2.5 text-sm outline-none focus:border-[var(--brand)]"
+                  className="mt-1 w-full rounded-2xl border border-[#e8e2d9] bg-[#faf6ef] px-3 py-2.5 text-sm outline-none focus:border-[var(--brand)]"
                 />
               </label>
 
               <button
-                className="mt-1 w-full rounded-xl px-4 py-3 text-sm font-bold text-white"
+                className="mt-1 w-full rounded-2xl px-4 py-3 text-sm font-bold text-white"
                 style={{ background: "var(--brand)" }}
               >
                 Send request

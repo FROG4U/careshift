@@ -94,7 +94,7 @@ export function ChargeRatesManager({
   );
 
   return (
-    <div className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-sm">
+    <div className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
       <h2 className="mb-1 font-semibold text-[var(--text-primary)]">
         Charge rates
       </h2>

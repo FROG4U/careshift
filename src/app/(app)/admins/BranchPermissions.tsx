@@ -99,7 +99,7 @@ export function BranchPermissions({
   }
 
   return (
-    <div className="mt-3 w-full overflow-x-auto rounded-xl border border-[#e8e2d9] bg-[#faf6ef]/60">
+    <div className="mt-3 w-full overflow-x-auto rounded-2xl border border-[#e8e2d9] bg-[#faf6ef]/60">
       <table className="w-full min-w-[30rem] text-sm">
         <thead>
           <tr className="text-left text-[11px] font-semibold uppercase tracking-wide text-[#a8a29e]">

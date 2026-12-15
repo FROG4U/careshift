@@ -40,7 +40,7 @@ export default async function MyIncidentsPage({
 
       <Link
         href="/my-shifts/incidents/new"
-        className="flex items-center justify-center gap-2 rounded-[20px] bg-[var(--brand)] px-4 py-4 text-base font-bold text-white shadow-sm active:scale-[0.99]"
+        className="flex items-center justify-center gap-2 rounded-[20px] bg-[var(--brand)] px-4 py-4 text-base font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] active:scale-[0.99]"
       >
         <span className="material-symbols-rounded">report</span>
         Report an incident
@@ -59,7 +59,7 @@ export default async function MyIncidentsPage({
           {incidents.map((i) => (
             <div
               key={i.id}
-              className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm"
+              className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">

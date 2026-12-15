@@ -44,7 +44,7 @@ export function CreateRunForm({
   }
 
   return (
-    <div className="mb-5 rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-sm">
+    <div className="mb-5 rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
       <form ref={formRef} action={submit} className="flex flex-wrap items-end gap-3">
         <label className="block text-xs font-medium text-[var(--text-secondary)]">
           Pay period from
@@ -56,7 +56,7 @@ export function CreateRunForm({
         </label>
         <button
           disabled={pending}
-          className="rounded-xl bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 disabled:opacity-60"
+          className="rounded-2xl bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90 disabled:opacity-60"
         >
           {pending ? "Creating…" : scope === "all" ? "+ Create for every branch" : "+ Create pay run"}
         </button>

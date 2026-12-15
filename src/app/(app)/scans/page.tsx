@@ -86,7 +86,7 @@ export default async function ScansPage({
   const tab = (label: string, href: string, active: boolean) => (
     <Link
       href={href}
-      className={`rounded-xl px-3.5 py-2 text-sm font-semibold ${
+      className={`rounded-2xl px-3.5 py-2 text-sm font-semibold ${
         active
           ? "bg-[var(--brand)] text-white"
           : "border border-[var(--border)] bg-white text-[var(--text-primary)]"
@@ -163,7 +163,7 @@ export default async function ScansPage({
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-[20px] border border-[#e8e2d9] bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-[20px] border border-[#e8e2d9] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <table className="w-full min-w-[760px] text-sm">
           <thead className="border-b border-[#e8e2d9] bg-[#faf6ef] text-left text-xs uppercase tracking-wide text-[#78716c]">
             <tr>

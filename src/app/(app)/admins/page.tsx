@@ -33,7 +33,7 @@ export default async function AdminsPage() {
           </h1>
           <p className="text-sm text-[#78716c]">Your admin account.</p>
         </header>
-        <section className="rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-sm">
+        <section className="rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-sm font-semibold text-[#1c1917]">
@@ -173,7 +173,7 @@ export default async function AdminsPage() {
       </header>
 
       {/* Invite an admin */}
-      <section className="mb-6 rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-sm">
+      <section className="mb-6 rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <h2 className="text-sm font-bold text-[#1c1917]">Invite an admin</h2>
         <p className="mt-0.5 text-xs text-[#78716c]">
           Creates a private link. They open it, set a password, then you approve
@@ -214,7 +214,7 @@ export default async function AdminsPage() {
             {pendingAdmins.map((u) => (
               <div
                 key={u.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-white p-3"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-white p-3"
               >
                 <div>
                   <p className="text-sm font-semibold text-[#1c1917]">{u.name}</p>
@@ -255,7 +255,7 @@ export default async function AdminsPage() {
       )}
 
       {/* Current admins */}
-      <section className="rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-sm">
+      <section className="rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <h2 className="text-sm font-bold text-[#1c1917]">Current admins</h2>
         <div className="mt-3 divide-y divide-[#f1ece3]">
           {admins.map((u) => {

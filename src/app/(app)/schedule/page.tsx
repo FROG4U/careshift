@@ -373,7 +373,7 @@ export default async function SchedulePage({
         <form
           method="get"
           action="/schedule"
-          className="mb-4 flex flex-wrap items-end gap-3 rounded-[20px] border border-[#e8e2d9] bg-white p-3 shadow-sm"
+          className="mb-4 flex flex-wrap items-end gap-3 rounded-[20px] border border-[#e8e2d9] bg-white p-3 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
         >
           <input type="hidden" name="branch" value={selected} />
 
@@ -428,7 +428,7 @@ export default async function SchedulePage({
             </select>
           </label>
 
-          <button className="rounded-lg bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:opacity-90">
+          <button className="rounded-lg bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90">
             Apply
           </button>
           {filtersOn && (

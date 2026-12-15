@@ -150,13 +150,13 @@ export function StaffClient({
         <div className="flex items-center gap-2">
           <Link
             href="/staff/pay-levels"
-            className="rounded-xl border border-[var(--border)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition hover:bg-[var(--background)]"
+            className="rounded-2xl border border-[var(--border)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition hover:bg-[var(--background)]"
           >
             Pay levels
           </Link>
           <button
             onClick={() => open(EMPTY)}
-            className="rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
+            className="rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90"
           >
             + Add staff
           </button>
@@ -165,7 +165,7 @@ export function StaffClient({
 
       {/* Active / Archived tabs + branch filter */}
       <div className="mb-4 flex flex-wrap items-center gap-3">
-      <div className="inline-flex rounded-xl border border-[var(--border)] bg-white p-1">
+      <div className="inline-flex rounded-2xl border border-[var(--border)] bg-white p-1">
         {(
           [
             ["ACTIVE", "Active", activeCount],
@@ -177,7 +177,7 @@ export function StaffClient({
             onClick={() => setStatus(key)}
             className={`rounded-lg px-4 py-1.5 text-sm font-semibold transition ${
               status === key
-                ? "bg-[var(--brand)] text-white shadow-sm"
+                ? "bg-[var(--brand)] text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
                 : "text-[var(--text-secondary)] hover:bg-[var(--background)]"
             }`}
           >
@@ -193,7 +193,7 @@ export function StaffClient({
           <select
             value={branch}
             onChange={(e) => setBranch(e.target.value)}
-            className="rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-sm font-medium text-[var(--text-primary)] outline-none focus:border-[var(--brand)]"
+            className="rounded-2xl border border-[var(--border)] bg-white px-3 py-2 text-sm font-medium text-[var(--text-primary)] outline-none focus:border-[var(--brand)]"
           >
             <option value="">All branches</option>
             {branches.map((b) => (
@@ -217,7 +217,7 @@ export function StaffClient({
         )}
       </div>
 
-      <div className="overflow-x-auto rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <table className="w-full text-sm">
           <thead className="border-b border-[var(--border)] bg-[var(--background)] text-left text-xs uppercase tracking-wide text-[var(--text-secondary)]">
             <tr>
@@ -383,7 +383,7 @@ export function StaffClient({
               </div>
 
               {/* Employment basis + pay level + live rate grid preview */}
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-3">
                 <div className="grid grid-cols-2 gap-3">
                   <label className="block text-sm font-medium text-[var(--text-primary)]">Employment
                     <select
@@ -488,7 +488,7 @@ export function StaffClient({
                   <input name="clearanceExpiry" type="date" defaultValue={editing.clearanceExpiry} className={field} /></label>
               </div>
 
-              <button className="mt-2 w-full rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white">
+              <button className="mt-2 w-full rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white">
                 {isNew ? "Save staff member" : "Save changes"}
               </button>
             </form>

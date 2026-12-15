@@ -35,7 +35,7 @@ export function ShiftTasks({
   const allDone = done === optimistic.length;
 
   return (
-    <section className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm">
+    <section className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
       <div className="mb-3 flex items-center justify-between">
         <h2 className="font-bold text-[#1c1917]">Tasks for this shift</h2>
         <span
@@ -60,7 +60,7 @@ export function ShiftTasks({
                   await toggleShiftTask(t.id);
                 })
               }
-              className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left transition active:scale-[0.99] disabled:opacity-60 ${
+              className={`flex w-full items-start gap-3 rounded-2xl border p-3 text-left transition active:scale-[0.99] disabled:opacity-60 ${
                 t.completed
                   ? "border-emerald-200 bg-emerald-50"
                   : "border-[#e8e2d9] bg-white"

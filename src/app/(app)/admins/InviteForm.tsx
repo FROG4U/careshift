@@ -88,7 +88,7 @@ export function InviteForm({ groups = [] }: { groups?: AccessGroup[] }) {
           </select>
         </label>
         {groups.length > 0 && (
-          <div className="basis-full overflow-x-auto rounded-xl border border-[#e8e2d9] bg-[#faf6ef]/60">
+          <div className="basis-full overflow-x-auto rounded-2xl border border-[#e8e2d9] bg-[#faf6ef]/60">
             <table className="w-full min-w-[30rem] text-sm">
               <thead>
                 <tr className="text-left text-[11px] font-semibold uppercase tracking-wide text-[#a8a29e]">
@@ -132,7 +132,7 @@ export function InviteForm({ groups = [] }: { groups?: AccessGroup[] }) {
         <button
           type="submit"
           disabled={pending}
-          className="rounded-lg px-4 py-2 text-sm font-semibold text-white shadow-sm disabled:opacity-60"
+          className="rounded-lg px-4 py-2 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] disabled:opacity-60"
           style={{ background: "var(--brand)" }}
         >
           {pending ? "Creating…" : "Create link"}

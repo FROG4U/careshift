@@ -226,7 +226,7 @@ export function ScheduleGrid({
         }}
         onDragEnd={() => setDragId(null)}
         onClick={() => setEditShift(s)}
-        className={`group/shift relative cursor-pointer rounded-lg border-l-4 ${c.border} ${c.bg} px-2 py-1.5 text-left shadow-sm active:cursor-grabbing`}
+        className={`group/shift relative cursor-pointer rounded-lg border-l-4 ${c.border} ${c.bg} px-2 py-1.5 text-left shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] active:cursor-grabbing`}
       >
         <div className="flex items-center gap-1.5">
           <span className={`h-2 w-2 shrink-0 rounded-full ${statusDot[s.status] ?? "bg-[#a8a29e]"}`} />
@@ -383,7 +383,7 @@ export function ScheduleGrid({
   }
 
   return (
-    <div className="overflow-hidden rounded-[20px] border border-[#e8e2d9] bg-white shadow-sm">
+    <div className="overflow-hidden rounded-[20px] border border-[#e8e2d9] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f1ece3] px-3 py-2">
         <div className="flex items-center gap-3">
           {/* Group rows by staff or by participant */}
@@ -399,7 +399,7 @@ export function ScheduleGrid({
                 onClick={() => setGroupBy(val)}
                 className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
                   groupBy === val
-                    ? "bg-white text-[#292524] shadow-sm"
+                    ? "bg-white text-[#292524] shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
                     : "text-[#78716c] hover:text-[#44403c]"
                 }`}
               >
@@ -425,7 +425,7 @@ export function ScheduleGrid({
             <button
               onClick={publishAll}
               disabled={pending}
-              className="rounded-lg bg-[var(--brand)] px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:opacity-90 disabled:opacity-60"
+              className="rounded-lg bg-[var(--brand)] px-3 py-1.5 text-xs font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90 disabled:opacity-60"
             >
               {pending
                 ? "Publishing…"

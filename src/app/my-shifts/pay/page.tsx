@@ -127,7 +127,7 @@ export default async function MyPayPage() {
   return (
     <div className="space-y-4 p-4">
       {/* Headline */}
-      <div className="rounded-[20px] bg-[var(--brand)] p-5 text-white shadow-sm">
+      <div className="rounded-[20px] bg-[var(--brand)] p-5 text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <div className="text-xs font-semibold uppercase tracking-wide opacity-70">
           {approved ? "Approved pay" : "Pay so far this period"}
         </div>
@@ -151,7 +151,7 @@ export default async function MyPayPage() {
       </div>
 
       {/* Breakdown of the total */}
-      <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm">
+      <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <div className="flex justify-between py-1.5 text-sm">
           <span className="text-[#78716c]">Shift pay</span>
           <span className="font-semibold text-[#1c1917]">
@@ -199,7 +199,7 @@ export default async function MyPayPage() {
             {lines.map(({ shift: s, line, needsNotes }) => (
               <div
                 key={s.id}
-                className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm"
+                className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">

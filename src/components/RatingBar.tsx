@@ -97,7 +97,7 @@ export function RatingStat({
   tone?: "muted" | "bad";
 }) {
   return (
-    <div className="rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-center">
+    <div className="rounded-2xl border border-[var(--border)] bg-white px-3 py-2 text-center">
       <div
         className={`text-base font-bold ${
           tone === "bad" && Number(value) > 0

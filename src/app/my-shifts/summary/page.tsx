@@ -101,14 +101,14 @@ export default async function SummaryPage({
   return (
     <div className="space-y-4 p-4">
         {/* Period toggle */}
-        <div className="flex gap-1 rounded-xl bg-[#e8e2d9]/70 p-1">
+        <div className="flex gap-1 rounded-2xl bg-[#e8e2d9]/70 p-1">
           {periods.map((p) => (
             <Link
               key={p.key}
               href={`/my-shifts/summary?period=${p.key}`}
               className={`flex-1 rounded-lg py-2 text-center text-sm font-semibold transition ${
                 period === p.key
-                  ? "bg-white text-[var(--brand)] shadow-sm"
+                  ? "bg-white text-[var(--brand)] shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
                   : "text-[#78716c]"
               }`}
             >
@@ -119,19 +119,19 @@ export default async function SummaryPage({
 
         {/* Totals */}
         <div className="grid grid-cols-3 gap-3">
-          <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 text-center shadow-sm">
+          <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 text-center shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
             <div className="text-2xl font-bold text-[#1c1917]">
               {totalHours.toFixed(1)}
             </div>
             <div className="text-xs text-[#78716c]">hours worked</div>
           </div>
-          <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 text-center shadow-sm">
+          <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 text-center shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
             <div className="text-2xl font-bold text-[#1c1917]">
               {totalKm.toFixed(1)}
             </div>
             <div className="text-xs text-[#78716c]">km travelled</div>
           </div>
-          <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 text-center shadow-sm">
+          <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 text-center shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
             <div className="text-2xl font-bold text-[#1c1917]">
               {shifts.length}
             </div>
@@ -140,7 +140,7 @@ export default async function SummaryPage({
         </div>
 
         {/* Per-client breakdown */}
-        <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm">
+        <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
           <h2 className="mb-3 text-sm font-semibold text-[#44403c]">
             By participant
           </h2>

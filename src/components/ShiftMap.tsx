@@ -158,7 +158,7 @@ export function ShiftMap({
   return (
     <div
       ref={ref}
-      className={`w-full bg-[#f1ece3] ${rounded ? "rounded-xl" : ""}`}
+      className={`w-full bg-[#f1ece3] ${rounded ? "rounded-2xl" : ""}`}
       style={{
         height: heightPx,
         minHeight: heightPx,

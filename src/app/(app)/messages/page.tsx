@@ -8,7 +8,7 @@ export default async function MessagesIndex({
   return (
     <div className="hidden flex-1 flex-col items-center justify-center text-center md:flex">
       {missing && (
-        <div className="mb-4 max-w-sm rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <div className="mb-4 max-w-sm rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
           That conversation isn&apos;t available — it may have been deleted, or
           you&apos;re not one of its members.
         </div>

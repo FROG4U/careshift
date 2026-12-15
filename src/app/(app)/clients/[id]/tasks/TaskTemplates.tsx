@@ -62,7 +62,7 @@ function TaskForm({
         else await createTaskTemplate(fd);
         onDone();
       }}
-      className="space-y-3 rounded-xl border border-[var(--border)] bg-[var(--background)] p-4"
+      className="space-y-3 rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4"
     >
       <input type="hidden" name="clientId" value={clientId} />
       {template && <input type="hidden" name="id" value={template.id} />}
@@ -233,7 +233,7 @@ export function TaskTemplates({
           ) : (
             <li
               key={t.id}
-              className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-[var(--border)] bg-white p-4 shadow-sm"
+              className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
             >
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
@@ -281,7 +281,7 @@ export function TaskTemplates({
       </ul>
 
       {templates.length === 0 && !adding && (
-        <div className="rounded-xl border border-[var(--border)] bg-white p-8 text-center text-sm text-[var(--text-secondary)]">
+        <div className="rounded-2xl border border-[var(--border)] bg-white p-8 text-center text-sm text-[var(--text-secondary)]">
           No tasks set yet. Add one and it appears on this participant&apos;s
           shifts for workers to tick off.
         </div>
@@ -292,7 +292,7 @@ export function TaskTemplates({
       ) : (
         <button
           onClick={() => setAdding(true)}
-          className="rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white shadow-sm"
+          className="rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
         >
           + Add task
         </button>

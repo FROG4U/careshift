@@ -69,7 +69,7 @@ export function InstallPrompt() {
     <div className="fixed inset-x-0 bottom-0 z-[200] flex justify-center p-4 pb-24 sm:pb-4">
       <div className="w-full max-w-md rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-xl">
         <div className="flex items-start gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--brand)] text-white">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--brand)] text-white">
             <span className="material-symbols-rounded">install_mobile</span>
           </div>
           <div className="min-w-0">
@@ -98,7 +98,7 @@ export function InstallPrompt() {
                 setDeferred(null);
                 hideForSession();
               }}
-              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90 active:scale-[0.98]"
+              className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90 active:scale-[0.98]"
             >
               <span className="material-symbols-rounded text-[18px]">install_mobile</span>
               Install
@@ -107,14 +107,14 @@ export function InstallPrompt() {
             <Link
               href="/install"
               onClick={hideForSession}
-              className="flex-1 rounded-xl bg-[var(--brand)] px-4 py-2.5 text-center text-sm font-bold text-white transition hover:opacity-90 active:scale-[0.98]"
+              className="flex-1 rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-center text-sm font-bold text-white transition hover:opacity-90 active:scale-[0.98]"
             >
               Show me how
             </Link>
           )}
           <button
             onClick={dismissForever}
-            className="rounded-xl px-4 py-2.5 text-sm font-semibold text-[var(--text-secondary)] transition hover:bg-[var(--background)]"
+            className="rounded-2xl px-4 py-2.5 text-sm font-semibold text-[var(--text-secondary)] transition hover:bg-[var(--background)]"
           >
             Maybe later
           </button>

@@ -209,7 +209,7 @@ function LocationFields({
   }
 
   return (
-    <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+    <div className="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-3">
       <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
         <span className="material-symbols-rounded text-[18px] text-[var(--brand)]">
           my_location
@@ -435,7 +435,7 @@ export function ParticipantsClient({
         </div>
         <button
           onClick={() => setEditing(EMPTY)}
-          className="rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
+          className="rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90"
         >
           + Add participant
         </button>
@@ -450,7 +450,7 @@ export function ParticipantsClient({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search name, NDIS number, address or phone…"
-          className="w-full rounded-xl border border-[var(--border)] bg-white py-2.5 pl-10 pr-9 text-sm outline-none transition focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/15"
+          className="w-full rounded-2xl border border-[var(--border)] bg-white py-2.5 pl-10 pr-9 text-sm outline-none transition focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/15"
         />
         {query && (
           <button
@@ -464,7 +464,7 @@ export function ParticipantsClient({
       </div>
 
       {/* Active / Archived tabs */}
-      <div className="mb-4 inline-flex rounded-xl border border-[var(--border)] bg-white p-1">
+      <div className="mb-4 inline-flex rounded-2xl border border-[var(--border)] bg-white p-1">
         {(
           [
             ["ACTIVE", "Active", activeCount],
@@ -476,7 +476,7 @@ export function ParticipantsClient({
             onClick={() => setStatus(key)}
             className={`rounded-lg px-4 py-1.5 text-sm font-semibold transition ${
               status === key
-                ? "bg-[var(--brand)] text-white shadow-sm"
+                ? "bg-[var(--brand)] text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
                 : "text-[var(--text-secondary)] hover:bg-[var(--background)]"
             }`}
           >
@@ -499,7 +499,7 @@ export function ParticipantsClient({
               onClick={() => setFilter(t)}
               className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
                 active
-                  ? "bg-[var(--brand)] text-white shadow-sm"
+                  ? "bg-[var(--brand)] text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
                   : "bg-white border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--background)]"
               }`}
             >
@@ -512,7 +512,7 @@ export function ParticipantsClient({
         })}
       </div>
 
-      <div className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
+      <div className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <table className="w-full text-sm">
           <thead className="border-b border-[var(--border)] bg-[var(--background)] text-left text-xs uppercase tracking-wide text-[var(--text-secondary)]">
             <tr>
@@ -663,7 +663,7 @@ export function ParticipantsClient({
             {!isNew && (
               <Link
                 href={`/clients/${editing.id}/plan`}
-                className="mb-4 flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 transition hover:border-[var(--brand)] hover:bg-blue-50"
+                className="mb-4 flex items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 transition hover:border-[var(--brand)] hover:bg-blue-50"
               >
                 <span className="flex items-center gap-3">
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--pastel-blue)]">
@@ -689,7 +689,7 @@ export function ParticipantsClient({
             {!isNew && (
               <Link
                 href={`/clients/${editing.id}/care-plan`}
-                className="mb-4 flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 transition hover:border-[var(--brand)] hover:bg-blue-50"
+                className="mb-4 flex items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 transition hover:border-[var(--brand)] hover:bg-blue-50"
               >
                 <span className="flex items-center gap-3">
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--pastel-blue)]">
@@ -848,7 +848,7 @@ export function ParticipantsClient({
               {chargesFor(editing.branchId) && (
               <>
               {/* ── Charge rates ── */}
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-3">
                 <div className="text-sm font-semibold text-[var(--text-primary)]">
                   Charge rates for this participant
                 </div>
@@ -944,7 +944,7 @@ export function ParticipantsClient({
                 </label>
               </div>
 
-              <button className="mt-2 w-full rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90">
+              <button className="mt-2 w-full rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90">
                 {isNew ? "Save participant" : "Save changes"}
               </button>
             </form>

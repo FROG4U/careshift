@@ -58,7 +58,7 @@ export function NotificationBell({
       {open && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 z-50 mt-2 w-80 max-w-[85vw] overflow-hidden rounded-xl border border-[#e8e2d9] bg-white shadow-xl">
+          <div className="absolute right-0 z-50 mt-2 w-80 max-w-[85vw] overflow-hidden rounded-2xl border border-[#e8e2d9] bg-white shadow-xl">
             <div className="border-b border-[#f1ece3] px-4 py-2.5 text-sm font-semibold text-[#292524]">
               Notifications
             </div>

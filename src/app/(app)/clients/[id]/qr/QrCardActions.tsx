@@ -40,10 +40,10 @@ export function QrCardActions({
     <button
       onClick={run}
       disabled={pending}
-      className={`rounded-xl px-4 py-2 text-sm font-semibold disabled:opacity-60 ${
+      className={`rounded-2xl px-4 py-2 text-sm font-semibold disabled:opacity-60 ${
         hasCard
           ? "border border-[var(--border)] bg-white text-[var(--text-primary)]"
-          : "bg-[var(--brand)] text-white shadow-sm"
+          : "bg-[var(--brand)] text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
       }`}
     >
       {pending

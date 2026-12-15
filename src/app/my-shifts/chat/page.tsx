@@ -114,7 +114,7 @@ export default async function WorkerChatPage() {
           No conversations yet. Tap the pencil to message someone in your team.
         </div>
       ) : (
-        <div className="overflow-hidden rounded-[20px] border border-[#e8e2d9] bg-white shadow-sm">
+        <div className="overflow-hidden rounded-[20px] border border-[#e8e2d9] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
           {convos.map((c) => (
             <Link
               key={c.id}

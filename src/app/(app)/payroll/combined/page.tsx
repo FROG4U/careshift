@@ -146,7 +146,7 @@ export default async function CombinedPayRunPage({
           <Link
             key={r.id}
             href={`/payroll/${r.id}`}
-            className="rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-sm shadow-sm transition hover:border-[var(--brand)]"
+            className="rounded-2xl border border-[var(--border)] bg-white px-3 py-2 text-sm shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:border-[var(--brand)]"
           >
             <span className="font-semibold text-[var(--text-primary)]">{r.branch?.name}</span>{" "}
             <span className="text-[var(--text-secondary)]">
@@ -159,7 +159,7 @@ export default async function CombinedPayRunPage({
       </div>
 
       {pendingCount > 0 && !allDone && (
-        <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <div className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
           {pendingCount} shift{pendingCount === 1 ? " is" : "s are"} still awaiting
           approval and {pendingCount === 1 ? "is" : "are"} not included below.
           Approve or reject {pendingCount === 1 ? "it" : "them"} in Timesheets before
@@ -178,7 +178,7 @@ export default async function CombinedPayRunPage({
             money(totals.wagePay * tenant.superRate),
           ],
         ].map(([label, value]) => (
-          <div key={label} className="rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-sm">
+          <div key={label} className="rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
             <div className="text-xl font-bold text-[var(--text-primary)]">{value}</div>
             <div className="text-xs text-[var(--text-secondary)]">{label}</div>
           </div>
@@ -186,7 +186,7 @@ export default async function CombinedPayRunPage({
       </div>
 
       {rows.some((r) => r.unrated) && (
-        <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <div className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
           Some shifts have no matching rate (worker has no pay level, or the level
           has no rate for that stream/day). Those lines are costed at $0 - set the
           worker&apos;s pay level to fix.

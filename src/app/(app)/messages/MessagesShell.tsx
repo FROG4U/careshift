@@ -249,7 +249,7 @@ function NewChat({
                 setPicked([]);
               }}
               className={`rounded-md px-3 py-1.5 text-sm font-semibold transition ${
-                mode === m ? "bg-white text-[var(--text-primary)] shadow-sm" : "text-[var(--text-secondary)]"
+                mode === m ? "bg-white text-[var(--text-primary)] shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]" : "text-[var(--text-secondary)]"
               }`}
             >
               {m === "DIRECT" ? "One-to-one" : "Group"}
@@ -262,7 +262,7 @@ function NewChat({
             value={groupName}
             onChange={(e) => setGroupName(e.target.value)}
             placeholder="Group name (e.g. Brisbane Team)"
-            className="mb-3 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-sm outline-none focus:border-[var(--brand)]"
+            className="mb-3 w-full rounded-2xl border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-sm outline-none focus:border-[var(--brand)]"
           />
         )}
 
@@ -273,7 +273,7 @@ function NewChat({
               <button
                 key={u.id}
                 onClick={() => (mode === "DIRECT" ? setPicked([u.id]) : toggle(u.id))}
-                className={`flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition ${
+                className={`flex w-full items-center gap-3 rounded-2xl px-2 py-2 text-left transition ${
                   on ? "bg-blue-50" : "hover:bg-[var(--background)]"
                 }`}
               >
@@ -295,7 +295,7 @@ function NewChat({
         </div>
 
         {error && (
-          <p className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
+          <p className="mt-3 rounded-2xl bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
             {error}
           </p>
         )}
@@ -303,7 +303,7 @@ function NewChat({
         <button
           onClick={go}
           disabled={busy || (mode === "DIRECT" ? picked.length === 0 : !groupName.trim() || picked.length === 0)}
-          className="mt-4 w-full rounded-xl bg-[var(--brand)] px-4 py-3 text-sm font-bold text-white disabled:opacity-50"
+          className="mt-4 w-full rounded-2xl bg-[var(--brand)] px-4 py-3 text-sm font-bold text-white disabled:opacity-50"
         >
           {busy
             ? "Opening…"

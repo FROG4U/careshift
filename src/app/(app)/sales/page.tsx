@@ -127,7 +127,7 @@ export default async function SalesPage({
     tone?: "revenue" | "cost" | "profit";
   }) => (
     <div
-      className={`rounded-[20px] p-5 shadow-sm ${
+      className={`rounded-[20px] p-5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] ${
         tone === "profit"
           ? "bg-[var(--brand)] text-white"
           : "border border-[var(--border)] bg-white"
@@ -179,7 +179,7 @@ export default async function SalesPage({
           href={`/sales-doc${qs({ custom: "keep" })}`}
           target="_blank"
           rel="noreferrer"
-          className="flex items-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white shadow-sm"
+          className="flex items-center gap-2 rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
         >
           <span className="material-symbols-rounded text-[18px]">picture_as_pdf</span>
           Download PDF
@@ -250,7 +250,7 @@ export default async function SalesPage({
               type="date"
               name="from"
               defaultValue={sp.from ?? ""}
-              className="mt-1 block rounded-xl border border-[var(--border)] px-3 py-2 text-sm"
+              className="mt-1 block rounded-2xl border border-[var(--border)] px-3 py-2 text-sm"
             />
           </label>
           <label className="text-xs font-semibold text-[var(--text-secondary)]">
@@ -259,7 +259,7 @@ export default async function SalesPage({
               type="date"
               name="to"
               defaultValue={sp.to ?? ""}
-              className="mt-1 block rounded-xl border border-[var(--border)] px-3 py-2 text-sm"
+              className="mt-1 block rounded-2xl border border-[var(--border)] px-3 py-2 text-sm"
             />
           </label>
 
@@ -268,7 +268,7 @@ export default async function SalesPage({
             <select
               name="client"
               defaultValue={clientId ?? ""}
-              className="mt-1 block rounded-xl border border-[var(--border)] px-3 py-2 text-sm"
+              className="mt-1 block rounded-2xl border border-[var(--border)] px-3 py-2 text-sm"
             >
               <option value="">All participants</option>
               {clients.map((c) => (
@@ -285,7 +285,7 @@ export default async function SalesPage({
               <select
                 name="branch"
                 defaultValue={branchId ?? ""}
-                className="mt-1 block rounded-xl border border-[var(--border)] px-3 py-2 text-sm"
+                className="mt-1 block rounded-2xl border border-[var(--border)] px-3 py-2 text-sm"
               >
                 <option value="">All branches</option>
                 {branches.map((b) => (
@@ -303,7 +303,7 @@ export default async function SalesPage({
             <input type="hidden" name="offset" value={offset} />
           )}
 
-          <button className="rounded-xl bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white">
+          <button className="rounded-2xl bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white">
             Apply
           </button>
         </form>
@@ -349,7 +349,7 @@ export default async function SalesPage({
       </div>
 
       {unratedCount > 0 && (
-        <p className="mb-6 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <p className="mb-6 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
           <strong>{unratedCount}</strong> shift{unratedCount === 1 ? "" : "s"} had
           no charge rate, so they count as $0 income and drag the profit down.
           Set rates in{" "}
@@ -361,7 +361,7 @@ export default async function SalesPage({
       )}
 
       {/* Trend */}
-      <section className="mb-6 rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-sm">
+      <section className="mb-6 rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="font-semibold text-[var(--text-primary)]">
             Income vs cost
@@ -450,7 +450,7 @@ function Breakdown({
   const peak = Math.max(1, ...rows.map(([, t]) => Math.abs(metric(t))));
 
   return (
-    <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-sm">
+    <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
       <h2 className="mb-4 font-semibold text-[var(--text-primary)]">{title}</h2>
       {rows.length === 0 ? (
         <p className="text-sm text-[var(--text-secondary)]">Nothing yet.</p>

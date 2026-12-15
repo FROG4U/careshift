@@ -61,7 +61,7 @@ export default async function LeavePage() {
       </header>
 
       {/* Pending */}
-      <section className="mb-6 overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
+      <section className="mb-6 overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <div className="border-b border-[var(--border)] px-5 py-3">
           <h2 className="font-bold text-[var(--text-primary)]">
             Awaiting approval{" "}
@@ -119,13 +119,13 @@ export default async function LeavePage() {
                     />
                     <form action={approveAvailability}>
                       <input type="hidden" name="id" value={a.id} />
-                      <button className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90">
+                      <button className="rounded-2xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90">
                         Approve
                       </button>
                     </form>
                     <form action={rejectAvailability}>
                       <input type="hidden" name="id" value={a.id} />
-                      <button className="rounded-xl border border-[var(--border)] px-4 py-2 text-sm font-semibold text-[var(--text-secondary)] transition hover:bg-[var(--background)]">
+                      <button className="rounded-2xl border border-[var(--border)] px-4 py-2 text-sm font-semibold text-[var(--text-secondary)] transition hover:bg-[var(--background)]">
                         Decline
                       </button>
                     </form>
@@ -139,7 +139,7 @@ export default async function LeavePage() {
 
       {/* History */}
       {decided.length > 0 && (
-        <section className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
+        <section className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
           <div className="border-b border-[var(--border)] px-5 py-3">
             <h2 className="font-bold text-[var(--text-primary)]">Recent decisions</h2>
           </div>

@@ -85,7 +85,7 @@ export function InstallApp() {
             await deferred.userChoice;
             setDeferred(null);
           }}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-3.5 text-sm font-bold text-white shadow-sm transition hover:opacity-90 active:scale-[0.98]"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--brand)] px-4 py-3.5 text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90 active:scale-[0.98]"
         >
           <span className="material-symbols-rounded text-[20px]">install_mobile</span>
           Install PCG Care

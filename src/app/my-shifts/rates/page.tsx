@@ -42,7 +42,7 @@ export default async function MyRatesPage() {
 
   return (
     <div className="space-y-4 p-4">
-      <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-sm">
+      <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <h1 className="text-lg font-bold text-[#1c1917]">My pay rates</h1>
         <div className="mt-3 space-y-2 text-sm">
           <div className="flex justify-between">
@@ -66,7 +66,7 @@ export default async function MyRatesPage() {
         </div>
 
         {casual && (
-          <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-800">
+          <p className="mt-3 rounded-2xl bg-amber-50 px-3 py-2 text-xs text-amber-800">
             You&apos;re casual, so the {Math.round(CASUAL_LOADING * 100)}% casual
             loading is already included in every rate below.
           </p>
@@ -81,7 +81,7 @@ export default async function MyRatesPage() {
         streams.map((stream) => (
           <div
             key={stream}
-            className="overflow-hidden rounded-[20px] border border-[#e8e2d9] bg-white shadow-sm"
+            className="overflow-hidden rounded-[20px] border border-[#e8e2d9] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
           >
             <div className="flex items-center justify-between border-b border-[#f1ece3] px-4 py-3">
               <h2 className="font-semibold text-[#1c1917]">

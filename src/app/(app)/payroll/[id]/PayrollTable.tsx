@@ -132,7 +132,7 @@ export function PayrollTable({
   return (
     <>
       {gaps.length > 0 && (
-        <div className="mb-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <div className="mb-3 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
           <p className="font-semibold">
             Check {gaps.length === 1 ? "this rate" : "these rates"} before you
             complete the run
@@ -152,7 +152,7 @@ export function PayrollTable({
         </div>
       )}
 
-    <section className="overflow-x-auto rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
+    <section className="overflow-x-auto rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
       {report.length > 0 && (
         <div className="no-print flex items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-2.5 text-sm">
           <span className="text-[var(--text-secondary)]">
@@ -255,7 +255,7 @@ export function PayrollTable({
                 {isOpen && (
                   <tr className="bg-[var(--background)]">
                     <td colSpan={8} className="px-5 py-4">
-                      <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-white">
+                      <div className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-white">
                         <table className="w-full text-xs">
                           <thead className="border-b border-[var(--border)] text-left uppercase tracking-wide text-[var(--text-muted)]">
                             <tr>
@@ -352,7 +352,7 @@ export function PayrollTable({
                             typing 5.3 where the worker did 5.2692 hours moves
                             the total by a dollar or two. These are the exact
                             figures, one line per earnings rate. */}
-                        <div className="mt-4 rounded-xl border border-[var(--border)] bg-white p-3">
+                        <div className="mt-4 rounded-2xl border border-[var(--border)] bg-white p-3">
                           <div className="mb-2 flex items-center gap-2">
                             <span className="material-symbols-rounded text-[16px] text-[var(--text-secondary)]">
                               content_copy

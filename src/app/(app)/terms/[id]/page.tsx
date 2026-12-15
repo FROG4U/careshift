@@ -99,7 +99,7 @@ export default async function TermsVersionPage({
               ].map(([label, value]) => (
                 <div
                   key={label}
-                  className="rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-sm"
+                  className="rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
                 >
                   <div className="text-xl font-bold text-[var(--text-primary)]">
                     {value}
@@ -111,7 +111,7 @@ export default async function TermsVersionPage({
           )}
 
           {report && report.accepted.length > 0 && (
-            <section className="mb-5 overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
+            <section className="mb-5 overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
               <div className="border-b border-[var(--border)] px-5 py-3">
                 <h2 className="text-sm font-bold text-[var(--text-primary)]">
                   Signature sheet
@@ -195,7 +195,7 @@ export default async function TermsVersionPage({
             </section>
           )}
 
-          <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-sm">
+          <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
             <h2 className="mb-4 text-lg font-bold text-[var(--text-primary)]">
               {version.title}
             </h2>

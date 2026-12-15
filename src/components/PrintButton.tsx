@@ -33,7 +33,7 @@ export function PrintButton({
     <div className="no-print mb-5 flex items-center gap-2 print:hidden">
       <button
         onClick={() => window.print()}
-        className="flex items-center gap-2 rounded-lg bg-[var(--brand,#003146)] px-4 py-2 text-sm font-semibold text-white shadow-sm"
+        className="flex items-center gap-2 rounded-lg bg-[var(--brand,#003146)] px-4 py-2 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
       >
         <span className="material-symbols-rounded text-[18px]">print</span>
         Print / Save as PDF

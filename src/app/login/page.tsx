@@ -29,10 +29,10 @@ export default function LoginPage() {
           }}
         />
         <div className="absolute bottom-0 left-0 p-10 text-white">
-          <p className="text-2xl font-bold leading-snug drop-shadow-sm">
+          <p className="text-2xl font-bold leading-snug drop-shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
             Care that shows up.
           </p>
-          <p className="mt-1 max-w-sm text-sm text-white/85 drop-shadow-sm">
+          <p className="mt-1 max-w-sm text-sm text-white/85 drop-shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
             Rostering, clock-in and compliance — all in one place for your team.
           </p>
         </div>
@@ -72,7 +72,7 @@ export default function LoginPage() {
                 type="email"
                 required
                 autoComplete="email"
-                className="rounded-xl border border-[#e8e2d9] bg-[#faf6ef] px-3.5 py-2.5 text-sm outline-none transition focus:border-[#003146] focus:bg-white focus:ring-2 focus:ring-[#003146]/15"
+                className="rounded-2xl border border-[#e8e2d9] bg-[#faf6ef] px-3.5 py-2.5 text-sm outline-none transition focus:border-[#003146] focus:bg-white focus:ring-2 focus:ring-[#003146]/15"
               />
             </label>
 
@@ -83,12 +83,12 @@ export default function LoginPage() {
                 type="password"
                 required
                 autoComplete="current-password"
-                className="rounded-xl border border-[#e8e2d9] bg-[#faf6ef] px-3.5 py-2.5 text-sm outline-none transition focus:border-[#003146] focus:bg-white focus:ring-2 focus:ring-[#003146]/15"
+                className="rounded-2xl border border-[#e8e2d9] bg-[#faf6ef] px-3.5 py-2.5 text-sm outline-none transition focus:border-[#003146] focus:bg-white focus:ring-2 focus:ring-[#003146]/15"
               />
             </label>
 
             {state?.error && (
-              <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                 {state.error}
               </div>
             )}
@@ -96,7 +96,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={pending}
-              className="mt-1 w-full rounded-xl px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
+              className="mt-1 w-full rounded-2xl px-4 py-3 text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
               style={{ background: NAVY }}
             >
               {pending ? "Signing in…" : "Sign in →"}

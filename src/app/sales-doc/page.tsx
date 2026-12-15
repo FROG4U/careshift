@@ -111,7 +111,7 @@ export default async function SalesDoc({
       >
         <div className="flex items-center gap-3">
           <div
-            className="flex h-11 w-11 items-center justify-center rounded-xl text-lg font-bold text-white"
+            className="flex h-11 w-11 items-center justify-center rounded-2xl text-lg font-bold text-white"
             style={{ background: brand }}
           >
             {tenant.name[0]}

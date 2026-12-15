@@ -75,7 +75,7 @@ export function BroadcastGuard({ item }: { item: PendingBroadcast }) {
         <button
           onClick={acknowledge}
           disabled={pending}
-          className="mt-6 w-full rounded-xl px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:opacity-90 disabled:opacity-60"
+          className="mt-6 w-full rounded-2xl px-4 py-3 text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90 disabled:opacity-60"
           style={{ background: "var(--brand)" }}
         >
           {pending ? "Saving…" : "I've read this"}

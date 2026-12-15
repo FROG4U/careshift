@@ -34,7 +34,7 @@ export function GeofenceMap({ label }: { label?: string }) {
       </div>
 
       {label && (
-        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-[#57534e] shadow-sm backdrop-blur">
+        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-[#57534e] shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] backdrop-blur">
           {label}
         </div>
       )}

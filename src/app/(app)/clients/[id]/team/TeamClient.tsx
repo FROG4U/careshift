@@ -45,13 +45,13 @@ export function TeamClient({
         <button
           onClick={() => setPicking(true)}
           disabled={available.length === 0}
-          className="rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 disabled:opacity-50"
+          className="rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90 disabled:opacity-50"
         >
           + Add worker
         </button>
       </header>
 
-      <section className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
+      <section className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <div className="border-b border-[var(--border)] px-5 py-3">
           <h2 className="font-bold text-[var(--text-primary)]">
             Allocated workers{" "}

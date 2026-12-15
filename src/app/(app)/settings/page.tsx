@@ -64,7 +64,7 @@ export default async function SettingsPage() {
         </p>
       </header>
 
-      <div className="max-w-lg rounded-[20px] border border-[#e8e2d9] bg-white p-6 shadow-sm">
+      <div className="max-w-lg rounded-[20px] border border-[#e8e2d9] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <h2 className="mb-4 font-semibold text-[#1c1917]">Branding</h2>
         <form action={updateBranding} className="space-y-4">
           <label className="block text-sm font-medium text-[#44403c]">
@@ -92,7 +92,7 @@ export default async function SettingsPage() {
       </div>
 
       {/* Worker sign-up — company code + registration link */}
-      <div className="mt-6 max-w-lg rounded-[20px] border border-[#e8e2d9] bg-white p-6 shadow-sm">
+      <div className="mt-6 max-w-lg rounded-[20px] border border-[#e8e2d9] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <h2 className="mb-1 font-semibold text-[#1c1917]">Worker sign-up</h2>
         <p className="mb-4 text-sm text-[#78716c]">
           Support workers register themselves at the link below using this code.
@@ -103,7 +103,7 @@ export default async function SettingsPage() {
           for you to accept or decline.
         </p>
 
-        <div className="rounded-xl border border-[#e8e2d9] bg-[#faf6ef] p-4">
+        <div className="rounded-2xl border border-[#e8e2d9] bg-[#faf6ef] p-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-[#a8a29e]">
             Company code
           </p>
@@ -181,7 +181,7 @@ export default async function SettingsPage() {
 
       {/* How paid time is rounded — changes what workers are paid, so it
           lives on its own rather than buried in the attendance card. */}
-      <div className="mt-6 max-w-lg rounded-[20px] border border-[#e8e2d9] bg-white p-6 shadow-sm">
+      <div className="mt-6 max-w-lg rounded-[20px] border border-[#e8e2d9] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <h2 className="mb-1 font-semibold text-[#1c1917]">Paid time rounding</h2>
         <p className="mb-4 text-sm text-[#78716c]">
           Paying to the exact minute gives figures like 11.6170 hours, which
@@ -217,7 +217,7 @@ export default async function SettingsPage() {
             branches.
           </p>
 
-          <label className="flex items-start gap-2 rounded-xl border border-[#e8e2d9] p-3 text-xs text-[#57534e]">
+          <label className="flex items-start gap-2 rounded-2xl border border-[#e8e2d9] p-3 text-xs text-[#57534e]">
             <input
               type="checkbox"
               name="minEngagementOnDuties"
@@ -238,7 +238,7 @@ export default async function SettingsPage() {
           </label>
           <button
             type="submit"
-            className="rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
+            className="rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90"
           >
             Save rounding
           </button>
@@ -246,7 +246,7 @@ export default async function SettingsPage() {
       </div>
 
       {/* Attendance thresholds — drive the worker reliability score */}
-      <div className="mt-6 max-w-lg rounded-[20px] border border-[#e8e2d9] bg-white p-6 shadow-sm">
+      <div className="mt-6 max-w-lg rounded-[20px] border border-[#e8e2d9] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <h2 className="mb-1 font-semibold text-[#1c1917]">
           Attendance &amp; reliability
         </h2>
@@ -342,7 +342,7 @@ export default async function SettingsPage() {
       </div>
 
       {/* Leave & time off */}
-      <div className="mt-6 max-w-lg rounded-[20px] border border-[#e8e2d9] bg-white p-6 shadow-sm">
+      <div className="mt-6 max-w-lg rounded-[20px] border border-[#e8e2d9] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <h2 className="mb-1 font-semibold text-[#1c1917]">Leave &amp; Time Off</h2>
         <p className="mb-4 text-sm text-[#78716c]">
           Yearly allowances used to work out each worker&apos;s balance.
@@ -372,7 +372,7 @@ export default async function SettingsPage() {
               />
             </label>
           </div>
-          <label className="flex items-center gap-3 rounded-xl bg-[#faf6ef] px-4 py-3">
+          <label className="flex items-center gap-3 rounded-2xl bg-[#faf6ef] px-4 py-3">
             <input
               type="checkbox"
               name="showLeaveBalance"
@@ -395,7 +395,7 @@ export default async function SettingsPage() {
       {/* Public holidays — drive the public-holiday pay rate */}
       <Link
         href="/settings/holidays"
-        className="mt-6 flex max-w-lg items-center justify-between rounded-[20px] border border-[#e8e2d9] bg-white p-6 shadow-sm transition hover:border-[var(--brand)]"
+        className="mt-6 flex max-w-lg items-center justify-between rounded-[20px] border border-[#e8e2d9] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:border-[var(--brand)]"
       >
         <div>
           <h2 className="font-semibold text-[#1c1917]">Public Holidays</h2>
@@ -414,7 +414,7 @@ export default async function SettingsPage() {
       {session.role === "SUPER_ADMIN" && (
         <Link
           href="/settings/api"
-          className="mt-6 flex max-w-lg items-center justify-between rounded-[20px] border border-[#e8e2d9] bg-white p-6 shadow-sm transition hover:border-[var(--brand)]"
+          className="mt-6 flex max-w-lg items-center justify-between rounded-[20px] border border-[#e8e2d9] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:border-[var(--brand)]"
         >
           <div>
             <h2 className="font-semibold text-[#1c1917]">Data export (API)</h2>
@@ -429,7 +429,7 @@ export default async function SettingsPage() {
         </Link>
       )}
 
-      <div className="mt-6 max-w-lg rounded-[20px] border border-[#e8e2d9] bg-white p-6 shadow-sm">
+      <div className="mt-6 max-w-lg rounded-[20px] border border-[#e8e2d9] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <h2 className="mb-2 font-semibold text-[#1c1917]">Plan</h2>
         <p className="text-sm text-[#78716c]">
           You&apos;re on the{" "}

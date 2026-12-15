@@ -468,7 +468,7 @@ export function Thread({
       >
         {dragOver && (
           <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
-            <span className="rounded-xl bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white shadow-lg">
+            <span className="rounded-2xl bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white shadow-lg">
               Drop the image to attach it
             </span>
           </div>
@@ -518,7 +518,7 @@ export function Thread({
                     className={`bubble ${mine ? "bubble-me" : "bubble-them"} whitespace-pre-wrap break-words rounded-[20px] px-3.5 py-2 text-[15px] leading-snug ${
                       mine
                         ? "bg-[var(--brand)] text-white"
-                        : "bg-white text-[var(--text-primary)] shadow-sm"
+                        : "bg-white text-[var(--text-primary)] shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
                     }`}
                     onDoubleClick={() => {
                       const fd = new FormData();
@@ -531,7 +531,7 @@ export function Thread({
                       <img
                         src={m.attachmentUrl}
                         alt="attachment"
-                        className="mb-1 max-h-64 rounded-xl"
+                        className="mb-1 max-h-64 rounded-2xl"
                       />
                     )}
                     {m.body && <span>{renderBody(m.body)}</span>}
@@ -543,7 +543,7 @@ export function Thread({
                   {/* Like badge */}
                   {m.likes.length > 0 && (
                     <div
-                      className={`absolute -bottom-2 ${mine ? "left-1" : "right-1"} flex items-center gap-0.5 rounded-full border border-[var(--border)] bg-white px-1.5 py-0.5 text-[11px] shadow-sm`}
+                      className={`absolute -bottom-2 ${mine ? "left-1" : "right-1"} flex items-center gap-0.5 rounded-full border border-[var(--border)] bg-white px-1.5 py-0.5 text-[11px] shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]`}
                       title={m.likes.map((l) => l.name).join(", ")}
                     >
                       ❤️ {m.likes.length}
@@ -604,7 +604,7 @@ export function Thread({
         {/* Someone is typing */}
         {typing.length > 0 && (
           <div className="flex justify-start">
-            <div className="flex items-center gap-1.5 rounded-[20px] rounded-bl-md bg-white px-3 py-2 shadow-sm">
+            <div className="flex items-center gap-1.5 rounded-[20px] rounded-bl-md bg-white px-3 py-2 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
               <span className="flex gap-1">
                 <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#a8a29e] [animation-delay:-0.3s]" />
                 <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#a8a29e] [animation-delay:-0.15s]" />
@@ -653,7 +653,7 @@ export function Thread({
           </div>
         )}
         {uploading && (
-          <div className="mb-2 flex items-center gap-2 rounded-xl bg-[var(--background)] px-3 py-2 text-xs text-[var(--text-secondary)]">
+          <div className="mb-2 flex items-center gap-2 rounded-2xl bg-[var(--background)] px-3 py-2 text-xs text-[var(--text-secondary)]">
             <span className="material-symbols-rounded animate-spin text-[16px]">
               progress_activity
             </span>
@@ -662,7 +662,7 @@ export function Thread({
         )}
 
         {uploadError && (
-          <div className="mb-2 flex items-center justify-between gap-2 rounded-xl bg-red-50 px-3 py-2 text-xs text-red-700">
+          <div className="mb-2 flex items-center justify-between gap-2 rounded-2xl bg-red-50 px-3 py-2 text-xs text-red-700">
             <span>{uploadError}</span>
             <button
               onClick={() => setUploadError(null)}
@@ -684,7 +684,7 @@ export function Thread({
 
         {/* @mention picker */}
         {mention && mention.length > 0 && (
-          <div className="mb-2 overflow-hidden rounded-xl border border-[var(--border)]">
+          <div className="mb-2 overflow-hidden rounded-2xl border border-[var(--border)]">
             {mention.map((mm) => (
               <button
                 key={mm.id}

@@ -144,7 +144,7 @@ export type ShiftDetailData = {
 };
 
 const box =
-  "mt-1 w-full rounded-xl border border-[#e8e2d9] bg-white px-3 py-2.5 text-sm outline-none transition focus:border-[var(--brand)] focus:ring-2 focus:ring-blue-100";
+  "mt-1 w-full rounded-2xl border border-[#e8e2d9] bg-white px-3 py-2.5 text-sm outline-none transition focus:border-[var(--brand)] focus:ring-2 focus:ring-blue-100";
 
 const approvalStyle: Record<string, string> = {
   PENDING: "bg-amber-50 text-amber-700",
@@ -277,7 +277,7 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
               {/* Worker */}
               <div className="mt-3 flex items-center gap-3">
                 <div
-                  className="flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold text-white shadow-sm"
+                  className="flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
                   style={{ background: "var(--brand)" }}
                 >
                   {initials(data.worker)}
@@ -343,7 +343,7 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
               )}
 
               {data.holidayName && (
-                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5">
+                <div className="rounded-2xl border border-rose-200 bg-rose-50 px-3.5 py-2.5">
                   <p className="text-sm font-semibold text-rose-900">
                     Public holiday - {data.holidayName}
                   </p>
@@ -404,7 +404,7 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
                     Driving overview
                   </div>
                   {!data.driving.reliable && (
-                    <div className="mb-3 rounded-xl border border-amber-200 bg-amber-50 p-3">
+                    <div className="mb-3 rounded-2xl border border-amber-200 bg-amber-50 p-3">
                       <div className="flex items-center gap-1.5 text-sm font-semibold text-amber-900">
                         <Icon name="gps_off" className="text-[16px] text-amber-600" />
                         Speed can&apos;t be assessed for this trip
@@ -420,7 +420,7 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
                   )}
 
                   <div className="grid grid-cols-3 gap-2.5">
-                    <div className="rounded-xl bg-[#faf6ef] p-3 text-center">
+                    <div className="rounded-2xl bg-[#faf6ef] p-3 text-center">
                       <div className="text-lg font-bold text-[#1c1917]">
                         {data.driving.maxKmh || "-"}
                         <span className="text-xs font-medium text-[#a8a29e]"> km/h</span>
@@ -429,7 +429,7 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
                         Top speed
                       </div>
                     </div>
-                    <div className="rounded-xl bg-[#faf6ef] p-3 text-center">
+                    <div className="rounded-2xl bg-[#faf6ef] p-3 text-center">
                       <div className="text-lg font-bold text-[#1c1917]">
                         {data.driving.avgKmh || "-"}
                         <span className="text-xs font-medium text-[#a8a29e]"> km/h</span>
@@ -439,7 +439,7 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
                       </div>
                     </div>
                     <div
-                      className={`rounded-xl p-3 text-center ${
+                      className={`rounded-2xl p-3 text-center ${
                         data.driving.events.length ? "bg-red-50" : "bg-emerald-50"
                       }`}
                     >
@@ -561,7 +561,7 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
                     {data.transports.map((t) => (
                       <div
                         key={t.id}
-                        className="flex items-center gap-3 rounded-xl bg-[#faf6ef] px-3 py-2"
+                        className="flex items-center gap-3 rounded-2xl bg-[#faf6ef] px-3 py-2"
                       >
                         <Icon
                           name="directions_car"
@@ -604,7 +604,7 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
 
                 {data.qrClock && (
                   <div
-                    className={`rounded-xl border p-3 ${
+                    className={`rounded-2xl border p-3 ${
                       data.qrClock.anyWithoutLocation || data.qrClock.anyFarAway
                         ? "border-amber-300 bg-amber-50"
                         : "border-emerald-200 bg-emerald-50"
@@ -697,7 +697,7 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
                 )}
 
                 {data.manualEntry && (
-                  <div className="rounded-xl border border-violet-200 bg-violet-50 p-3">
+                  <div className="rounded-2xl border border-violet-200 bg-violet-50 p-3">
                     <div className="flex items-center gap-1 text-sm font-medium text-[#44403c]">
                       <Icon name="post_add" className="text-[16px] text-violet-600" />
                       Entered by hand, not clocked
@@ -713,7 +713,7 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
                 )}
 
                 {data.clockedInByOffice && (
-                  <div className="rounded-xl border border-violet-200 bg-violet-50 p-3">
+                  <div className="rounded-2xl border border-violet-200 bg-violet-50 p-3">
                     <div className="flex items-center gap-1 text-sm font-medium text-[#44403c]">
                       <Icon name="pan_tool_alt" className="text-[16px] text-violet-600" />
                       Clocked in by the office
@@ -727,7 +727,7 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
                 )}
 
                 {data.clockedOutByOffice && (
-                  <div className="rounded-xl border border-violet-200 bg-violet-50 p-3">
+                  <div className="rounded-2xl border border-violet-200 bg-violet-50 p-3">
                     <div className="flex items-center gap-1 text-sm font-medium text-[#44403c]">
                       <Icon name="pan_tool_alt" className="text-[16px] text-violet-600" />
                       Clocked out by the office
@@ -741,7 +741,7 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
                 )}
 
                 {data.startedAway && (
-                  <div className="rounded-xl border border-amber-200 bg-amber-50 p-3">
+                  <div className="rounded-2xl border border-amber-200 bg-amber-50 p-3">
                     <div className="flex items-center gap-1 text-sm font-medium text-[#44403c]">
                       <Icon name="my_location" className="text-[16px] text-amber-600" />
                       Clocked in {data.startedAway.distanceFt} ft away
@@ -765,7 +765,7 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
                 )}
 
                 {data.finishedAway && (
-                  <div className="rounded-xl border border-amber-200 bg-amber-50 p-3">
+                  <div className="rounded-2xl border border-amber-200 bg-amber-50 p-3">
                     <div className="flex items-center gap-1 text-sm font-medium text-[#44403c]">
                       <Icon name="wrong_location" className="text-[16px] text-amber-600" />
                       Clocked out {data.finishedAway.distanceFt} ft away
@@ -777,7 +777,7 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
                 )}
 
                 {data.handover && (
-                  <div className="rounded-xl border border-sky-200 bg-sky-50 p-3">
+                  <div className="rounded-2xl border border-sky-200 bg-sky-50 p-3">
                     <div className="flex items-center gap-1 text-sm font-medium text-[#44403c]">
                       <Icon name="swap_horiz" className="text-[16px] text-sky-600" />
                       Handover to the next worker
@@ -819,14 +819,14 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
 
                 <button
                   disabled={pending}
-                  className="w-full rounded-xl bg-[var(--brand)] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 active:scale-[0.99] disabled:opacity-60"
+                  className="w-full rounded-2xl bg-[var(--brand)] px-4 py-3 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90 active:scale-[0.99] disabled:opacity-60"
                 >
                   {busy === "SAVE" ? "Saving…" : "Save changes"}
                 </button>
               </form>
 
               {error && (
-                <p className="rounded-xl bg-red-50 px-3 py-2.5 text-sm font-medium text-red-700">
+                <p className="rounded-2xl bg-red-50 px-3 py-2.5 text-sm font-medium text-red-700">
                   {error}
                 </p>
               )}
@@ -846,7 +846,7 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
                   <button
                     onClick={() => approval("APPROVED")}
                     disabled={pending}
-                    className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-60"
+                    className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-60"
                   >
                     <Icon name="check_circle" className="text-[18px]" />
                     {busy === "APPROVED" ? "Approving…" : "Approve shift"}
@@ -854,7 +854,7 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
                   <button
                     onClick={() => approval("REJECTED")}
                     disabled={pending}
-                    className="flex-1 rounded-xl border border-[#e8e2d9] px-4 py-3 text-sm font-semibold text-[#57534e] transition hover:bg-[#faf6ef] disabled:opacity-60"
+                    className="flex-1 rounded-2xl border border-[#e8e2d9] px-4 py-3 text-sm font-semibold text-[#57534e] transition hover:bg-[#faf6ef] disabled:opacity-60"
                   >
                     {busy === "REJECTED" ? "Rejecting…" : "Reject"}
                   </button>
@@ -902,7 +902,7 @@ function ExtraTime({ data }: { data: ShiftDetailData }) {
 
   if (data.extraTime) {
     return (
-      <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3">
+      <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-3.5 py-3">
         <p className="text-sm font-semibold text-emerald-900">
           Extra time authorised to {data.extraTime.untilLabel}
         </p>
@@ -929,7 +929,7 @@ function ExtraTime({ data }: { data: ShiftDetailData }) {
   }
 
   return (
-    <div className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3">
+    <div className="rounded-2xl border border-amber-200 bg-amber-50 px-3.5 py-3">
       <p className="text-sm font-semibold text-amber-900">
         Stayed {data.overrunMin} min past the rostered finish
       </p>
@@ -1027,7 +1027,7 @@ function RosterFix({ data }: { data: ShiftDetailData }) {
   }
 
   return (
-    <div className="rounded-xl border border-sky-200 bg-sky-50 px-3.5 py-3">
+    <div className="rounded-2xl border border-sky-200 bg-sky-50 px-3.5 py-3">
       {data.outsideRosterMin > 5 && (
         <>
           <p className="text-sm font-semibold text-sky-900">

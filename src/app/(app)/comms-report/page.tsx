@@ -69,7 +69,7 @@ export default async function CommsReportPage({
 
       <form
         method="GET"
-        className="mb-5 rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-sm"
+        className="mb-5 rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
       >
         <input type="hidden" name="run" value="1" />
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -126,13 +126,13 @@ export default async function CommsReportPage({
         </fieldset>
 
         <div className="mt-3 flex flex-wrap gap-2">
-          <button className="rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white">
+          <button className="rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white">
             Build the report
           </button>
           {report && (
             <a
               href={`/comms-report/pdf?${qs}`}
-              className="flex items-center gap-2 rounded-xl border border-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-[var(--brand)]"
+              className="flex items-center gap-2 rounded-2xl border border-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-[var(--brand)]"
             >
               <span className="material-symbols-rounded text-[18px]">download</span>
               Download PDF
@@ -187,7 +187,7 @@ export default async function CommsReportPage({
             </section>
           )}
 
-          <section className="rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-sm">
+          <section className="rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
             <h2 className="mb-2 text-sm font-bold text-[var(--text-primary)]">
               Full record
             </h2>

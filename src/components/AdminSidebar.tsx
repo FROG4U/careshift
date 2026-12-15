@@ -234,7 +234,7 @@ export function AdminSidebar({
           </div>
         </div>
         <form action={logout}>
-          <button className="mt-2 flex w-full items-center gap-2 rounded-xl px-2 py-2 text-left text-xs font-medium text-white/70 transition hover:bg-white/10 hover:text-white">
+          <button className="mt-2 flex w-full items-center gap-2 rounded-2xl px-2 py-2 text-left text-xs font-medium text-white/70 transition hover:bg-white/10 hover:text-white">
             <span className="material-symbols-rounded text-[18px]">logout</span>
             Sign out
           </button>
@@ -249,7 +249,7 @@ export function AdminSidebar({
       <button
         onClick={() => setMobileOpen(true)}
         aria-label="Open menu"
-        className="fixed left-3 top-2.5 z-40 flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-white text-[var(--text-primary)] shadow-sm md:hidden"
+        className="fixed left-3 top-2.5 z-40 flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-white text-[var(--text-primary)] shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] md:hidden"
       >
         <span className="material-symbols-rounded text-[22px]">menu</span>
       </button>

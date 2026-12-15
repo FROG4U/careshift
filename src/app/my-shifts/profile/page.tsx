@@ -65,7 +65,7 @@ export default async function ProfilePage() {
   return (
     <div className="space-y-4 p-4">
       {/* Identity card */}
-      <section className="rounded-3xl border border-[#e8e2d9] bg-white p-6 text-center shadow-sm">
+      <section className="rounded-3xl border border-[#e8e2d9] bg-white p-6 text-center shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <AvatarUpload photoUrl={staff?.photoUrl ?? null} initials={initials} />
         <h1 className="mt-3 text-xl font-bold text-[#1c1917]">{fullName}</h1>
         <p className="text-sm text-[#78716c]">
@@ -96,7 +96,7 @@ export default async function ProfilePage() {
 
       {/* Leave balance — only when the office has enabled it */}
       {showLeave && leave && (
-        <section className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm">
+        <section className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
           <h2 className="mb-3 text-sm font-semibold text-[#44403c]">
             My leave ({new Date().getFullYear()})
           </h2>
@@ -116,7 +116,7 @@ export default async function ProfilePage() {
       )}
 
       {/* Details */}
-      <section className="overflow-hidden rounded-[20px] border border-[#e8e2d9] bg-white shadow-sm">
+      <section className="overflow-hidden rounded-[20px] border border-[#e8e2d9] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <Row icon="mail" label="Email" value={staff?.email || session.email} />
         {staff?.phone && <Row icon="call" label="Mobile" value={staff.phone} />}
         {staff?.clearanceExpiry && (
@@ -129,14 +129,14 @@ export default async function ProfilePage() {
       </section>
 
       {/* Quick links */}
-      <section className="overflow-hidden rounded-[20px] border border-[#e8e2d9] bg-white shadow-sm">
+      <section className="overflow-hidden rounded-[20px] border border-[#e8e2d9] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <LinkRow href="/my-shifts/summary" icon="schedule" label="My hours & mileage" />
         <LinkRow href="/install" icon="install_mobile" label="Get the app on my phone" />
       </section>
 
       {/* Sign out */}
       <form action={logoutAction}>
-        <button className="flex w-full items-center justify-center gap-2 rounded-[20px] border border-red-200 bg-white py-3.5 text-sm font-semibold text-red-600 shadow-sm transition hover:bg-red-50">
+        <button className="flex w-full items-center justify-center gap-2 rounded-[20px] border border-red-200 bg-white py-3.5 text-sm font-semibold text-red-600 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:bg-red-50">
           <span className="material-symbols-rounded text-[20px]">logout</span>
           Sign out
         </button>
@@ -179,7 +179,7 @@ function LeaveBar({
   const remaining = Math.max(0, total - taken);
   const pct = total > 0 ? Math.min(100, (taken / total) * 100) : 0;
   return (
-    <div className="rounded-xl border border-[#f1ece3] bg-[#faf6ef] p-3">
+    <div className="rounded-2xl border border-[#f1ece3] bg-[#faf6ef] p-3">
       <div className="text-xs font-semibold text-[#57534e]">{label}</div>
       <div className="mt-1 flex items-baseline gap-1">
         <span className="text-2xl font-bold text-[#1c1917]">{remaining}</span>

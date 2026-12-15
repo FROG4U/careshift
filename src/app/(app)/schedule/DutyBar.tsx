@@ -124,7 +124,7 @@ export function DutyBar({
   }
 
   return (
-    <section className="mb-4 rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm">
+    <section className="mb-4 rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
       <header className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-sm font-bold text-[#1c1917]">
@@ -147,7 +147,7 @@ export function DutyBar({
       {error && <p className="mb-2 text-xs text-red-600">{error}</p>}
 
       {open && (
-        <form action={submit} className="mb-3 rounded-xl border border-[#e8e2d9] bg-[#faf6ef] p-3">
+        <form action={submit} className="mb-3 rounded-2xl border border-[#e8e2d9] bg-[#faf6ef] p-3">
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             <label className="text-xs font-medium text-[#57534e]">
               What is it
@@ -247,7 +247,7 @@ export function DutyBar({
       )}
 
       {editing && (
-        <form action={saveEdit} className="mb-3 rounded-xl border border-[#e8e2d9] bg-[#faf6ef] p-3">
+        <form action={saveEdit} className="mb-3 rounded-2xl border border-[#e8e2d9] bg-[#faf6ef] p-3">
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             <label className="text-xs font-medium text-[#57534e]">
               What is it
@@ -373,7 +373,7 @@ export function DutyBar({
       ) : (
         <ul className="space-y-2">
           {duties.map((d) => (
-            <li key={d.id} className="rounded-xl border border-[#e8e2d9] p-3">
+            <li key={d.id} className="rounded-2xl border border-[#e8e2d9] p-3">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <span className="rounded-full bg-[#f1ece3] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#57534e]">

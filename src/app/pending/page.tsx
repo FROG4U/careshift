@@ -66,7 +66,7 @@ export default async function PendingPage() {
             </p>
             <a
               href="/pending"
-              className="mt-6 inline-block w-full rounded-xl bg-[var(--brand)] px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:opacity-90"
+              className="mt-6 inline-block w-full rounded-2xl bg-[var(--brand)] px-4 py-3 text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90"
             >
               Check again
             </a>

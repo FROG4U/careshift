@@ -127,7 +127,7 @@ export default async function DashboardPage() {
         </div>
         <Link
           href="/schedule"
-          className="inline-flex items-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:opacity-90"
+          className="inline-flex items-center gap-2 rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90"
         >
           <span className="material-symbols-rounded text-[18px]">add</span>
           New shift
@@ -146,7 +146,7 @@ export default async function DashboardPage() {
                 : `${cardBase} card-hover`
             }`}
           >
-            <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${s.iconBg}`}>
+            <div className={`w-10 h-10 rounded-2xl flex items-center justify-center ${s.iconBg}`}>
               <span
                 className={`material-symbols-rounded text-[20px] ${s.iconColor}`}
                 style={{ fontVariationSettings: "'FILL' 1, 'wght' 400" }}
@@ -354,7 +354,7 @@ export default async function DashboardPage() {
                         href={n.href}
                         className="flex items-center gap-3 px-5 py-3.5 hover:bg-[var(--background)] transition"
                       >
-                        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${n.tone}`}>
+                        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl ${n.tone}`}>
                           <span className="material-symbols-rounded text-[18px]">{n.icon}</span>
                         </span>
                         <div className="min-w-0 flex-1">
@@ -369,7 +369,7 @@ export default async function DashboardPage() {
                 <div className="p-4">
                   <Link
                     href="/timesheets"
-                    className="flex items-center justify-center gap-2 rounded-xl bg-[#003146] px-4 py-3 text-sm font-bold text-white transition hover:opacity-90"
+                    className="flex items-center justify-center gap-2 rounded-2xl bg-[#003146] px-4 py-3 text-sm font-bold text-white transition hover:opacity-90"
                   >
                     Open approvals
                   </Link>
@@ -442,7 +442,7 @@ export default async function DashboardPage() {
                 <Link
                   key={a.href}
                   href={a.href}
-                  className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--background)] hover:text-[var(--text-primary)] transition"
+                  className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--background)] hover:text-[var(--text-primary)] transition"
                 >
                   <span className={`material-symbols-rounded text-[18px] ${a.color}`}
                     style={{ fontVariationSettings: "'FILL' 1" }}>

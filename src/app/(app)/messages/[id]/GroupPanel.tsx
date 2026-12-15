@@ -75,7 +75,7 @@ export function GroupPanel({
             {members.map((m) => (
               <li
                 key={m.id}
-                className="flex items-center gap-3 rounded-xl px-2 py-2"
+                className="flex items-center gap-3 rounded-2xl px-2 py-2"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f1ece3] text-xs font-bold text-[#57534e]">
                   {initialsFromName(m.name)}
@@ -114,7 +114,7 @@ export function GroupPanel({
                 }}
               >
                 <input type="hidden" name="conversationId" value={conversationId} />
-                <div className="mb-2 max-h-44 space-y-1 overflow-y-auto rounded-xl border border-[#e8e2d9] p-1">
+                <div className="mb-2 max-h-44 space-y-1 overflow-y-auto rounded-2xl border border-[#e8e2d9] p-1">
                   {addable.map((d) => (
                     <label
                       key={d.id}
@@ -141,7 +141,7 @@ export function GroupPanel({
                 <div className="flex gap-2">
                   <button
                     disabled={picked.length === 0}
-                    className="flex-1 rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"
+                    className="flex-1 rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"
                   >
                     Add {picked.length || ""}
                   </button>
@@ -151,7 +151,7 @@ export function GroupPanel({
                       setAdding(false);
                       setPicked([]);
                     }}
-                    className="rounded-xl px-4 py-2.5 text-sm font-semibold text-[#78716c]"
+                    className="rounded-2xl px-4 py-2.5 text-sm font-semibold text-[#78716c]"
                   >
                     Cancel
                   </button>
@@ -160,7 +160,7 @@ export function GroupPanel({
             ) : (
               <button
                 onClick={() => setAdding(true)}
-                className="w-full rounded-xl border border-[#d6cec2] px-4 py-2.5 text-sm font-semibold text-[#44403c]"
+                className="w-full rounded-2xl border border-[#d6cec2] px-4 py-2.5 text-sm font-semibold text-[#44403c]"
               >
                 + Add people
               </button>
@@ -172,7 +172,7 @@ export function GroupPanel({
         <div className="mt-5 space-y-2 border-t border-[#f1ece3] pt-4">
           <form action={toggleArchive}>
             <input type="hidden" name="conversationId" value={conversationId} />
-            <button className="w-full rounded-xl border border-[#d6cec2] px-4 py-2.5 text-sm font-semibold text-[#44403c]">
+            <button className="w-full rounded-2xl border border-[#d6cec2] px-4 py-2.5 text-sm font-semibold text-[#44403c]">
               {archived ? "Unarchive" : "Archive"} this conversation
             </button>
           </form>
@@ -194,7 +194,7 @@ export function GroupPanel({
               }}
             >
               <input type="hidden" name="conversationId" value={conversationId} />
-              <button className="mt-2 w-full rounded-xl border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-600">
+              <button className="mt-2 w-full rounded-2xl border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-600">
                 Delete group for everyone
               </button>
             </form>

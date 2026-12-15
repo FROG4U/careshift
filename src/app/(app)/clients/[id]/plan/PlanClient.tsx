@@ -93,7 +93,7 @@ export function PlanClient({
           <input type="hidden" name="clientId" value={clientId} />
           <button
             disabled={slots.length === 0}
-            className="rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 disabled:opacity-50"
+            className="rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90 disabled:opacity-50"
           >
             ⚡ Generate this week&apos;s roster
           </button>
@@ -114,7 +114,7 @@ export function PlanClient({
       </div>
 
       {rates.length === 0 && (
-        <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <div className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
           No {AGREEMENT_LABELS[at] ?? agreementType} rates available for this
           participant yet.
         </div>
@@ -127,7 +127,7 @@ export function PlanClient({
           return (
             <section
               key={day}
-              className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-sm"
+              className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
             >
               <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3">
                 <h2 className="font-bold text-[var(--text-primary)]">{dayName}</h2>
@@ -277,7 +277,7 @@ export function PlanClient({
                 <input name="notes" defaultValue={editing.notes} className={`mt-1 ${field}`} />
               </label>
 
-              <button className="mt-2 w-full rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white">
+              <button className="mt-2 w-full rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white">
                 {isNew ? "Add visit" : "Save changes"}
               </button>
             </form>

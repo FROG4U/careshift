@@ -34,7 +34,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-[20px] border border-[var(--border,#e5e7eb)] bg-white p-5 shadow-sm">
+    <section className="rounded-[20px] border border-[var(--border,#e5e7eb)] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
       <h2 className="mb-3 flex items-center gap-2 text-base font-bold text-[#1c1917]">
         <span
           className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white"
@@ -54,7 +54,7 @@ function Section({
 /** The things the terms call out as never acceptable. Same words, same weight. */
 function Never({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-xl border border-red-200 bg-red-50 px-3 py-2.5">
+    <div className="rounded-2xl border border-red-200 bg-red-50 px-3 py-2.5">
       <p className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-red-700">
         <span className="material-symbols-rounded text-[16px]">block</span>
         Never
@@ -66,7 +66,7 @@ function Never({ children }: { children: React.ReactNode }) {
 
 function Key({ children }: { children: React.ReactNode }) {
   return (
-    <p className="rounded-xl bg-[#faf6ef] px-3 py-2 text-sm font-medium text-[#292524]">
+    <p className="rounded-2xl bg-[#faf6ef] px-3 py-2 text-sm font-medium text-[#292524]">
       {children}
     </p>
   );
@@ -79,7 +79,7 @@ function Key({ children }: { children: React.ReactNode }) {
  */
 function Example({ label, children }: { label?: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-xl border-l-4 border-[var(--brand)] bg-[#faf6ef] px-3.5 py-2.5">
+    <div className="rounded-2xl border-l-4 border-[var(--brand)] bg-[#faf6ef] px-3.5 py-2.5">
       <p className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#78716c]">
         <span className="material-symbols-rounded text-[15px]">lightbulb</span>
         {label ?? "For example"}
@@ -93,7 +93,7 @@ function Example({ label, children }: { label?: string; children: React.ReactNod
  *  not an instruction. */
 function Sample({ children }: { children: React.ReactNode }) {
   return (
-    <p className="rounded-lg bg-white px-3 py-2 text-sm italic text-[#44403c] shadow-sm ring-1 ring-[#e8e2d9]">
+    <p className="rounded-lg bg-white px-3 py-2 text-sm italic text-[#44403c] shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] ring-1 ring-[#e8e2d9]">
       &ldquo;{children}&rdquo;
     </p>
   );

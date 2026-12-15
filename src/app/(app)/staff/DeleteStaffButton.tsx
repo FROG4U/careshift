@@ -83,7 +83,7 @@ export function DeleteStaffButton({
               <button
                 onClick={remove}
                 disabled={pending}
-                className="flex-1 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90 disabled:opacity-60"
+                className="flex-1 rounded-2xl bg-red-600 px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90 disabled:opacity-60"
               >
                 {pending ? "Deleting…" : "Delete permanently"}
               </button>
@@ -92,7 +92,7 @@ export function DeleteStaffButton({
                   setOpen(false);
                   setError(null);
                 }}
-                className="rounded-xl px-4 py-2.5 text-sm font-semibold text-[#78716c] hover:bg-[#faf6ef]"
+                className="rounded-2xl px-4 py-2.5 text-sm font-semibold text-[#78716c] hover:bg-[#faf6ef]"
               >
                 Cancel
               </button>

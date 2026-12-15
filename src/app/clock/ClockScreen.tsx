@@ -279,7 +279,7 @@ export function ClockScreen() {
 
       <main className="mx-auto max-w-md px-5">
         {/* ── Where we stand ── */}
-        <div className="-mt-4 mb-5 rounded-[20px] bg-white p-4 shadow-sm">
+        <div className="-mt-4 mb-5 rounded-[20px] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
           <div className="flex items-center gap-2 text-sm">
             <span
               className={`h-2.5 w-2.5 rounded-full ${
@@ -299,7 +299,7 @@ export function ClockScreen() {
 
         {/* ── Scanned with the phone's own camera ── */}
         {fromLink && (
-          <div className="mb-4 rounded-[20px] border border-[#003146]/20 bg-white p-4 shadow-sm">
+          <div className="mb-4 rounded-[20px] border border-[#003146]/20 bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
             <p className="font-bold text-[#292524]">Card scanned</p>
             <p className="mt-0.5 text-sm text-[#57534e]">
               Tap below to {running ? "finish" : "start"} the shift. Next time
@@ -312,7 +312,7 @@ export function ClockScreen() {
                 void handleCode(code);
               }}
               disabled={!!busy}
-              className="mt-3 w-full rounded-xl bg-[#003146] px-4 py-3 text-sm font-bold text-white disabled:opacity-60"
+              className="mt-3 w-full rounded-2xl bg-[#003146] px-4 py-3 text-sm font-bold text-white disabled:opacity-60"
             >
               {running ? `Finish ${running.clientName}` : "Start my shift"}
             </button>
@@ -384,7 +384,7 @@ export function ClockScreen() {
                   })();
                 }}
                 disabled={!!busy}
-                className="shrink-0 rounded-xl bg-amber-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-60"
+                className="shrink-0 rounded-2xl bg-amber-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-60"
               >
                 Try now
               </button>
@@ -409,7 +409,7 @@ export function ClockScreen() {
             {recent.map((s) => (
               <li
                 key={s.id}
-                className={`rounded-xl px-3 py-2 text-xs ${
+                className={`rounded-2xl px-3 py-2 text-xs ${
                   s.state === "DONE"
                     ? "bg-white text-[#57534e]"
                     : "bg-rose-50 text-rose-800"
@@ -437,7 +437,7 @@ export function ClockScreen() {
               {today.map((s) => (
                 <li
                   key={s.id}
-                  className="rounded-[20px] bg-white p-3 text-sm shadow-sm"
+                  className="rounded-[20px] bg-white p-3 text-sm shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-semibold text-[#292524]">
@@ -494,7 +494,7 @@ export function ClockScreen() {
                   key={r}
                   type="button"
                   onClick={() => setGpsReason(r)}
-                  className={`w-full rounded-xl border px-3.5 py-3 text-left text-sm font-medium ${
+                  className={`w-full rounded-2xl border px-3.5 py-3 text-left text-sm font-medium ${
                     gpsReason === r
                       ? "border-[#003146] bg-[#003146]/5 text-[#1c1917]"
                       : "border-[#e8e2d9] text-[#44403c]"
@@ -511,7 +511,7 @@ export function ClockScreen() {
               rows={2}
               maxLength={300}
               placeholder="Anything else worth saying (optional)"
-              className="mt-3 w-full rounded-xl border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-[#003146]"
+              className="mt-3 w-full rounded-2xl border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-[#003146]"
             />
 
             <div className="mt-4 flex gap-2">
@@ -522,7 +522,7 @@ export function ClockScreen() {
                   setGpsReason("");
                   setGpsNote("");
                 }}
-                className="flex-1 rounded-xl border border-[#d6cec2] py-3 text-sm font-semibold text-[#57534e]"
+                className="flex-1 rounded-2xl border border-[#d6cec2] py-3 text-sm font-semibold text-[#57534e]"
               >
                 Cancel
               </button>
@@ -539,7 +539,7 @@ export function ClockScreen() {
                   setGpsNote("");
                   void commitScan(token, null, reason);
                 }}
-                className="flex-[2] rounded-xl bg-[#003146] py-3 text-sm font-bold text-white disabled:opacity-50"
+                className="flex-[2] rounded-2xl bg-[#003146] py-3 text-sm font-bold text-white disabled:opacity-50"
               >
                 {busy ?? "Save the scan"}
               </button>

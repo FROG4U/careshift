@@ -94,14 +94,14 @@ export function OfficeClockOut({
               <button
                 onClick={submit}
                 disabled={pending}
-                className="flex-1 rounded-xl px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90 disabled:opacity-60"
+                className="flex-1 rounded-2xl px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90 disabled:opacity-60"
                 style={{ background: "var(--brand)" }}
               >
                 {pending ? "Clocking out…" : "Clock them out"}
               </button>
               <button
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-4 py-2.5 text-sm font-semibold text-[#78716c] hover:bg-[#faf6ef]"
+                className="rounded-2xl px-4 py-2.5 text-sm font-semibold text-[#78716c] hover:bg-[#faf6ef]"
               >
                 Cancel
               </button>

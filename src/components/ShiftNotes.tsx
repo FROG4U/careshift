@@ -44,7 +44,7 @@ export function ShiftNotes({
 
   return (
     <div
-      className={`rounded-xl border px-3 py-3 ${
+      className={`rounded-2xl border px-3 py-3 ${
         overdue
           ? "border-red-300 bg-red-50"
           : "border-amber-300 bg-amber-50"

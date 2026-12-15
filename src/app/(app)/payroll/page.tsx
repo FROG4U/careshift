@@ -199,7 +199,7 @@ export default async function PayrollPage({
           </p>
           <Link
             href={tabHref("none")}
-            className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-red-700 shadow-sm"
+            className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-red-700 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
           >
             Review them
           </Link>
@@ -237,7 +237,7 @@ export default async function PayrollPage({
                 href={tabHref(b.id)}
                 className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
                   b.id === selected
-                    ? "bg-[var(--brand)] text-white shadow-sm"
+                    ? "bg-[var(--brand)] text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
                     : "border border-[var(--border)] bg-white text-[var(--text-secondary)] hover:bg-[var(--background)]"
                 }`}
               >
@@ -249,7 +249,7 @@ export default async function PayrollPage({
                 href={tabHref("none")}
                 className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
                   selected === "none"
-                    ? "bg-red-600 text-white shadow-sm"
+                    ? "bg-red-600 text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
                     : "border border-red-200 bg-red-50 text-red-700"
                 }`}
               >
@@ -259,7 +259,7 @@ export default async function PayrollPage({
           </div>
 
           {selected === "none" ? (
-            <div className="mb-5 flex flex-wrap items-center gap-3 rounded-[20px] border border-red-200 bg-white p-4 shadow-sm">
+            <div className="mb-5 flex flex-wrap items-center gap-3 rounded-[20px] border border-red-200 bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
               <p className="flex-1 text-sm text-[var(--text-secondary)]">
                 Runs with no branch pay every worker in every branch, so they
                 can&apos;t be completed. Use the branch runs, and delete these
@@ -270,11 +270,11 @@ export default async function PayrollPage({
           ) : (
             <>
               {/* Current / Past sub-tabs */}
-              <div className="mb-5 inline-flex rounded-xl border border-[var(--border)] bg-white p-1">
+              <div className="mb-5 inline-flex rounded-2xl border border-[var(--border)] bg-white p-1">
                 <Link
                   href={tabHref(selected)}
                   className={`rounded-lg px-4 py-1.5 text-sm font-semibold transition ${
-                    view === "current" ? "bg-[var(--brand)] text-white shadow-sm" : "text-[var(--text-secondary)] hover:bg-[var(--background)]"
+                    view === "current" ? "bg-[var(--brand)] text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]" : "text-[var(--text-secondary)] hover:bg-[var(--background)]"
                   }`}
                 >
                   Current{" "}
@@ -285,7 +285,7 @@ export default async function PayrollPage({
                 <Link
                   href={`${tabHref(selected)}&tab=past`}
                   className={`rounded-lg px-4 py-1.5 text-sm font-semibold transition ${
-                    view === "past" ? "bg-[var(--brand)] text-white shadow-sm" : "text-[var(--text-secondary)] hover:bg-[var(--background)]"
+                    view === "past" ? "bg-[var(--brand)] text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]" : "text-[var(--text-secondary)] hover:bg-[var(--background)]"
                   }`}
                 >
                   Past Payrolls{" "}
@@ -296,7 +296,7 @@ export default async function PayrollPage({
               </div>
 
               {view === "past" && (
-                <form className="mb-5 flex flex-wrap items-end gap-3 rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-sm">
+                <form className="mb-5 flex flex-wrap items-end gap-3 rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
                   <input type="hidden" name="branch" value={selected} />
                   <input type="hidden" name="tab" value="past" />
                   <label className="block text-xs font-medium text-[var(--text-secondary)]">
@@ -331,7 +331,7 @@ export default async function PayrollPage({
             </>
           )}
 
-          <section className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
+          <section className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
             <div className="border-b border-[var(--border)] px-5 py-3">
               <h2 className="font-bold text-[var(--text-primary)]">
                 {selected === "none"
@@ -423,7 +423,7 @@ export default async function PayrollPage({
                           </div>
                         )}
                         {g.loose.length > 0 && (
-                          <div className="mt-2 rounded-xl border border-red-200 bg-red-50 p-3">
+                          <div className="mt-2 rounded-2xl border border-red-200 bg-red-50 p-3">
                             <p className="text-xs font-semibold text-red-800">
                               {g.loose.length} shift{g.loose.length === 1 ? " in these dates has" : "s in these dates have"}{" "}
                               no branch, so none of these runs will pay{" "}

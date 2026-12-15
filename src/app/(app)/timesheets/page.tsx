@@ -441,7 +441,7 @@ export default async function TimesheetsPage({
             ))}
           </select>
         </div>
-        <button className="rounded-lg bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:opacity-90">
+        <button className="rounded-lg bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90">
           Filter
         </button>
         {hasFilter && (
@@ -451,7 +451,7 @@ export default async function TimesheetsPage({
         )}
         <a
           href={`/timesheets-doc/pdf${notesQs}`}
-          className="flex items-center gap-2 rounded-lg bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
+          className="flex items-center gap-2 rounded-lg bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90"
         >
           <span className="material-symbols-rounded text-[18px]">download</span>
           Download shift notes PDF
@@ -474,7 +474,7 @@ export default async function TimesheetsPage({
         </a>
       </form>
 
-      <div className="overflow-x-auto rounded-[20px] border border-[#e8e2d9] bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-[20px] border border-[#e8e2d9] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <table className="w-full min-w-[820px] text-sm">
           <thead className="border-b border-[#e8e2d9] bg-[#faf6ef] text-left text-xs uppercase tracking-wide text-[#78716c]">
             <tr>

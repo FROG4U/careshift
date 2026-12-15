@@ -106,7 +106,7 @@ export default async function ClientQrPage({
       </p>
 
       <section className="mt-6 grid gap-6 md:grid-cols-[260px_1fr]">
-        <div className="rounded-[20px] border border-[var(--border)] bg-white p-5 text-center shadow-sm">
+        <div className="rounded-[20px] border border-[var(--border)] bg-white p-5 text-center shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
           {svg ? (
             <>
               <div
@@ -119,7 +119,7 @@ export default async function ClientQrPage({
               </p>
             </>
           ) : (
-            <div className="flex h-[200px] flex-col items-center justify-center gap-2 rounded-xl bg-[var(--background)] text-sm text-[var(--text-secondary)]">
+            <div className="flex h-[200px] flex-col items-center justify-center gap-2 rounded-2xl bg-[var(--background)] text-sm text-[var(--text-secondary)]">
               <span className="material-symbols-rounded text-[32px] text-[var(--text-muted)]">
                 qr_code_2
               </span>
@@ -138,7 +138,7 @@ export default async function ClientQrPage({
             {client.qrToken && (
               <a
                 href={`/clients/${client.id}/qr/pdf`}
-                className="flex items-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white shadow-sm"
+                className="flex items-center gap-2 rounded-2xl bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
               >
                 <span className="material-symbols-rounded text-[18px]">
                   download
@@ -164,7 +164,7 @@ export default async function ClientQrPage({
           </ol>
 
           {client.lat == null && (
-            <p className="mt-4 rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-800">
+            <p className="mt-4 rounded-2xl bg-amber-50 px-3 py-2 text-xs text-amber-800">
               {client.firstName} has no address pin set, so a scan can record
               where the phone was but not how far that is from their home. Set
               the clock-in location on their profile to get both.
@@ -174,7 +174,7 @@ export default async function ClientQrPage({
       </section>
 
       {/* ── The evidence trail ── */}
-      <section className="mt-8 rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-sm">
+      <section className="mt-8 rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <h2 className="mb-1 font-semibold text-[var(--text-primary)]">
           Card scans
         </h2>

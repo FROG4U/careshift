@@ -82,7 +82,7 @@ export default async function AnnouncementsPage() {
               return (
                 <li
                   key={b.id}
-                  className="rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-sm"
+                  className="rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">

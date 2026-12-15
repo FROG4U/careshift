@@ -40,7 +40,7 @@ export function DirectionsButton({
   return (
     <button
       onClick={openMaps}
-      className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-blue-600 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 active:scale-[0.99]"
+      className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-blue-600 py-3 text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:bg-blue-700 active:scale-[0.99]"
     >
       <span className="material-symbols-rounded text-[20px]">navigation</span>
       Take me to the client

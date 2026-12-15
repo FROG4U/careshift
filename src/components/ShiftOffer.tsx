@@ -26,20 +26,20 @@ export function ShiftOffer({ shiftId }: { shiftId: string }) {
           rows={2}
           autoFocus
           placeholder="Reason for declining (the office will see this)…"
-          className="w-full rounded-xl border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
+          className="w-full rounded-2xl border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
         />
         <div className="flex gap-2">
           <button
             onClick={() => submit(rejectShift, true)}
             disabled={pending || !reason.trim()}
-            className="flex-1 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+            className="flex-1 rounded-2xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
           >
             {pending ? "Sending…" : "Confirm decline"}
           </button>
           <button
             onClick={() => setRejecting(false)}
             disabled={pending}
-            className="rounded-xl border border-[#d6cec2] px-4 py-2.5 text-sm font-medium text-[#57534e]"
+            className="rounded-2xl border border-[#d6cec2] px-4 py-2.5 text-sm font-medium text-[#57534e]"
           >
             Cancel
           </button>
@@ -53,7 +53,7 @@ export function ShiftOffer({ shiftId }: { shiftId: string }) {
       <button
         onClick={() => submit(acceptShift)}
         disabled={pending}
-        className="flex items-center justify-center gap-1.5 rounded-full bg-emerald-500 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-600 active:scale-[0.99] disabled:opacity-60"
+        className="flex items-center justify-center gap-1.5 rounded-full bg-emerald-500 px-4 py-3 text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:bg-emerald-600 active:scale-[0.99] disabled:opacity-60"
       >
         <span className="material-symbols-rounded text-[18px]">check</span>
         {pending ? "…" : "Accept"}

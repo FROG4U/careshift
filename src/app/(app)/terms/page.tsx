@@ -87,7 +87,7 @@ export default async function TermsPage() {
             </div>
             <Link
               href={`/terms/${live.id}`}
-              className="rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
+              className="rounded-2xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
             >
               Who has agreed
             </Link>
@@ -96,7 +96,7 @@ export default async function TermsPage() {
       )}
 
       {versions.length > 0 && (
-      <div className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
+      <div className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <table className="w-full text-sm">
           <thead className="border-b border-[var(--border)] bg-[var(--background)] text-left text-xs uppercase tracking-wide text-[var(--text-secondary)]">
             <tr>

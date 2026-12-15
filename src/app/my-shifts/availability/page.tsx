@@ -58,7 +58,7 @@ export default async function AvailabilityPage() {
             {requests.map((a) => (
               <div
                 key={a.id}
-                className="flex items-center justify-between gap-3 rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm"
+                className="flex items-center justify-between gap-3 rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
               >
                 <div className="min-w-0">
                   <div className="font-semibold text-[#1c1917]">{label(a)}</div>

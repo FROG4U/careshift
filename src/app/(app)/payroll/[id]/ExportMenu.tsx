@@ -48,7 +48,7 @@ export function ExportMenu({
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1.5 rounded-xl border border-[var(--border)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition hover:bg-[var(--background)]"
+        className="flex items-center gap-1.5 rounded-2xl border border-[var(--border)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition hover:bg-[var(--background)]"
       >
         <span className="material-symbols-rounded text-[18px]">download</span>
         Export
@@ -56,7 +56,7 @@ export function ExportMenu({
       </button>
 
       {open && (
-        <div className="absolute right-0 z-40 mt-2 w-80 rounded-xl border border-[var(--border)] bg-white p-3 shadow-xl">
+        <div className="absolute right-0 z-40 mt-2 w-80 rounded-2xl border border-[var(--border)] bg-white p-3 shadow-xl">
           <label className="block text-xs font-semibold text-[var(--text-secondary)]">
             Who to include
             <select

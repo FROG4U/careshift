@@ -15,7 +15,7 @@ export default async function ResetPasswordPage({
   return (
     <div className="flex min-h-screen items-center justify-center bg-[var(--background,#faf8f5)] p-6">
       <div className="w-full max-w-sm">
-        <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-7 shadow-sm">
+        <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-7 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
           {valid ? (
             <>
               <h1 className="text-xl font-bold text-[#1c1917]">
@@ -39,7 +39,7 @@ export default async function ResetPasswordPage({
               </p>
               <Link
                 href="/forgot-password"
-                className="mt-5 block w-full rounded-xl bg-[var(--brand,#003146)] px-4 py-3 text-center text-base font-bold text-white"
+                className="mt-5 block w-full rounded-2xl bg-[var(--brand,#003146)] px-4 py-3 text-center text-base font-bold text-white"
               >
                 Send a new link
               </Link>

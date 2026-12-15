@@ -132,7 +132,7 @@ export default async function PayrollReportPage({
             {approved ? (
               <form action={reopenPayrollPeriod}>
                 <input type="hidden" name="id" value={period.id} />
-                <button className="rounded-xl border border-[var(--border)] px-4 py-2.5 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]">
+                <button className="rounded-2xl border border-[var(--border)] px-4 py-2.5 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]">
                   Re-open
                 </button>
               </form>
@@ -150,7 +150,7 @@ export default async function PayrollReportPage({
       </header>
 
       {siblings.length > 0 && !printMode && (
-        <div className="no-print mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900">
+        <div className="no-print mb-4 flex flex-wrap items-center gap-3 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900">
           <p className="flex-1">
             This is the <strong>{period.branch?.name}</strong> run only.{" "}
             {siblings.map((r) => r.branch?.name).join(" and ")}{" "}
@@ -159,7 +159,7 @@ export default async function PayrollReportPage({
           </p>
           <Link
             href={`/payroll/combined?ids=${[period.id, ...siblings.map((r) => r.id)].join(",")}`}
-            className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-sky-800 shadow-sm"
+            className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-sky-800 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
           >
             See all branches together
           </Link>
@@ -167,7 +167,7 @@ export default async function PayrollReportPage({
       )}
 
       {!period.branchId && !approved && (
-        <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+        <div className="mb-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
           This run has no branch, so it covers every worker in every branch. It
           was most likely left behind when a branch was deleted. It can&apos;t be
           completed - use the branch runs for these dates, and delete this one.
@@ -175,7 +175,7 @@ export default async function PayrollReportPage({
       )}
 
       {pendingCount > 0 && !approved && (
-        <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <div className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
           {pendingCount} shift{pendingCount === 1 ? " is" : "s are"} still awaiting
           approval and {pendingCount === 1 ? "is" : "are"} not included below.
           Approve or reject {pendingCount === 1 ? "it" : "them"} in Timesheets before
@@ -197,7 +197,7 @@ export default async function PayrollReportPage({
         ].map(([label, value]) => (
           <div
             key={label}
-            className="rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-sm"
+            className="rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
           >
             <div className="text-xl font-bold text-[var(--text-primary)]">
               {value}
@@ -208,7 +208,7 @@ export default async function PayrollReportPage({
       </div>
 
       {anyUnrated && (
-        <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <div className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
           Some shifts have no matching rate (worker has no pay level, or the
           level has no rate for that stream/day). Those lines are costed at $0 -
           set the worker&apos;s pay level to fix.

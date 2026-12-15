@@ -13,7 +13,7 @@ export function WorkerNav({
       href={href}
       className={`flex-1 rounded-lg py-2 text-center text-sm font-semibold transition ${
         active === key
-          ? "bg-white text-[var(--brand)] shadow-sm"
+          ? "bg-white text-[var(--brand)] shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
           : "text-[#78716c]"
       }`}
     >
@@ -40,7 +40,7 @@ export function WorkerNav({
           </form>
         </div>
       </div>
-      <div className="flex gap-1 rounded-xl bg-[#e8e2d9]/70 p-1">
+      <div className="flex gap-1 rounded-2xl bg-[#e8e2d9]/70 p-1">
         {tab("shifts", "/my-shifts", "Shifts")}
         {tab("hours", "/my-shifts/summary", "My hours")}
       </div>

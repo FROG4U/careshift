@@ -339,7 +339,7 @@ export function ShiftClock(props: ShiftClockProps) {
   // --- COMPLETED ---
   if (props.status === "COMPLETED") {
     return (
-      <div className="rounded-xl bg-emerald-50 px-4 py-3 text-center text-sm font-semibold text-emerald-700">
+      <div className="rounded-2xl bg-emerald-50 px-4 py-3 text-center text-sm font-semibold text-emerald-700">
         ✓ Shift completed - sent to admin for approval
         {props.transportKm > 0 && (
           <div className="mt-0.5 text-xs font-normal text-emerald-600">
@@ -428,7 +428,7 @@ export function ShiftClock(props: ShiftClockProps) {
             address={props.participantAddress}
           />
           {blocked && (
-            <p className="mt-2 rounded-xl bg-red-50 px-3 py-2 text-center text-sm font-medium text-red-600">
+            <p className="mt-2 rounded-2xl bg-red-50 px-3 py-2 text-center text-sm font-medium text-red-600">
               {blocked}
             </p>
           )}
@@ -443,12 +443,12 @@ export function ShiftClock(props: ShiftClockProps) {
         <button
           onClick={() => startIn()}
           disabled={busy || !!blocked}
-          className="w-full rounded-xl bg-[var(--brand)] px-4 py-3 text-base font-semibold text-white transition active:scale-[0.99] disabled:opacity-50"
+          className="w-full rounded-2xl bg-[var(--brand)] px-4 py-3 text-base font-semibold text-white transition active:scale-[0.99] disabled:opacity-50"
         >
           {busy ? "Locating…" : blocked ? "Locked - notes overdue" : "Clock in"}
         </button>
         {blocked && (
-          <p className="rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-600">
+          <p className="rounded-2xl bg-red-50 px-3 py-2 text-sm font-medium text-red-600">
             {blocked}
           </p>
         )}
@@ -467,7 +467,7 @@ export function ShiftClock(props: ShiftClockProps) {
   // --- IN_PROGRESS: transporting ---
   if (transporting) {
     return (
-      <div className="space-y-3 rounded-xl border border-violet-200 bg-violet-50 p-3">
+      <div className="space-y-3 rounded-2xl border border-violet-200 bg-violet-50 p-3">
         <div className="flex items-center justify-between">
           <div>
             <div className="text-xs font-semibold uppercase tracking-wide text-violet-500">
@@ -504,7 +504,7 @@ export function ShiftClock(props: ShiftClockProps) {
             })
           }
           disabled={busy}
-          className="w-full rounded-xl bg-violet-600 px-4 py-3 text-base font-semibold text-white transition active:scale-[0.99] disabled:opacity-60"
+          className="w-full rounded-2xl bg-violet-600 px-4 py-3 text-base font-semibold text-white transition active:scale-[0.99] disabled:opacity-60"
         >
           {busy ? "Saving…" : "End transport"}
         </button>
@@ -516,14 +516,14 @@ export function ShiftClock(props: ShiftClockProps) {
   // --- IN_PROGRESS: on break ---
   if (props.paused) {
     return (
-      <div className="space-y-3 rounded-xl border border-amber-200 bg-amber-50 p-3">
+      <div className="space-y-3 rounded-2xl border border-amber-200 bg-amber-50 p-3">
         <div className="text-center text-sm font-semibold text-amber-700">
           ⏸ On break - worked time is paused
         </div>
         <button
           onClick={() => handle(() => endPause(withCoords(props.shiftId, null)))}
           disabled={busy}
-          className="w-full rounded-xl bg-amber-500 px-4 py-3 text-base font-semibold text-white transition active:scale-[0.99] disabled:opacity-60"
+          className="w-full rounded-2xl bg-amber-500 px-4 py-3 text-base font-semibold text-white transition active:scale-[0.99] disabled:opacity-60"
         >
           {busy ? "…" : "Resume shift"}
         </button>
@@ -586,7 +586,7 @@ export function ShiftClock(props: ShiftClockProps) {
 
       <div className="mt-4 w-full space-y-2">
         {/* Live timer */}
-        <div className="flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-4 py-3 text-white shadow-sm">
+        <div className="flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-4 py-3 text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
           <span className="material-symbols-rounded text-[20px]">timer</span>
           <span className="font-mono text-lg font-bold tabular-nums">{elapsed}</span>
         </div>
@@ -613,7 +613,7 @@ export function ShiftClock(props: ShiftClockProps) {
         </div>
 
         {showTripForm && (
-          <div className="space-y-2 rounded-xl border border-violet-200 bg-violet-50 p-3">
+          <div className="space-y-2 rounded-2xl border border-violet-200 bg-violet-50 p-3">
             <input
               value={tripPurpose}
               onChange={(e) => setTripPurpose(e.target.value)}
@@ -648,7 +648,7 @@ export function ShiftClock(props: ShiftClockProps) {
           onChange={(e) => setNote(e.target.value)}
           placeholder="Shift notes… (required to be paid)"
           rows={2}
-          className="w-full rounded-xl border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-blue-100"
+          className="w-full rounded-2xl border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-blue-100"
         />
 
         {/* Handover to the next worker. Optional - it must never stand between
@@ -667,7 +667,7 @@ export function ShiftClock(props: ShiftClockProps) {
             onChange={(e) => setHandover(e.target.value)}
             placeholder="Anything the next person should know before they arrive?"
             rows={2}
-            className="w-full rounded-xl border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-blue-100"
+            className="w-full rounded-2xl border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-blue-100"
           />
           {handover.trim() && (
             <p className="mt-1 text-xs text-[#78716c]">
@@ -702,7 +702,7 @@ export function ShiftClock(props: ShiftClockProps) {
                   key={r}
                   type="button"
                   onClick={() => setAwayReason(r)}
-                  className={`w-full rounded-xl border px-4 py-2.5 text-left text-sm font-medium transition ${
+                  className={`w-full rounded-2xl border px-4 py-2.5 text-left text-sm font-medium transition ${
                     awayReason === r
                       ? "border-[var(--brand)] bg-[var(--brand)]/5 text-[#1c1917]"
                       : "border-[#d6cec2] text-[#44403c] hover:bg-[#faf6ef]"
@@ -720,7 +720,7 @@ export function ShiftClock(props: ShiftClockProps) {
                 rows={2}
                 autoFocus
                 placeholder="Where did you finish, and why?"
-                className="mt-2 w-full rounded-xl border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-blue-100"
+                className="mt-2 w-full rounded-2xl border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-blue-100"
               />
             )}
 
@@ -738,7 +738,7 @@ export function ShiftClock(props: ShiftClockProps) {
                     : awayReason,
                 )
               }
-              className="mt-5 w-full rounded-xl px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:opacity-90 disabled:opacity-50"
+              className="mt-5 w-full rounded-2xl px-4 py-3 text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90 disabled:opacity-50"
               style={{ background: "var(--brand)" }}
             >
               {busy ? "Finishing…" : "Clock out"}
@@ -746,7 +746,7 @@ export function ShiftClock(props: ShiftClockProps) {
             <button
               type="button"
               onClick={() => setAwayPrompt(null)}
-              className="mt-2 w-full rounded-xl px-4 py-2.5 text-sm font-semibold text-[#78716c] transition hover:bg-[#faf6ef]"
+              className="mt-2 w-full rounded-2xl px-4 py-2.5 text-sm font-semibold text-[#78716c] transition hover:bg-[#faf6ef]"
             >
               Cancel
             </button>
@@ -836,7 +836,7 @@ export function StartAwayPrompt({
               key={r}
               type="button"
               onClick={() => onReason(r)}
-              className={`w-full rounded-xl border px-4 py-2.5 text-left text-sm font-medium transition ${
+              className={`w-full rounded-2xl border px-4 py-2.5 text-left text-sm font-medium transition ${
                 reason === r
                   ? "border-[var(--brand)] bg-[var(--brand)]/5 text-[#1c1917]"
                   : "border-[#d6cec2] text-[#44403c] hover:bg-[#faf6ef]"
@@ -854,7 +854,7 @@ export function StartAwayPrompt({
               value={place}
               onChange={(e) => onPlace(e.target.value)}
               placeholder="e.g. Shamon's work, 12 Smith St"
-              className="mt-1 w-full rounded-xl border border-[#d6cec2] px-3 py-2.5 text-sm font-normal outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-blue-100"
+              className="mt-1 w-full rounded-2xl border border-[#d6cec2] px-3 py-2.5 text-sm font-normal outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-blue-100"
             />
           </label>
         )}
@@ -865,7 +865,7 @@ export function StartAwayPrompt({
           type="button"
           onClick={onSubmit}
           disabled={busy || !reason || (needsPlace && !place.trim())}
-          className="mt-5 w-full rounded-xl px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:opacity-90 disabled:opacity-50"
+          className="mt-5 w-full rounded-2xl px-4 py-3 text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90 disabled:opacity-50"
           style={{ background: "var(--brand)" }}
         >
           {busy ? "Starting…" : "Clock me in"}
@@ -873,7 +873,7 @@ export function StartAwayPrompt({
         <button
           type="button"
           onClick={onCancel}
-          className="mt-2 w-full rounded-xl px-4 py-2.5 text-sm font-semibold text-[#78716c] transition hover:bg-[#faf6ef]"
+          className="mt-2 w-full rounded-2xl px-4 py-2.5 text-sm font-semibold text-[#78716c] transition hover:bg-[#faf6ef]"
         >
           Cancel
         </button>

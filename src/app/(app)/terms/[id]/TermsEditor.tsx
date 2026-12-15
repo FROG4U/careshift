@@ -60,14 +60,14 @@ export function TermsEditor({
 
   return (
     <div className="space-y-4">
-      <div className="rounded-[20px] border border-[var(--border)] bg-white p-5 shadow-sm">
+      <div className="rounded-[20px] border border-[var(--border)] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <label className="block text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
           Title
         </label>
         <input
           value={form.title}
           onChange={(e) => setForm({ ...form, title: e.target.value })}
-          className="mt-1 w-full rounded-xl border border-[var(--border)] px-3 py-2 text-sm"
+          className="mt-1 w-full rounded-2xl border border-[var(--border)] px-3 py-2 text-sm"
         />
 
         <label className="mt-4 block text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
@@ -77,7 +77,7 @@ export function TermsEditor({
           value={form.changeNote}
           onChange={(e) => setForm({ ...form, changeNote: e.target.value })}
           placeholder="e.g. Added the attendance clause and updated the office number"
-          className="mt-1 w-full rounded-xl border border-[var(--border)] px-3 py-2 text-sm"
+          className="mt-1 w-full rounded-2xl border border-[var(--border)] px-3 py-2 text-sm"
         />
         <p className="mt-1 text-xs text-[var(--text-secondary)]">
           Workers see this line on the pop-up, so they know why they are being
@@ -85,7 +85,7 @@ export function TermsEditor({
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
+      <div className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <div className="flex items-center gap-1 border-b border-[var(--border)] px-3 py-2">
           {(["edit", "preview"] as const).map((t) => (
             <button
@@ -110,7 +110,7 @@ export function TermsEditor({
             <button
               onClick={save}
               disabled={pending || !dirty}
-              className="rounded-xl px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 disabled:opacity-50"
+              className="rounded-2xl px-4 py-2 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90 disabled:opacity-50"
               style={{ background: "var(--brand)" }}
             >
               {pending ? "Saving…" : "Save draft"}
@@ -124,7 +124,7 @@ export function TermsEditor({
               value={form.content}
               onChange={(e) => setForm({ ...form, content: e.target.value })}
               spellCheck
-              className="h-[32rem] w-full resize-y rounded-xl border border-[var(--border)] p-4 font-mono text-[13px] leading-relaxed"
+              className="h-[32rem] w-full resize-y rounded-2xl border border-[var(--border)] p-4 font-mono text-[13px] leading-relaxed"
             />
             <details className="mt-3 text-xs text-[var(--text-secondary)]">
               <summary className="cursor-pointer font-semibold">
@@ -161,7 +161,7 @@ export function TermsEditor({
         ) : (
           <div className="p-6">
             {dirty && (
-              <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+              <p className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
                 This is the last saved wording. Save to see your latest changes.
               </p>
             )}

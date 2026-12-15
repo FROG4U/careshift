@@ -41,7 +41,7 @@ export function CompleteRunsButton({
 
   const btn =
     size === "lg"
-      ? "rounded-xl px-4 py-2.5 text-sm"
+      ? "rounded-2xl px-4 py-2.5 text-sm"
       : "rounded-lg px-3 py-1.5 text-xs";
 
   return (
@@ -49,7 +49,7 @@ export function CompleteRunsButton({
       <button
         onClick={() => setOpen(true)}
         disabled={ids.length === 0}
-        className={`${btn} bg-emerald-600 font-semibold text-white shadow-sm transition hover:opacity-90 disabled:opacity-50`}
+        className={`${btn} bg-emerald-600 font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90 disabled:opacity-50`}
       >
         {label}
       </button>
@@ -74,7 +74,7 @@ export function CompleteRunsButton({
                 </ul>
                 <button
                   onClick={() => setErrors([])}
-                  className="mt-5 w-full rounded-xl px-4 py-2.5 text-sm font-bold text-white"
+                  className="mt-5 w-full rounded-2xl px-4 py-2.5 text-sm font-bold text-white"
                   style={{ background: "var(--brand)" }}
                 >
                   OK
@@ -88,13 +88,13 @@ export function CompleteRunsButton({
                   <button
                     onClick={run}
                     disabled={pending}
-                    className="flex-1 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90 disabled:opacity-60"
+                    className="flex-1 rounded-2xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90 disabled:opacity-60"
                   >
                     {pending ? "Completing…" : "Complete"}
                   </button>
                   <button
                     onClick={() => setOpen(false)}
-                    className="rounded-xl px-4 py-2.5 text-sm font-semibold text-[#78716c] hover:bg-[#faf6ef]"
+                    className="rounded-2xl px-4 py-2.5 text-sm font-semibold text-[#78716c] hover:bg-[#faf6ef]"
                   >
                     Cancel
                   </button>

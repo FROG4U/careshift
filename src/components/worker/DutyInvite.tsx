@@ -41,20 +41,20 @@ export function DutyInvite({ dutyId }: { dutyId: string }) {
             value={reason}
             onChange={(e) => setReason(e.target.value)}
             placeholder="Why can't you make it?"
-            className="w-full rounded-xl border border-[#d6cec2] px-3 py-2.5 text-sm"
+            className="w-full rounded-2xl border border-[#d6cec2] px-3 py-2.5 text-sm"
           />
           <div className="flex gap-2">
             <button
               onClick={() => send("DECLINE")}
               disabled={pending}
-              className="flex-1 rounded-xl bg-red-600 px-4 py-3 text-sm font-bold text-white disabled:opacity-60"
+              className="flex-1 rounded-2xl bg-red-600 px-4 py-3 text-sm font-bold text-white disabled:opacity-60"
             >
               {pending ? "Sending…" : "Send"}
             </button>
             <button
               onClick={() => setDeclining(false)}
               disabled={pending}
-              className="rounded-xl border border-[#d6cec2] px-4 py-3 text-sm font-semibold text-[#57534e]"
+              className="rounded-2xl border border-[#d6cec2] px-4 py-3 text-sm font-semibold text-[#57534e]"
             >
               Back
             </button>
@@ -65,14 +65,14 @@ export function DutyInvite({ dutyId }: { dutyId: string }) {
           <button
             onClick={() => send("ACCEPT")}
             disabled={pending}
-            className="flex-1 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white disabled:opacity-60"
+            className="flex-1 rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white disabled:opacity-60"
           >
             {pending ? "Saving…" : "Accept"}
           </button>
           <button
             onClick={() => setDeclining(true)}
             disabled={pending}
-            className="rounded-xl border border-[#d6cec2] px-4 py-3 text-sm font-semibold text-[#57534e]"
+            className="rounded-2xl border border-[#d6cec2] px-4 py-3 text-sm font-semibold text-[#57534e]"
           >
             Can't make it
           </button>

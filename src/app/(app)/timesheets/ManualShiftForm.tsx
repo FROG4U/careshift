@@ -92,7 +92,7 @@ export function ManualShiftForm({
     return (
       <button
         onClick={() => setOpen(true)}
-        className="mb-5 flex items-center gap-2 rounded-xl border border-[var(--border)] bg-white px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] shadow-sm transition hover:bg-[var(--background)]"
+        className="mb-5 flex items-center gap-2 rounded-2xl border border-[var(--border)] bg-white px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:bg-[var(--background)]"
       >
         <span className="material-symbols-rounded text-[18px] text-[var(--brand)]">
           post_add
@@ -106,7 +106,7 @@ export function ManualShiftForm({
   const showMileage = kind === "SHIFT" || kind === "OTHER";
 
   return (
-    <div className="mb-5 rounded-[20px] border border-[var(--border)] bg-white p-5 shadow-sm">
+    <div className="mb-5 rounded-[20px] border border-[var(--border)] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
       <div className="flex items-start justify-between gap-3">
         <h2 className="text-sm font-bold text-[var(--text-primary)]">
           Add manually
@@ -128,7 +128,7 @@ export function ManualShiftForm({
             onClick={() => switchKind(t.key)}
             className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
               kind === t.key
-                ? "text-white shadow-sm"
+                ? "text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
                 : "border border-[var(--border)] bg-white text-[var(--text-secondary)] hover:bg-[var(--background)]"
             }`}
             style={kind === t.key ? { background: "var(--brand)" } : undefined}
@@ -275,7 +275,7 @@ export function ManualShiftForm({
         </label>
 
         {kind !== "SHIFT" && (
-          <label className="flex items-start gap-2.5 rounded-xl bg-[var(--background)] px-3 py-2.5 text-sm text-[var(--text-primary)]">
+          <label className="flex items-start gap-2.5 rounded-2xl bg-[var(--background)] px-3 py-2.5 text-sm text-[var(--text-primary)]">
             <input
               type="checkbox"
               name="approve"
@@ -305,7 +305,7 @@ export function ManualShiftForm({
 
         <button
           disabled={pending}
-          className="rounded-xl px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:opacity-90 disabled:opacity-60"
+          className="rounded-2xl px-5 py-2.5 text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90 disabled:opacity-60"
           style={{ background: "var(--brand)" }}
         >
           {pending

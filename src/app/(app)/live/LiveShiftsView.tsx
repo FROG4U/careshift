@@ -99,7 +99,7 @@ export function LiveShiftsView({ shifts }: { shifts: LiveShift[] }) {
       </header>
 
       {sorted.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-[20px] border border-[var(--border)] bg-white py-16 text-center shadow-sm">
+        <div className="flex flex-col items-center justify-center rounded-[20px] border border-[var(--border)] bg-white py-16 text-center shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
           <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-[20px] bg-[var(--pastel-green)]">
             <span className="material-symbols-rounded text-[28px] text-green-600">check_circle</span>
           </div>
@@ -121,7 +121,7 @@ export function LiveShiftsView({ shifts }: { shifts: LiveShift[] }) {
             return (
               <div
                 key={s.id}
-                className={`overflow-hidden rounded-[20px] border bg-white shadow-sm ${
+                className={`overflow-hidden rounded-[20px] border bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] ${
                   attention ? "border-red-200" : "border-[var(--border)]"
                 }`}
               >
@@ -173,7 +173,7 @@ export function LiveShiftsView({ shifts }: { shifts: LiveShift[] }) {
                 {open && (
                   <div className="border-t border-[var(--border)] p-4">
                     {(s.status === "LATE" || s.status === "AWAITING") && (
-                      <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl bg-[var(--background)] px-3 py-2.5">
+                      <div className="mb-3 flex flex-wrap items-center gap-2 rounded-2xl bg-[var(--background)] px-3 py-2.5">
                         <span className="flex-1 text-sm text-[var(--text-secondary)]">
                           On site but can&apos;t clock in? Do it for them.
                         </span>
@@ -185,7 +185,7 @@ export function LiveShiftsView({ shifts }: { shifts: LiveShift[] }) {
                       </div>
                     )}
                     {(s.status === "ON_SHIFT" || s.status === "OVERRUN") && (
-                      <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl bg-[var(--background)] px-3 py-2.5">
+                      <div className="mb-3 flex flex-wrap items-center gap-2 rounded-2xl bg-[var(--background)] px-3 py-2.5">
                         <span className="flex-1 text-sm text-[var(--text-secondary)]">
                           Their clock-out didn&apos;t go through? End it for them.
                         </span>
@@ -214,7 +214,7 @@ export function LiveShiftsView({ shifts }: { shifts: LiveShift[] }) {
                             <Metric icon="directions_car" label="~ Drive time" value={`${eta} min`} />
                           </div>
                         ) : (
-                          <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2.5 text-sm text-amber-800">
+                          <p className="mt-3 rounded-2xl bg-amber-50 px-3 py-2.5 text-sm text-amber-800">
                             No recent location from {s.worker.split(" ")[0]}&apos;s phone. Ask
                             them to open the app so their position can be tracked.
                           </p>
@@ -242,7 +242,7 @@ function Metric({
   value: string;
 }) {
   return (
-    <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-center">
+    <div className="rounded-2xl border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-center">
       <span className="material-symbols-rounded text-[18px] text-[var(--brand)]">{icon}</span>
       <div className="text-sm font-bold text-[var(--text-primary)]">{value}</div>
       <div className="text-[10px] uppercase tracking-wide text-[var(--text-muted)]">{label}</div>

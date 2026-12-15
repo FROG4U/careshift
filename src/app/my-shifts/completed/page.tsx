@@ -91,7 +91,7 @@ export default async function CompletedShiftsPage() {
               return (
                 <div
                   key={s.id}
-                  className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm"
+                  className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
                 >
                   <div className="flex items-start justify-between">
                     <div>
@@ -134,7 +134,7 @@ export default async function CompletedShiftsPage() {
                   )}
 
                   {s.tasks.length > 0 && (
-                    <div className="mt-3 rounded-xl bg-[#faf6ef] p-3">
+                    <div className="mt-3 rounded-2xl bg-[#faf6ef] p-3">
                       <div className="mb-1.5 text-xs font-semibold text-[#57534e]">
                         Tasks · {s.tasks.filter((t) => t.completedAt).length} of{" "}
                         {s.tasks.length} done
@@ -207,7 +207,7 @@ function Stat({
   label: string;
 }) {
   return (
-    <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 text-center shadow-sm">
+    <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 text-center shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
       <span className="material-symbols-rounded text-[20px] text-[var(--brand)]">
         {icon}
       </span>

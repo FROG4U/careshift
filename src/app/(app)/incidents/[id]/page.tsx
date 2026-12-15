@@ -104,7 +104,7 @@ export default async function IncidentDetailPage({
       )}
 
       <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
-        <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-sm">
+        <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
           <Row label="What happened">{incident.description}</Row>
           <Row label="When">{fmtDateTime(incident.occurredAt)}</Row>
           {incident.location && <Row label="Where">{incident.location}</Row>}
@@ -144,7 +144,7 @@ export default async function IncidentDetailPage({
                 {incident.photos.map((p, i) => (
                   <figure
                     key={p.id}
-                    className="overflow-hidden rounded-xl border border-[#e8e2d9]"
+                    className="overflow-hidden rounded-2xl border border-[#e8e2d9]"
                   >
                     <a href={p.url} target="_blank" rel="noreferrer" className="block">
                       <Image
@@ -187,7 +187,7 @@ export default async function IncidentDetailPage({
         </div>
 
         <div className="space-y-5">
-          <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-sm">
+          <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
             <h2 className="mb-3 font-semibold text-[#1c1917]">Who</h2>
             <Row label="Participant">
               {incident.client
@@ -209,7 +209,7 @@ export default async function IncidentDetailPage({
 
           <form
             action={updateIncident}
-            className="rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-sm"
+            className="rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
           >
             <input type="hidden" name="id" value={incident.id} />
             <h2 className="mb-3 font-semibold text-[#1c1917]">Office review</h2>

@@ -103,7 +103,7 @@ export function TermsGuard({
         {/* Sign */}
         <div className="shrink-0 border-t border-[#e8e2d9] bg-[#faf6ef] px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
           {!readToEnd ? (
-            <p className="rounded-xl bg-white px-3 py-3 text-center text-sm font-medium text-[#78716c]">
+            <p className="rounded-2xl bg-white px-3 py-3 text-center text-sm font-medium text-[#78716c]">
               Scroll to the end to agree
             </p>
           ) : (
@@ -127,7 +127,7 @@ export function TermsGuard({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 autoComplete="name"
-                className="mt-1 w-full rounded-xl border border-[#d6cec2] px-3 py-2.5 text-sm"
+                className="mt-1 w-full rounded-2xl border border-[#d6cec2] px-3 py-2.5 text-sm"
               />
 
               <div className="mt-3 flex items-center gap-2">
@@ -141,7 +141,7 @@ export function TermsGuard({
                       type="button"
                       onClick={() => setMode(m)}
                       className={`rounded-md px-3 py-1 text-xs font-semibold transition ${
-                        mode === m ? "bg-white text-[#1c1917] shadow-sm" : "text-[#57534e]"
+                        mode === m ? "bg-white text-[#1c1917] shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]" : "text-[#57534e]"
                       }`}
                     >
                       {m === "TYPED" ? "Type it" : "Sign it"}
@@ -151,7 +151,7 @@ export function TermsGuard({
               </div>
 
               {mode === "TYPED" ? (
-                <div className="mt-2 flex h-20 items-center justify-center rounded-xl border border-[#d6cec2] bg-white px-3">
+                <div className="mt-2 flex h-20 items-center justify-center rounded-2xl border border-[#d6cec2] bg-white px-3">
                   <span
                     className="text-2xl text-[#1c1917]"
                     style={{ fontFamily: "'Brush Script MT', cursive" }}
@@ -168,7 +168,7 @@ export function TermsGuard({
               <button
                 onClick={submit}
                 disabled={pending}
-                className="mt-3 w-full rounded-xl px-4 py-3.5 text-sm font-bold text-white shadow-sm transition hover:opacity-90 disabled:opacity-60"
+                className="mt-3 w-full rounded-2xl px-4 py-3.5 text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90 disabled:opacity-60"
                 style={{ background: "var(--brand)" }}
               >
                 {pending ? "Saving…" : "Agree and continue"}
@@ -218,7 +218,7 @@ function SignaturePad({ onChange }: { onChange: (dataUrl: string | null) => void
     <div className="mt-2">
       <canvas
         ref={ref}
-        className="h-20 w-full touch-none rounded-xl border border-[#d6cec2] bg-white"
+        className="h-20 w-full touch-none rounded-2xl border border-[#d6cec2] bg-white"
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId);
           const ctx = e.currentTarget.getContext("2d");

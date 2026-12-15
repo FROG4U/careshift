@@ -70,7 +70,7 @@ export function WorkerCalendar({ shifts }: { shifts: CalShift[] }) {
   return (
     <div className="space-y-4 p-4">
       {/* Month grid */}
-      <div className="rounded-3xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
+      <div className="rounded-3xl border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <div className="mb-3 flex items-center justify-between">
           <button
             onClick={() => step(-1)}
@@ -155,7 +155,7 @@ export function WorkerCalendar({ shifts }: { shifts: CalShift[] }) {
             {selectedShifts.map((s) => (
               <div
                 key={s.id}
-                className="flex gap-3 rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm"
+                className="flex gap-3 rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
               >
                 <div
                   className="w-1 shrink-0 rounded-full"

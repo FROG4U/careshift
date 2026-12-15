@@ -29,7 +29,7 @@ export function AcceptInvite({
         </p>
         <a
           href="/login"
-          className="mt-4 inline-block rounded-xl px-4 py-2 text-sm font-bold text-white"
+          className="mt-4 inline-block rounded-2xl px-4 py-2 text-sm font-bold text-white"
           style={{ background: "#003146" }}
         >
           Go to sign in
@@ -47,7 +47,7 @@ export function AcceptInvite({
         <input
           value={email}
           readOnly
-          className="rounded-xl border border-[#e8e2d9] bg-[#f1ece3] px-3.5 py-2.5 text-sm text-[#78716c]"
+          className="rounded-2xl border border-[#e8e2d9] bg-[#f1ece3] px-3.5 py-2.5 text-sm text-[#78716c]"
         />
       </label>
 
@@ -57,7 +57,7 @@ export function AcceptInvite({
           name="name"
           required
           defaultValue={defaultName}
-          className="rounded-xl border border-[#e8e2d9] bg-[#faf6ef] px-3.5 py-2.5 text-sm outline-none focus:border-[#003146] focus:bg-white focus:ring-2 focus:ring-[#003146]/15"
+          className="rounded-2xl border border-[#e8e2d9] bg-[#faf6ef] px-3.5 py-2.5 text-sm outline-none focus:border-[#003146] focus:bg-white focus:ring-2 focus:ring-[#003146]/15"
         />
       </label>
 
@@ -69,12 +69,12 @@ export function AcceptInvite({
           required
           minLength={8}
           autoComplete="new-password"
-          className="rounded-xl border border-[#e8e2d9] bg-[#faf6ef] px-3.5 py-2.5 text-sm outline-none focus:border-[#003146] focus:bg-white focus:ring-2 focus:ring-[#003146]/15"
+          className="rounded-2xl border border-[#e8e2d9] bg-[#faf6ef] px-3.5 py-2.5 text-sm outline-none focus:border-[#003146] focus:bg-white focus:ring-2 focus:ring-[#003146]/15"
         />
       </label>
 
       {state?.error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {state.error}
         </div>
       )}
@@ -82,7 +82,7 @@ export function AcceptInvite({
       <button
         type="submit"
         disabled={pending}
-        className="mt-1 w-full rounded-xl px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
+        className="mt-1 w-full rounded-2xl px-4 py-3 text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
         style={{ background: "#003146" }}
       >
         {pending ? "Creating account…" : `Join as ${roleLabel} →`}

@@ -43,7 +43,7 @@ export function TrendChart({ bars }: { bars: TrendBar[] }) {
           pointing at and behaves the same under a finger. */}
       <div className="mb-2 h-[62px]">
         {shown ? (
-          <div className="inline-flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-[var(--border)] bg-white px-3 py-2 shadow-sm">
+          <div className="inline-flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border border-[var(--border)] bg-white px-3 py-2 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
             <span className="text-sm font-bold text-[var(--text-primary)]">
               {shown.fullLabel}
             </span>

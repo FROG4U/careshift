@@ -90,7 +90,7 @@ export default async function ClientProfilePage({
     sub?: string;
     tone?: "default" | "good" | "warn";
   }) => (
-    <div className="rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-sm">
+    <div className="rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
       <div className="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
         {label}
       </div>
@@ -149,25 +149,25 @@ export default async function ClientProfilePage({
         <div className="flex flex-wrap gap-2">
           <Link
             href={`/clients/${client.id}/plan`}
-            className="rounded-xl border border-[var(--border)] bg-white px-3.5 py-2 text-sm font-semibold text-[var(--text-primary)]"
+            className="rounded-2xl border border-[var(--border)] bg-white px-3.5 py-2 text-sm font-semibold text-[var(--text-primary)]"
           >
             Weekly plan
           </Link>
           <Link
             href={`/clients/${client.id}/care-plan`}
-            className="rounded-xl border border-[var(--border)] bg-white px-3.5 py-2 text-sm font-semibold text-[var(--text-primary)]"
+            className="rounded-2xl border border-[var(--border)] bg-white px-3.5 py-2 text-sm font-semibold text-[var(--text-primary)]"
           >
             Care plan
           </Link>
           <Link
             href={`/clients/${client.id}/tasks`}
-            className="rounded-xl border border-[var(--border)] bg-white px-3.5 py-2 text-sm font-semibold text-[var(--text-primary)]"
+            className="rounded-2xl border border-[var(--border)] bg-white px-3.5 py-2 text-sm font-semibold text-[var(--text-primary)]"
           >
             Shift tasks
           </Link>
           <Link
             href={`/clients/${client.id}/team`}
-            className="rounded-xl border border-[var(--border)] bg-white px-3.5 py-2 text-sm font-semibold text-[var(--text-primary)]"
+            className="rounded-2xl border border-[var(--border)] bg-white px-3.5 py-2 text-sm font-semibold text-[var(--text-primary)]"
           >
             Team
           </Link>
@@ -176,7 +176,7 @@ export default async function ClientProfilePage({
           {isAdmin(session.role) && (
             <Link
               href={`/clients/${client.id}/qr`}
-              className="flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-white px-3.5 py-2 text-sm font-semibold text-[var(--text-primary)]"
+              className="flex items-center gap-1.5 rounded-2xl border border-[var(--border)] bg-white px-3.5 py-2 text-sm font-semibold text-[var(--text-primary)]"
             >
               <span className="material-symbols-rounded text-[18px]">qr_code_2</span>
               Clock-in card
@@ -186,7 +186,7 @@ export default async function ClientProfilePage({
       </header>
 
       {/* ── Budget ── */}
-      <section className="mb-6 rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-sm">
+      <section className="mb-6 rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="font-semibold text-[var(--text-primary)]">
@@ -237,25 +237,25 @@ export default async function ClientProfilePage({
             </div>
 
             {budget.remaining < 0 && (
-              <p className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-700">
+              <p className="mt-3 rounded-2xl bg-red-50 px-3 py-2 text-sm font-medium text-red-700">
                 This plan is over budget by {aud(Math.abs(budget.remaining))}.
               </p>
             )}
             {used != null && used >= 90 && budget.remaining >= 0 && (
-              <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-sm font-medium text-amber-800">
+              <p className="mt-3 rounded-2xl bg-amber-50 px-3 py-2 text-sm font-medium text-amber-800">
                 Nearly exhausted — {aud(budget.remaining)} left.
               </p>
             )}
           </>
         ) : (
-          <p className="rounded-xl bg-[var(--background)] px-4 py-3 text-sm text-[var(--text-secondary)]">
+          <p className="rounded-2xl bg-[var(--background)] px-4 py-3 text-sm text-[var(--text-secondary)]">
             No plan budget set. Add one on the participant&apos;s details to
             track drawdown.
           </p>
         )}
 
         {noRates && (
-          <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-800">
+          <p className="mt-3 rounded-2xl bg-amber-50 px-3 py-2 text-sm text-amber-800">
             No charge rate set for{" "}
             {AGREEMENT_LABELS[client.agreementType as AgreementType]} — delivered
             support is counting as $0. Set rates in{" "}
@@ -269,7 +269,7 @@ export default async function ClientProfilePage({
 
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         {/* ── Recent activity ── */}
-        <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-sm">
+        <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
           <h2 className="mb-4 font-semibold text-[var(--text-primary)]">
             Recent support (90 days)
           </h2>
@@ -287,7 +287,7 @@ export default async function ClientProfilePage({
                 .map((s) => (
                   <div
                     key={s.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] px-3.5 py-2.5"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border)] px-3.5 py-2.5"
                   >
                     <div className="min-w-0">
                       <div className="text-sm font-semibold text-[var(--text-primary)]">
@@ -326,7 +326,7 @@ export default async function ClientProfilePage({
 
         {/* ── Side column ── */}
         <div className="space-y-6">
-          <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-sm">
+          <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
             <h2 className="mb-3 font-semibold text-[var(--text-primary)]">
               Charge rates
               {overridden && (
@@ -355,7 +355,7 @@ export default async function ClientProfilePage({
             </ul>
           </section>
 
-          <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-sm">
+          <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
             <h2 className="mb-3 font-semibold text-[var(--text-primary)]">
               Support team
             </h2>
@@ -378,7 +378,7 @@ export default async function ClientProfilePage({
             )}
           </section>
 
-          <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-sm">
+          <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
             <h2 className="mb-3 font-semibold text-[var(--text-primary)]">
               Coming up
             </h2>
@@ -409,7 +409,7 @@ export default async function ClientProfilePage({
             )}
           </section>
 
-          <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-sm">
+          <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
             <h2 className="mb-3 font-semibold text-[var(--text-primary)]">
               Details
             </h2>

@@ -69,13 +69,13 @@ export function HolidaysClient({
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowImport(true)}
-            className="rounded-xl border border-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-[var(--brand)] transition hover:bg-blue-50"
+            className="rounded-2xl border border-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-[var(--brand)] transition hover:bg-blue-50"
           >
             ↓ Import from URL
           </button>
           <button
             onClick={() => setEditing(EMPTY)}
-            className="rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
+            className="rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90"
           >
             + Add holiday
           </button>
@@ -90,7 +90,7 @@ export function HolidaysClient({
             href={`/settings/holidays?year=${y}${activeState ? `&state=${activeState}` : ""}`}
             className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
               y === activeYear
-                ? "bg-[var(--brand)] text-white shadow-sm"
+                ? "bg-[var(--brand)] text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
                 : "border border-[var(--border)] bg-white text-[var(--text-secondary)] hover:bg-[var(--background)]"
             }`}
           >
@@ -117,7 +117,7 @@ export function HolidaysClient({
         ))}
       </div>
 
-      <section className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
+      <section className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <table className="w-full text-sm">
           <thead className="border-b border-[var(--border)] bg-[var(--background)] text-left text-xs uppercase tracking-wide text-[var(--text-secondary)]">
             <tr>
@@ -191,7 +191,7 @@ export function HolidaysClient({
               </button>
             </div>
 
-            <form action={autoAction} className="mb-4 rounded-xl border border-[var(--brand)] bg-blue-50/40 p-3">
+            <form action={autoAction} className="mb-4 rounded-2xl border border-[var(--brand)] bg-blue-50/40 p-3">
               <p className="text-sm font-semibold text-[var(--text-primary)]">
                 Load every Australian public holiday
               </p>
@@ -238,7 +238,7 @@ export function HolidaysClient({
               </label>
               <button
                 disabled={importing}
-                className="w-full rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+                className="w-full rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
               >
                 {importing ? "Fetching…" : "Fetch & import"}
               </button>
@@ -246,7 +246,7 @@ export function HolidaysClient({
 
             {result && (
               <div
-                className={`mt-4 rounded-xl px-4 py-3 text-sm ${
+                className={`mt-4 rounded-2xl px-4 py-3 text-sm ${
                   result.ok
                     ? "bg-emerald-50 text-emerald-800"
                     : "bg-amber-50 text-amber-800"
@@ -341,7 +341,7 @@ export function HolidaysClient({
               </label>
 
               <div className="flex items-center gap-2">
-                <button className="mt-1 flex-1 rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white">
+                <button className="mt-1 flex-1 rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white">
                   {isNew ? "Add holiday" : "Save changes"}
                 </button>
                 {!isNew && (
@@ -354,7 +354,7 @@ export function HolidaysClient({
                       await deleteHoliday(fd);
                       setEditing(null);
                     }}
-                    className="mt-1 rounded-xl px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50"
+                    className="mt-1 rounded-2xl px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50"
                   >
                     Delete
                   </button>

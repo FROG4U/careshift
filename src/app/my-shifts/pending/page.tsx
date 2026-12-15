@@ -61,7 +61,7 @@ export default async function PendingShiftsPage() {
           {dutyInvites.map((i) => (
             <div
               key={i.id}
-              className="rounded-[20px] border-2 border-sky-200 bg-sky-50/60 p-5 shadow-sm"
+              className="rounded-[20px] border-2 border-sky-200 bg-sky-50/60 p-5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
             >
               <div className="mb-1 text-xs font-medium uppercase tracking-wide text-sky-700">
                 {DUTY_LABELS[i.duty.kind as DutyKind] ?? i.duty.kind} ·{" "}
@@ -110,7 +110,7 @@ export default async function PendingShiftsPage() {
           {offers.map((s) => (
             <div
               key={s.id}
-              className="rounded-[20px] border-2 border-amber-200 bg-amber-50/50 p-5 shadow-sm"
+              className="rounded-[20px] border-2 border-amber-200 bg-amber-50/50 p-5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
             >
               <div className="mb-1 text-xs font-medium uppercase tracking-wide text-amber-600">
                 {fmtDate(s.start)}

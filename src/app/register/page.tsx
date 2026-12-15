@@ -5,7 +5,7 @@ import { useActionState } from "react";
 import { registerAction } from "./actions";
 
 const field =
-  "w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3.5 py-2.5 text-sm outline-none transition focus:border-[var(--brand)] focus:ring-2 focus:ring-blue-100";
+  "w-full rounded-2xl border border-[var(--border)] bg-[var(--background)] px-3.5 py-2.5 text-sm outline-none transition focus:border-[var(--brand)] focus:ring-2 focus:ring-blue-100";
 
 const STEPS = [
   {
@@ -39,7 +39,7 @@ export default function RegisterPage() {
       <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--background)]">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-3.5">
           <Link href="/register" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-[20px] bg-[var(--brand)] text-sm font-bold text-white shadow-sm">
+            <span className="flex h-9 w-9 items-center justify-center rounded-[20px] bg-[var(--brand)] text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
               P
             </span>
             <span className="text-base font-bold tracking-tight text-[var(--text-primary)]">
@@ -48,7 +48,7 @@ export default function RegisterPage() {
           </Link>
           <Link
             href="/login"
-            className="rounded-full border border-[var(--border)] bg-white px-4 py-2 text-sm font-semibold text-[var(--text-primary)] shadow-sm transition hover:border-[var(--brand)] hover:text-[var(--brand)]"
+            className="rounded-full border border-[var(--border)] bg-white px-4 py-2 text-sm font-semibold text-[var(--text-primary)] shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:border-[var(--brand)] hover:text-[var(--brand)]"
           >
             Sign in
           </Link>
@@ -88,7 +88,7 @@ export default function RegisterPage() {
                 {STEPS.map((s, i) => (
                   <li key={s.title} className="flex gap-4">
                     <div className="relative flex flex-col items-center">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[20px] bg-white text-[var(--brand)] shadow-sm ring-1 ring-[var(--border)]">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[20px] bg-white text-[var(--brand)] shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] ring-1 ring-[var(--border)]">
                         <span className="material-symbols-rounded text-[22px]">{s.icon}</span>
                       </span>
                       {i < STEPS.length - 1 && (
@@ -126,7 +126,7 @@ export default function RegisterPage() {
                   </p>
                   <Link
                     href="/login"
-                    className="mt-6 inline-block w-full rounded-xl bg-[var(--brand)] px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:opacity-90"
+                    className="mt-6 inline-block w-full rounded-2xl bg-[var(--brand)] px-4 py-3 text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90"
                   >
                     Back to sign in
                   </Link>
@@ -175,7 +175,7 @@ export default function RegisterPage() {
                     </label>
 
                     {state?.error && (
-                      <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                      <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                         {state.error}
                       </div>
                     )}
@@ -183,7 +183,7 @@ export default function RegisterPage() {
                     <button
                       type="submit"
                       disabled={pending}
-                      className="mt-1 w-full rounded-xl bg-[var(--brand)] px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
+                      className="mt-1 w-full rounded-2xl bg-[var(--brand)] px-4 py-3 text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
                     >
                       {pending ? "Submitting…" : "Create account →"}
                     </button>

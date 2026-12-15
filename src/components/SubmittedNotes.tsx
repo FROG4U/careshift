@@ -42,7 +42,7 @@ export function SubmittedNotes({
   }
 
   return (
-    <div className="rounded-xl border border-[#e8e2d9] bg-[#faf6ef] p-3">
+    <div className="rounded-2xl border border-[#e8e2d9] bg-[#faf6ef] p-3">
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-semibold text-emerald-700">
           ✓ Notes submitted{edited ? " · edited" : ""}

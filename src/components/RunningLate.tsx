@@ -28,7 +28,7 @@ export function RunningLate({
 
   if (alreadyReported) {
     return (
-      <div className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-center text-xs font-medium text-amber-800">
+      <div className="mt-3 rounded-2xl bg-amber-50 px-3 py-2 text-center text-xs font-medium text-amber-800">
         The office has been told you&apos;re running late.
       </div>
     );
@@ -38,7 +38,7 @@ export function RunningLate({
     <>
       <button
         onClick={() => setOpen(true)}
-        className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-orange-500 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-orange-600 active:scale-[0.99]"
+        className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-orange-500 py-3 text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:bg-orange-600 active:scale-[0.99]"
       >
         <span className="material-symbols-rounded text-[20px]">schedule</span>
         Running late
@@ -78,7 +78,7 @@ export function RunningLate({
                   name="reason"
                   required
                   defaultValue=""
-                  className="mt-1 w-full rounded-xl border border-[#e8e2d9] bg-[#faf6ef] px-3 py-2.5 text-sm outline-none focus:border-[var(--brand)]"
+                  className="mt-1 w-full rounded-2xl border border-[#e8e2d9] bg-[#faf6ef] px-3 py-2.5 text-sm outline-none focus:border-[var(--brand)]"
                 >
                   <option value="" disabled>
                     Choose a reason…
@@ -98,12 +98,12 @@ export function RunningLate({
                   type="number"
                   min="1"
                   placeholder="e.g. 15"
-                  className="mt-1 w-full rounded-xl border border-[#e8e2d9] bg-[#faf6ef] px-3 py-2.5 text-sm outline-none focus:border-[var(--brand)]"
+                  className="mt-1 w-full rounded-2xl border border-[#e8e2d9] bg-[#faf6ef] px-3 py-2.5 text-sm outline-none focus:border-[var(--brand)]"
                 />
               </label>
 
               <button
-                className="mt-1 w-full rounded-xl px-4 py-3 text-sm font-bold text-white"
+                className="mt-1 w-full rounded-2xl px-4 py-3 text-sm font-bold text-white"
                 style={{ background: "var(--brand)" }}
               >
                 Tell the office

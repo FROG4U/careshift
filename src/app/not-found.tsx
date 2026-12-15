@@ -10,7 +10,7 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-[var(--background,#faf8f5)] p-6">
-      <div className="w-full max-w-sm rounded-[20px] border border-[#e8e2d9] bg-white p-7 text-center shadow-sm">
+      <div className="w-full max-w-sm rounded-[20px] border border-[#e8e2d9] bg-white p-7 text-center shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-[20px] bg-[#f1ece3]">
           <span className="material-symbols-rounded text-[24px] text-[#78716c]">
             help
@@ -24,7 +24,7 @@ export default function NotFound() {
         </p>
         <Link
           href="/"
-          className="mt-5 block w-full rounded-xl bg-[var(--brand,#003146)] px-4 py-3 text-sm font-bold text-white"
+          className="mt-5 block w-full rounded-2xl bg-[var(--brand,#003146)] px-4 py-3 text-sm font-bold text-white"
         >
           Back to the app
         </Link>

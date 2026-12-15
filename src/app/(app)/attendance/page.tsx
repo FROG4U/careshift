@@ -76,7 +76,7 @@ export default async function AttendancePage({
           <select
             name="staff"
             defaultValue={staffId ?? ""}
-            className="rounded-xl border border-[var(--border)] bg-white px-3 py-2.5 text-sm"
+            className="rounded-2xl border border-[var(--border)] bg-white px-3 py-2.5 text-sm"
           >
             <option value="">Everyone</option>
             {everyone.map((w) => (
@@ -85,13 +85,13 @@ export default async function AttendancePage({
               </option>
             ))}
           </select>
-          <button className="rounded-xl border border-[var(--border)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition hover:bg-[var(--background)]">
+          <button className="rounded-2xl border border-[var(--border)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition hover:bg-[var(--background)]">
             Show
           </button>
         </form>
         <a
           href={`/attendance/pdf${staffId ? `?staff=${staffId}` : ""}`}
-          className="flex items-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
+          className="flex items-center gap-2 rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90"
         >
           <span className="material-symbols-rounded text-[18px]">download</span>
           Download PDF
@@ -104,7 +104,7 @@ export default async function AttendancePage({
         <AttendanceTable rows={rows} />
       </div>
       {/* Running-late reports */}
-      <section className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
+      <section className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <div className="border-b border-[var(--border)] px-5 py-3">
           <h2 className="font-bold text-[var(--text-primary)]">
             “Running late” reports{" "}

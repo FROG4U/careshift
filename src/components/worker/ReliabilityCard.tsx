@@ -54,7 +54,7 @@ export function ReliabilityCard({
   return (
     <>
       {/* ── Modern summary card ── */}
-      <section className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm">
+      <section className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <div className="flex items-center justify-between">
           <span className="text-sm font-semibold text-[#78716c]">My reliability</span>
           <button
@@ -144,14 +144,14 @@ export function ReliabilityCard({
               )}
             </div>
 
-            <p className="mt-4 rounded-xl bg-[#faf6ef] px-3 py-2.5 text-xs text-[#78716c]">
+            <p className="mt-4 rounded-2xl bg-[#faf6ef] px-3 py-2.5 text-xs text-[#78716c]">
               💡 Finishing late is <strong>never</strong> counted against you — only late
               starts and early finishes affect your score.
             </p>
 
             <button
               onClick={() => setOpen(false)}
-              className="mt-5 w-full rounded-xl px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:opacity-90"
+              className="mt-5 w-full rounded-2xl px-4 py-3 text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90"
               style={{ background: "var(--brand)" }}
             >
               Close

@@ -98,7 +98,7 @@ export function WorkerShell({
           <button
             onClick={() => setMenuOpen(true)}
             aria-label="Menu"
-            className="-ml-1 flex h-9 w-9 items-center justify-center rounded-xl text-white transition hover:bg-white/15"
+            className="-ml-1 flex h-9 w-9 items-center justify-center rounded-2xl text-white transition hover:bg-white/15"
           >
             <span className="material-symbols-rounded text-[24px]">menu</span>
           </button>
@@ -176,7 +176,7 @@ export function WorkerShell({
             </nav>
 
             <form action={logoutAction} className="border-t border-[#ece5da] p-3">
-              <button className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50">
+              <button className="flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50">
                 <span className="material-symbols-rounded text-[20px]">logout</span>
                 Sign out
               </button>
@@ -256,7 +256,7 @@ function DrawerLink({
     <Link
       href={href}
       onClick={onClick}
-      className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#44403c] transition hover:bg-[#f5f0e8]"
+      className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium text-[#44403c] transition hover:bg-[#f5f0e8]"
     >
       <span className="material-symbols-rounded text-[20px] text-[var(--brand)]">{icon}</span>
       {label}

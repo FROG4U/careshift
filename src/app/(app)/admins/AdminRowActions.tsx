@@ -88,7 +88,7 @@ export function AdminRowActions({
               <button
                 onClick={() => run(confirming)}
                 disabled={pending}
-                className={`flex-1 rounded-xl px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90 disabled:opacity-60 ${
+                className={`flex-1 rounded-2xl px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90 disabled:opacity-60 ${
                   confirming === "remove" ? "bg-red-600" : "bg-[var(--brand)]"
                 }`}
               >
@@ -100,7 +100,7 @@ export function AdminRowActions({
               </button>
               <button
                 onClick={() => setConfirming(null)}
-                className="rounded-xl px-4 py-2.5 text-sm font-semibold text-[#78716c] hover:bg-[#faf6ef]"
+                className="rounded-2xl px-4 py-2.5 text-sm font-semibold text-[#78716c] hover:bg-[#faf6ef]"
               >
                 Cancel
               </button>
@@ -119,7 +119,7 @@ export function AdminRowActions({
               Copy this now. It isn&apos;t stored anywhere and can&apos;t be
               shown again, though you can always reset it a second time.
             </p>
-            <div className="mt-3 select-all break-all rounded-xl bg-[#1c1917] px-4 py-3 text-center font-mono text-base font-bold text-white">
+            <div className="mt-3 select-all break-all rounded-2xl bg-[#1c1917] px-4 py-3 text-center font-mono text-base font-bold text-white">
               {newPassword}
             </div>
             <p className="mt-3 text-xs text-[#78716c]">
@@ -129,7 +129,7 @@ export function AdminRowActions({
             </p>
             <button
               onClick={() => setNewPassword(null)}
-              className="mt-5 w-full rounded-xl px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90"
+              className="mt-5 w-full rounded-2xl px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90"
               style={{ background: "var(--brand)" }}
             >
               Done

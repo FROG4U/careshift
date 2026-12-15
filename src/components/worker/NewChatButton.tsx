@@ -50,7 +50,7 @@ export function NewChatButton({ contacts }: { contacts: ChatContact[] }) {
       <button
         onClick={() => setOpen(true)}
         aria-label="New chat"
-        className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--brand)] text-white shadow-sm active:scale-95"
+        className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--brand)] text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] active:scale-95"
       >
         <span className="material-symbols-rounded text-[22px]">edit_square</span>
       </button>
@@ -68,12 +68,12 @@ export function NewChatButton({ contacts }: { contacts: ChatContact[] }) {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search name…"
-            className="mb-3 w-full rounded-xl border border-[#d6cec2] px-3.5 py-2.5 text-base outline-none focus:border-[var(--brand)]"
+            className="mb-3 w-full rounded-2xl border border-[#d6cec2] px-3.5 py-2.5 text-base outline-none focus:border-[var(--brand)]"
           />
         )}
 
         {error && (
-          <p className="mb-3 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">
+          <p className="mb-3 rounded-2xl bg-red-50 px-3 py-2 text-sm text-red-700">
             {error}
           </p>
         )}
@@ -89,7 +89,7 @@ export function NewChatButton({ contacts }: { contacts: ChatContact[] }) {
                 <button
                   disabled={busy !== null}
                   onClick={() => start(c.id)}
-                  className="flex w-full items-center gap-3 rounded-xl px-2 py-2.5 text-left transition active:bg-[#faf6ef] disabled:opacity-50"
+                  className="flex w-full items-center gap-3 rounded-2xl px-2 py-2.5 text-left transition active:bg-[#faf6ef] disabled:opacity-50"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand)] text-sm font-bold text-white">
                     {c.name

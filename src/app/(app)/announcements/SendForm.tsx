@@ -53,7 +53,7 @@ export function SendForm({
   return (
     <form
       action={submit}
-      className="space-y-4 rounded-[20px] border border-[var(--border)] bg-white p-5 shadow-sm"
+      className="space-y-4 rounded-[20px] border border-[var(--border)] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-xs font-medium text-[var(--text-secondary)]">
@@ -139,7 +139,7 @@ export function SendForm({
 
       <button
         disabled={pending}
-        className="w-full rounded-xl px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:opacity-90 disabled:opacity-60 sm:w-auto sm:px-8"
+        className="w-full rounded-2xl px-4 py-3 text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90 disabled:opacity-60 sm:w-auto sm:px-8"
         style={{ background: "var(--brand)" }}
       >
         {pending ? "Sending…" : "Send message"}

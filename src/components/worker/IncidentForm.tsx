@@ -17,7 +17,7 @@ type Option = { id: string; name: string };
 type Shot = { file: File; preview: string; caption: string };
 
 const field =
-  "w-full rounded-xl border border-[#d6cec2] px-3.5 py-3 text-base outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/15";
+  "w-full rounded-2xl border border-[#d6cec2] px-3.5 py-3 text-base outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/15";
 const label = "mb-1.5 block text-sm font-semibold text-[#44403c]";
 
 /** Shrink phone photos before upload — a raw camera shot is 3–5MB. */
@@ -124,7 +124,7 @@ export function IncidentForm({
 
   return (
     <form action={formAction} className="space-y-5">
-      <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm">
+      <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <label className={label}>What kind of incident was it? *</label>
         <select
           name="type"
@@ -151,7 +151,7 @@ export function IncidentForm({
         </select>
 
         {reportable && (
-          <div className="mt-3 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3">
+          <div className="mt-3 flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 p-3">
             <span className="material-symbols-rounded text-[20px] text-red-600">
               priority_high
             </span>
@@ -165,7 +165,7 @@ export function IncidentForm({
         )}
       </div>
 
-      <div className="space-y-4 rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm">
+      <div className="space-y-4 rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <div>
           <label className={label}>When did it happen? *</label>
           <input
@@ -226,7 +226,7 @@ export function IncidentForm({
         </div>
       </div>
 
-      <div className="space-y-4 rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm">
+      <div className="space-y-4 rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <div>
           <label className={label}>What happened? *</label>
           <textarea
@@ -287,7 +287,7 @@ export function IncidentForm({
         </div>
       </div>
 
-      <div className="space-y-4 rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm">
+      <div className="space-y-4 rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <label className="flex items-center gap-3 text-sm font-medium text-[#44403c]">
           <input
             type="checkbox"
@@ -317,7 +317,7 @@ export function IncidentForm({
       </div>
 
       {/* Photos */}
-      <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm">
+      <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
         <label className={label}>Photos</label>
         <p className="mb-3 text-xs text-[#78716c]">
           Add photos if they help show what happened (up to 6), then say what
@@ -329,7 +329,7 @@ export function IncidentForm({
             a worker in a hurry reads buttons, not sheets - and "capture"
             opens the camera straight away. */}
         <div className="grid grid-cols-2 gap-2">
-          <label className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-[#d6cec2] px-3 py-5 text-sm font-semibold text-[#57534e]">
+          <label className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-[#d6cec2] px-3 py-5 text-sm font-semibold text-[#57534e]">
             <span className="material-symbols-rounded text-[26px] text-[var(--brand)]">
               photo_camera
             </span>
@@ -342,7 +342,7 @@ export function IncidentForm({
               onChange={(e) => addPhotos(e.target.files)}
             />
           </label>
-          <label className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-[#d6cec2] px-3 py-5 text-sm font-semibold text-[#57534e]">
+          <label className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-[#d6cec2] px-3 py-5 text-sm font-semibold text-[#57534e]">
             <span className="material-symbols-rounded text-[26px] text-[var(--brand)]">
               attach_file
             </span>
@@ -362,7 +362,7 @@ export function IncidentForm({
             {photos.map((shot, i) => (
               <li
                 key={shot.preview}
-                className="rounded-xl border border-[#e8e2d9] bg-[#faf6ef] p-3"
+                className="rounded-2xl border border-[#e8e2d9] bg-[#faf6ef] p-3"
               >
                 <div className="flex gap-3">
                   {/* eslint-disable-next-line @next/next/no-img-element -- a
@@ -402,14 +402,14 @@ export function IncidentForm({
       </div>
 
       {state?.error && (
-        <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+        <p className="rounded-2xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
           {state.error}
         </p>
       )}
 
       <button
         disabled={submitting}
-        className="w-full rounded-[20px] bg-[var(--brand)] px-4 py-4 text-base font-bold text-white shadow-sm transition active:scale-[0.99] disabled:opacity-60"
+        className="w-full rounded-[20px] bg-[var(--brand)] px-4 py-4 text-base font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition active:scale-[0.99] disabled:opacity-60"
       >
         {submitting ? "Sending…" : "Submit incident report"}
       </button>

@@ -34,7 +34,7 @@ export function PublishButton({ id, version }: { id: string; version: number }) 
     <>
       <button
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:opacity-90"
+        className="inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90"
         style={{ background: "var(--brand)" }}
       >
         <span className="material-symbols-rounded text-[18px]">send</span>
@@ -83,14 +83,14 @@ export function PublishButton({ id, version }: { id: string; version: number }) 
               <button
                 onClick={() => setOpen(false)}
                 disabled={pending}
-                className="flex-1 rounded-xl border border-[var(--border)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)]"
+                className="flex-1 rounded-2xl border border-[var(--border)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)]"
               >
                 Not yet
               </button>
               <button
                 onClick={publish}
                 disabled={pending}
-                className="flex-1 rounded-xl px-4 py-2.5 text-sm font-bold text-white shadow-sm disabled:opacity-60"
+                className="flex-1 rounded-2xl px-4 py-2.5 text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] disabled:opacity-60"
                 style={{ background: "var(--brand)" }}
               >
                 {pending ? "Publishing…" : "Publish and notify"}

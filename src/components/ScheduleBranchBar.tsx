@@ -48,7 +48,7 @@ export function ScheduleBranchBar({
           onClick={() => router.push(href(b.id))}
           className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
             selected === b.id
-              ? "bg-[var(--brand)] text-white shadow-sm"
+              ? "bg-[var(--brand)] text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
               : "border border-[#e8e2d9] bg-white text-[#57534e] hover:bg-[#faf6ef]"
           }`}
         >

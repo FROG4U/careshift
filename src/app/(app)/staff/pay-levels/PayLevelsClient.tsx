@@ -71,14 +71,14 @@ export function PayLevelsClient({ rows }: { rows: PayLevelRow[] }) {
           {rows.length === 0 && (
             <button
               onClick={() => start(() => importAwardLevels())}
-              className="rounded-xl border border-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-[var(--brand)] transition hover:bg-blue-50"
+              className="rounded-2xl border border-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-[var(--brand)] transition hover:bg-blue-50"
             >
               ↓ Import SCHADS levels
             </button>
           )}
           <button
             onClick={() => setEditing(EMPTY)}
-            className="rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
+            className="rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90"
           >
             + New level
           </button>
@@ -101,7 +101,7 @@ export function PayLevelsClient({ rows }: { rows: PayLevelRow[] }) {
             <button
               key={l.id}
               onClick={() => setEditing(l)}
-              className="block w-full rounded-[20px] border border-[var(--border)] bg-white p-5 text-left shadow-sm transition hover:border-[var(--brand)]"
+              className="block w-full rounded-[20px] border border-[var(--border)] bg-white p-5 text-left shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:border-[var(--brand)]"
             >
               <div className="mb-3 flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -208,7 +208,7 @@ export function PayLevelsClient({ rows }: { rows: PayLevelRow[] }) {
               </div>
 
               {/* Rate grid: stream rows × day-type columns */}
-              <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+              <div className="overflow-x-auto rounded-2xl border border-[var(--border)]">
                 <table className="w-full text-sm">
                   <thead className="bg-[var(--background)] text-xs uppercase tracking-wide text-[var(--text-secondary)]">
                     <tr>
@@ -246,7 +246,7 @@ export function PayLevelsClient({ rows }: { rows: PayLevelRow[] }) {
               </div>
 
               <div className="flex items-center gap-2">
-                <button className="flex-1 rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white">
+                <button className="flex-1 rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white">
                   {isNew ? "Create level" : "Save changes"}
                 </button>
                 {!isNew && (
@@ -260,7 +260,7 @@ export function PayLevelsClient({ rows }: { rows: PayLevelRow[] }) {
                         setEditing(null);
                       }
                     }}
-                    className="rounded-xl px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50"
+                    className="rounded-2xl px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50"
                   >
                     Delete
                   </button>
