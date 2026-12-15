@@ -509,7 +509,7 @@ export default async function TimesheetsPage({
               <th className="px-5 py-3 font-semibold">Worked</th>
               <th className="px-5 py-3 font-semibold">Mileage</th>
               <th className="px-5 py-3 font-semibold">Status</th>
-              <th className="px-5 py-3 font-semibold"></th>
+              <th className="sticky right-0 z-20 bg-[var(--background)] px-5 py-3 font-semibold shadow-[-8px_0_12px_-8px_rgba(28,25,23,0.12)]">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--border)]">
@@ -810,7 +810,7 @@ export default async function TimesheetsPage({
                   : null,
               };
               return (
-                <tr key={s.id} className="align-top hover:bg-[var(--background)]">
+                <tr key={s.id} className="group align-top hover:bg-[var(--background)]">
                   <td className="px-5 py-3">
                     {s.staff ? (
                       <div className="flex items-center gap-2">
@@ -927,7 +927,7 @@ export default async function TimesheetsPage({
                       </span>
                     )}
                   </td>
-                  <td className="px-5 py-3">
+                  <td className="sticky right-0 z-10 bg-white px-5 py-3 shadow-[-8px_0_12px_-8px_rgba(28,25,23,0.12)] group-hover:bg-[var(--background)]">
                     <div className="flex items-center justify-end gap-2">
                       <ShiftDetail data={detail} />
                       {!needsNotes && s.approval === "PENDING" && (
