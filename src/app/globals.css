@@ -54,7 +54,14 @@ h2,
 h3 {
   font-family: var(--font-display), "Bricolage Grotesque", var(--font-jakarta),
     system-ui, sans-serif;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
+}
+/* Bolder, bigger page titles so the new look reads instantly on every screen. */
+h1 {
+  font-weight: 800;
+}
+h2 {
+  font-weight: 700;
 }
 
 /* Route loading spinner: stay invisible during fast navigations, only fade in
