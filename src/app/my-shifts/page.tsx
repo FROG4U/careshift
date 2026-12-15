@@ -112,36 +112,34 @@ export default async function MyShiftsPage() {
     return (
       <Link
         href={`/my-shifts/shift/${s.id}`}
-        className={`flex items-center gap-3 rounded-2xl border bg-white p-4 shadow-sm transition active:scale-[0.99] ${
+        className={`flex items-center gap-3 rounded-[22px] border bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_10px_26px_-16px_rgba(28,25,23,0.18)] transition active:scale-[0.99] ${
           onShift
             ? "border-emerald-300 ring-2 ring-emerald-100"
             : isActive
               ? "border-[var(--brand)]/30 ring-2 ring-[var(--brand)]/10"
-              : "border-slate-200"
+              : "border-[#e8e2d9]"
         }`}
       >
         {/* Day + start time, in the branch's local clock */}
-        <div className="w-14 shrink-0 text-center">
-          <div className="text-[11px] font-bold uppercase tracking-wide text-slate-400">
+        <div className="w-[52px] shrink-0 rounded-2xl border border-[#efe8dc] bg-[#faf6ef] py-1.5 text-center">
+          <div className="text-[10px] font-extrabold uppercase tracking-wide text-[#a8a29e]">
             {fmtInTz(s.start, tz, { weekday: "short" })}
           </div>
-          <div className="text-lg font-bold leading-tight text-slate-900">
+          <div className="font-display text-[19px] font-extrabold leading-none text-[#1c1917]">
             {fmtInTz(s.start, tz, { day: "numeric" })}
           </div>
         </div>
 
-        <div className="h-10 w-px shrink-0 bg-slate-100" />
-
         <div className="min-w-0 flex-1">
-          <div className="truncate font-semibold text-slate-900">
+          <div className="truncate text-[15px] font-bold text-[#1c1917]">
             {s.client.firstName} {s.client.lastName}
           </div>
-          <div className="truncate text-sm font-medium text-slate-600">
-            {fmtInTz(s.start, tz, { hour: "numeric", minute: "2-digit" })} –{" "}
+          <div className="mt-0.5 truncate text-[13.5px] font-semibold text-[#78716c]">
+            {fmtInTz(s.start, tz, { hour: "numeric", minute: "2-digit" })} -{" "}
             {fmtInTz(s.end, tz, { hour: "numeric", minute: "2-digit" })}
           </div>
           {s.client.address && (
-            <div className="mt-0.5 flex items-center gap-1 truncate text-xs text-slate-400">
+            <div className="mt-1 flex items-center gap-1 truncate text-xs text-[#a8a29e]">
               <span className="material-symbols-rounded text-[14px]">place</span>
               <span className="truncate">{s.client.address}</span>
             </div>
@@ -157,7 +155,7 @@ export default async function MyShiftsPage() {
             task_alt
           </span>
         ) : (
-          <span className="material-symbols-rounded shrink-0 text-slate-300">
+          <span className="material-symbols-rounded shrink-0 text-[#cfc7ba]">
             chevron_right
           </span>
         )}
@@ -177,11 +175,11 @@ export default async function MyShiftsPage() {
     if (rows.length === 0) return null;
     return (
       <section>
-        <div className="mb-2 flex items-baseline justify-between px-1">
-          <h2 className="text-sm font-bold uppercase tracking-wide text-slate-500">
+        <div className="mb-2.5 flex items-baseline justify-between px-1">
+          <h2 className="font-display text-[13px] font-extrabold uppercase tracking-wider text-[#a8a29e]">
             {title}
           </h2>
-          <span className="text-xs text-slate-400">
+          <span className="text-xs font-semibold text-[#a8a29e]">
             {subtitle ? `${subtitle} · ` : ""}
             {rows.length} shift{rows.length === 1 ? "" : "s"}
           </span>
@@ -203,7 +201,7 @@ export default async function MyShiftsPage() {
       {hasCards && (
         <a
           href="/clock"
-          className="flex items-center justify-between rounded-2xl bg-[#003146] px-4 py-3.5 text-white shadow-sm"
+          className="flex items-center justify-between rounded-[22px] bg-[#003146] px-4 py-4 text-white shadow-[0_10px_26px_-16px_rgba(0,49,70,0.5)]"
         >
           <span className="flex items-center gap-2.5">
             <span className="material-symbols-rounded text-[24px]">
@@ -226,16 +224,16 @@ export default async function MyShiftsPage() {
       {offers.length > 0 && (
         <Link
           href="/my-shifts/pending"
-          className="flex items-center justify-between rounded-2xl border-2 border-amber-200 bg-amber-50 px-4 py-3.5 shadow-sm"
+          className="flex items-center justify-between rounded-[22px] border border-[#f1d9a8] bg-[#fdf6e9] px-4 py-3.5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]"
         >
-          <span className="flex items-center gap-2 text-sm font-semibold text-amber-800">
+          <span className="flex items-center gap-2 text-sm font-bold text-[#92610e]">
             <span className="material-symbols-rounded text-[20px]">
               pending_actions
             </span>
             {offers.length} new shift offer{offers.length === 1 ? "" : "s"} to
             review
           </span>
-          <span className="material-symbols-rounded text-amber-500">
+          <span className="material-symbols-rounded text-[#c79a3a]">
             chevron_right
           </span>
         </Link>
@@ -243,22 +241,22 @@ export default async function MyShiftsPage() {
 
       {myDuties.length > 0 && (
         <section>
-          <h2 className="mb-2 px-1 text-sm font-bold text-slate-900">
+          <h2 className="mb-2 px-1 font-display text-sm font-extrabold text-[#1c1917]">
             Meetings &amp; training
           </h2>
           <ul className="space-y-2">
             {myDuties.map((d) => (
               <li
                 key={d.id}
-                className="rounded-2xl border border-sky-200 bg-sky-50/60 p-4"
+                className="rounded-[22px] border border-[#cfe0e6] bg-[#f0f6f8] p-4"
               >
-                <div className="text-[11px] font-bold uppercase tracking-wide text-sky-700">
+                <div className="text-[11px] font-extrabold uppercase tracking-wide text-[#2a6f8a]">
                   {DUTY_LABELS[d.duty.kind as DutyKind] ?? d.duty.kind}
                 </div>
-                <div className="text-base font-semibold text-slate-900">
+                <div className="text-base font-bold text-[#1c1917]">
                   {d.duty.title}
                 </div>
-                <div className="text-sm text-slate-500">
+                <div className="text-sm font-medium text-[#78716c]">
                   {fmtInTz(d.duty.start, tz, {
                     weekday: "short",
                     day: "numeric",
@@ -269,12 +267,12 @@ export default async function MyShiftsPage() {
                   {fmtInTz(d.duty.end, tz, { hour: "numeric", minute: "2-digit" })}
                 </div>
                 {d.duty.location && (
-                  <div className="mt-1 text-sm text-slate-600">
+                  <div className="mt-1 text-sm text-[#57534e]">
                     📍 <Linkify text={d.duty.location} />
                   </div>
                 )}
                 {d.duty.notes && (
-                  <div className="mt-1 text-sm italic text-slate-500">
+                  <div className="mt-1 text-sm italic text-[#78716c]">
                     <Linkify text={d.duty.notes} />
                   </div>
                 )}
@@ -298,15 +296,15 @@ export default async function MyShiftsPage() {
       <Group title="Later" rows={later} />
 
       {mine.length === 0 && (
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-400">
+        <div className="rounded-[22px] border border-[#e8e2d9] bg-white p-8 text-center text-sm text-[#a8a29e]">
           No shifts booked in. New shifts appear here once the office sends
           them to you.
         </div>
       )}
 
       {today.length === 0 && mine.length > 0 && (
-        <p className="px-1 text-center text-xs text-slate-400">
-          Nothing on today — your next shift is further down.
+        <p className="px-1 text-center text-xs text-[#a8a29e]">
+          Nothing on today - your next shift is further down.
         </p>
       )}
     </div>

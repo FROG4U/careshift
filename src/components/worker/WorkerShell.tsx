@@ -82,8 +82,12 @@ export function WorkerShell({
   return (
     <div
       // dvh, not vh — workers are on phones, where vh ignores the keyboard.
-      className="relative min-h-dvh bg-[#f6f7f9]"
-      style={{ ["--brand" as string]: brand, ["--accent" as string]: accent }}
+      className="relative min-h-dvh bg-[#faf8f5]"
+      style={{
+        ["--brand" as string]: brand,
+        ["--accent" as string]: accent,
+        fontFamily: "var(--font-jakarta), system-ui, sans-serif",
+      }}
     >
       {/* ── Navy brand top bar ──────────────────────────────────── */}
       <header
@@ -111,7 +115,7 @@ export function WorkerShell({
                 {tenantName}
               </div>
             )}
-            <div className="text-base font-bold leading-tight text-white">
+            <div className="font-display text-base font-bold leading-tight text-white">
               {titleFor(path)}
             </div>
           </div>
@@ -150,20 +154,20 @@ export function WorkerShell({
               <DrawerLink href="/my-shifts/availability" icon="event_busy" label="My availability" onClick={() => setMenuOpen(false)} />
               <DrawerLink href="/my-shifts/summary" icon="schedule" label="My hours & mileage" onClick={() => setMenuOpen(false)} />
 
-              <p className="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+              <p className="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wide text-[#a8a29e]">
                 Pay
               </p>
               <DrawerLink href="/my-shifts/pay" icon="payments" label="My pay" onClick={() => setMenuOpen(false)} />
               <DrawerLink href="/my-shifts/payroll" icon="receipt_long" label="My payroll" onClick={() => setMenuOpen(false)} />
               <DrawerLink href="/my-shifts/rates" icon="request_quote" label="My rates" onClick={() => setMenuOpen(false)} />
 
-              <p className="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+              <p className="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wide text-[#a8a29e]">
                 Safety
               </p>
               <DrawerLink href="/my-shifts/incidents/new" icon="report" label="Report an incident" onClick={() => setMenuOpen(false)} />
               <DrawerLink href="/my-shifts/incidents" icon="folder_shared" label="My incident reports" onClick={() => setMenuOpen(false)} />
 
-              <p className="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+              <p className="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wide text-[#a8a29e]">
                 App
               </p>
               <DrawerLink href="/my-shifts/guide" icon="menu_book" label="How this app works" onClick={() => setMenuOpen(false)} />
@@ -171,7 +175,7 @@ export function WorkerShell({
               <DrawerLink href="/install" icon="install_mobile" label="Get the app" onClick={() => setMenuOpen(false)} />
             </nav>
 
-            <form action={logoutAction} className="border-t border-slate-100 p-3">
+            <form action={logoutAction} className="border-t border-[#ece5da] p-3">
               <button className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50">
                 <span className="material-symbols-rounded text-[20px]">logout</span>
                 Sign out
@@ -181,12 +185,9 @@ export function WorkerShell({
         </div>
       )}
 
-      {/* ── Instagram-style floating pill nav ───────────────────── */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 px-4 pb-[calc(env(safe-area-inset-bottom)+12px)]">
-        <div
-          className="mx-auto flex max-w-md items-center justify-between gap-1 rounded-full px-2 py-2 shadow-[0_10px_34px_rgba(0,49,70,0.28)]"
-          style={{ background: "var(--brand)" }}
-        >
+      {/* ── Light bottom tab bar (facelift) ─────────────────────── */}
+      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-[#ece5da] bg-[#fffdfa] pb-[env(safe-area-inset-bottom)]">
+        <div className="mx-auto flex max-w-md items-stretch justify-around px-1 py-1.5">
           {TABS.map((tab) => (
             <TabItem
               key={tab.href}
@@ -218,26 +219,21 @@ function TabItem({
   return (
     <Link
       href={tab.href}
-      className={`relative flex h-11 items-center justify-center rounded-full transition-all ${
-        active ? "flex-1 gap-1.5 px-3" : "w-11"
-      }`}
-      style={active ? { background: "var(--accent, #886949)" } : undefined}
+      className="relative flex flex-1 flex-col items-center gap-0.5 py-1"
     >
       <span
-        className={`material-symbols-rounded text-[24px] leading-none ${active ? "text-white" : "text-white/55"}`}
-        style={{ fontVariationSettings: active ? "'FILL' 1" : "'FILL' 0" }}
+        className={`material-symbols-rounded text-[24px] leading-none ${active ? "text-[var(--brand)]" : "text-[#a8a29e]"}`}
+        style={{ fontVariationSettings: "'FILL' 0" }}
       >
         {tab.icon}
       </span>
-      {active && (
-        <span className="text-[13px] font-bold text-white">{tab.label}</span>
-      )}
+      <span
+        className={`text-[10px] font-bold leading-none ${active ? "text-[var(--brand)]" : "text-[#a8a29e]"}`}
+      >
+        {tab.label}
+      </span>
       {badge > 0 && (
-        <span
-          className={`absolute top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold ring-2 text-[var(--brand)] ${
-            active ? "right-1 ring-[var(--accent,#886949)]" : "right-0.5 ring-[var(--brand)]"
-          }`}
-        >
+        <span className="absolute right-[20%] top-0 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[var(--accent,#886949)] px-1 text-[10px] font-bold text-white ring-2 ring-[#fffdfa]">
           {badge > 9 ? "9+" : badge}
         </span>
       )}
@@ -260,7 +256,7 @@ function DrawerLink({
     <Link
       href={href}
       onClick={onClick}
-      className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+      className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#44403c] transition hover:bg-[#f5f0e8]"
     >
       <span className="material-symbols-rounded text-[20px] text-[var(--brand)]">{icon}</span>
       {label}
