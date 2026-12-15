@@ -41,8 +41,9 @@ export default async function DashboardPage() {
       value: todayShifts.length,
       href: "/schedule",
       icon: "calendar_today",
-      iconBg: "bg-blue-100",
+      iconBg: "bg-white",
       iconColor: "text-blue-600",
+      tint: "bg-[#eaf2ff] border-[#d4e5ff]",
       dark: false,
     },
     {
@@ -50,8 +51,9 @@ export default async function DashboardPage() {
       value: clockedIn,
       href: "/live",
       icon: "login",
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      iconBg: "bg-white",
+      iconColor: "text-emerald-600",
+      tint: "bg-[#e9f9f0] border-[#cceedd]",
       dark: false,
     },
     {
@@ -59,8 +61,9 @@ export default async function DashboardPage() {
       value: pending,
       href: "/timesheets",
       icon: "pending_actions",
-      iconBg: "bg-yellow-100",
-      iconColor: "text-yellow-600",
+      iconBg: "bg-white",
+      iconColor: "text-amber-600",
+      tint: "bg-[#fff4e0] border-[#f6e4bd]",
       dark: false,
     },
     {
@@ -72,6 +75,7 @@ export default async function DashboardPage() {
       icon: "event_busy",
       iconBg: "bg-white/10",
       iconColor: "text-[#f0b429]",
+      tint: "",
       dark: true,
     },
   ];
@@ -143,7 +147,7 @@ export default async function DashboardPage() {
             className={`rounded-[22px] p-5 flex flex-col gap-3 transition active:scale-[0.99] ${
               s.dark
                 ? "bg-[#003146] shadow-[0_14px_34px_-16px_rgba(0,49,70,0.6)]"
-                : `${cardBase} card-hover`
+                : `border ${s.tint} shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)] card-hover`
             }`}
           >
             <div className={`w-10 h-10 rounded-2xl flex items-center justify-center ${s.iconBg}`}>
