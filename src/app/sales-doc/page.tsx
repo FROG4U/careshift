@@ -93,7 +93,7 @@ export default async function SalesDoc({
     bold?: boolean;
   }) => (
     <td
-      className={`border-b border-slate-200 px-2 py-1.5 ${
+      className={`border-b border-[#e8e2d9] px-2 py-1.5 ${
         align === "right" ? "text-right tabular-nums" : ""
       } ${bold ? "font-semibold" : ""}`}
     >
@@ -102,7 +102,7 @@ export default async function SalesDoc({
   );
 
   return (
-    <div className="mx-auto max-w-[900px] bg-white px-10 py-8 text-slate-900">
+    <div className="mx-auto max-w-[900px] bg-white px-10 py-8 text-[#1c1917]">
       <AutoPrint />
 
       <header
@@ -118,13 +118,13 @@ export default async function SalesDoc({
           </div>
           <div>
             <div className="text-lg font-bold leading-tight">{tenant.name}</div>
-            <div className="text-xs text-slate-500">Sales &amp; Profit Report</div>
+            <div className="text-xs text-[#78716c]">Sales &amp; Profit Report</div>
           </div>
         </div>
-        <div className="text-right text-xs text-slate-500">
+        <div className="text-right text-xs text-[#78716c]">
           <div>Generated {generated}</div>
           <div>By {session.name}</div>
-          <div className="mt-1 font-semibold text-slate-700">
+          <div className="mt-1 font-semibold text-[#44403c]">
             Commercial in confidence
           </div>
         </div>
@@ -134,7 +134,7 @@ export default async function SalesDoc({
         <h1 className="text-2xl font-bold tracking-tight">
           {custom ? rangeLabel(from, to) : periodLabel(period, from, to)}
         </h1>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-[#57534e]">
           {client
             ? `${client.firstName} ${client.lastName} · ${client.agreementType}`
             : "All participants"}{" "}
@@ -155,9 +155,9 @@ export default async function SalesDoc({
             totals.marginPct != null ? `${totals.marginPct.toFixed(1)}%` : "—",
           ],
         ].map(([label, value]) => (
-          <div key={label} className="rounded-lg border border-slate-200 p-3">
+          <div key={label} className="rounded-lg border border-[#e8e2d9] p-3">
             <div className="text-lg font-bold">{value}</div>
-            <div className="text-[11px] uppercase tracking-wide text-slate-500">
+            <div className="text-[11px] uppercase tracking-wide text-[#78716c]">
               {label}
             </div>
           </div>
@@ -166,7 +166,7 @@ export default async function SalesDoc({
 
       {/* Cost make-up — the whole point of the report */}
       <section className="mb-6">
-        <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-500">
+        <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-[#78716c]">
           How the profit is worked out
         </h2>
         <table className="w-full border-collapse text-sm">
@@ -179,7 +179,7 @@ export default async function SalesDoc({
               <Cell>Mileage charged ({totals.km.toFixed(1)} km)</Cell>
               <Cell align="right">{aud2(totals.mileageRevenue)}</Cell>
             </tr>
-            <tr className="bg-slate-50">
+            <tr className="bg-[#faf6ef]">
               <Cell bold>Total income</Cell>
               <Cell align="right" bold>
                 {aud2(totals.revenue)}
@@ -197,7 +197,7 @@ export default async function SalesDoc({
               <Cell>Mileage reimbursed to workers</Cell>
               <Cell align="right">−{aud2(totals.mileageCost)}</Cell>
             </tr>
-            <tr className="bg-slate-50">
+            <tr className="bg-[#faf6ef]">
               <Cell bold>Profit after all costs</Cell>
               <Cell align="right" bold>
                 {aud2(totals.profit)}
@@ -207,7 +207,7 @@ export default async function SalesDoc({
         </table>
 
         {totals.km > 0 && (
-          <p className="mt-2 text-[11px] text-slate-600">
+          <p className="mt-2 text-[11px] text-[#57534e]">
             Mileage sits on both sides: {totals.km.toFixed(1)} km charged at{" "}
             {aud2(totals.mileageRevenue)} and reimbursed at{" "}
             {aud2(totals.mileageCost)} — a{" "}
@@ -216,7 +216,7 @@ export default async function SalesDoc({
           </p>
         )}
 
-        <p className="mt-2 text-[11px] text-slate-500">
+        <p className="mt-2 text-[11px] text-[#78716c]">
           Superannuation is applied to wages only — mileage is an allowance and
           is not ordinary time earnings. Figures cover completed shifts in the
           period and exclude overheads such as office costs and insurance.
@@ -225,12 +225,12 @@ export default async function SalesDoc({
 
       {/* Per participant */}
       <section className="mb-6">
-        <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-500">
+        <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-[#78716c]">
           By participant
         </h2>
         <table className="w-full border-collapse text-sm">
           <thead>
-            <tr className="border-y border-slate-300 text-left text-[11px] uppercase tracking-wide text-slate-500">
+            <tr className="border-y border-[#d6cec2] text-left text-[11px] uppercase tracking-wide text-[#78716c]">
               <th className="py-2 pr-2 font-semibold">Participant</th>
               <th className="px-2 py-2 text-right font-semibold">Shifts</th>
               <th className="px-2 py-2 text-right font-semibold">Hours</th>
@@ -267,12 +267,12 @@ export default async function SalesDoc({
 
       {/* Per worker */}
       <section className="mb-8">
-        <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-500">
+        <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-[#78716c]">
           Delivery cost by worker
         </h2>
         <table className="w-full border-collapse text-sm">
           <thead>
-            <tr className="border-y border-slate-300 text-left text-[11px] uppercase tracking-wide text-slate-500">
+            <tr className="border-y border-[#d6cec2] text-left text-[11px] uppercase tracking-wide text-[#78716c]">
               <th className="py-2 pr-2 font-semibold">Worker</th>
               <th className="px-2 py-2 text-right font-semibold">Shifts</th>
               <th className="px-2 py-2 text-right font-semibold">Hours</th>
@@ -300,7 +300,7 @@ export default async function SalesDoc({
         </table>
       </section>
 
-      <footer className="border-t border-slate-200 pt-3 text-[11px] text-slate-500">
+      <footer className="border-t border-[#e8e2d9] pt-3 text-[11px] text-[#78716c]">
         {tenant.name} · Sales &amp; Profit · {periodLabel(period, from, to)} ·
         Generated {generated}
       </footer>

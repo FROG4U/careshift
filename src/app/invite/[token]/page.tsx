@@ -23,7 +23,7 @@ export default async function InvitePage({
     : null;
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
+    <div className="flex min-h-screen items-center justify-center bg-[#faf6ef] px-4 py-12">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
           {tenant?.logoUrl ? (
@@ -41,11 +41,11 @@ export default async function InvitePage({
               {(tenant?.name ?? "C")[0]}
             </div>
           )}
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-[#1c1917]">
             {tenant?.name ?? "PCG Shift Care"}
           </h1>
           {invite && (
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-[#78716c]">
               You&apos;ve been invited to join as{" "}
               {ROLE_LABELS[invite.role as keyof typeof ROLE_LABELS] ??
                 invite.role}
@@ -54,21 +54,21 @@ export default async function InvitePage({
           )}
         </div>
 
-        <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-lg">
+        <div className="rounded-3xl border border-[#e8e2d9] bg-white p-7 shadow-lg">
           {!invite ? (
             <div className="text-center">
-              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">
+              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#f1ece3] text-[#a8a29e]">
                 <span className="material-symbols-rounded text-2xl">link_off</span>
               </div>
-              <p className="font-semibold text-slate-800">Invite not valid</p>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="font-semibold text-[#292524]">Invite not valid</p>
+              <p className="mt-1 text-sm text-[#78716c]">
                 This link has expired, been used, or was revoked. Ask a super
                 admin for a fresh invite.
               </p>
             </div>
           ) : (
             <>
-              <h2 className="mb-5 text-lg font-bold text-slate-900">
+              <h2 className="mb-5 text-lg font-bold text-[#1c1917]">
                 Set up your admin account
               </h2>
               <AcceptInvite

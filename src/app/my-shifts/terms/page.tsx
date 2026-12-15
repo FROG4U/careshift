@@ -35,7 +35,7 @@ export default async function WorkerTermsPage() {
   return (
     <div className="mx-auto max-w-2xl p-5 pb-24">
       <header className="mb-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+        <p className="text-xs font-semibold uppercase tracking-wide text-[#a8a29e]">
           Version {terms.version}
           {terms.publishedAt ? ` · ${fmtDateTime(terms.publishedAt)}` : ""}
         </p>

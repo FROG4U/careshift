@@ -51,7 +51,7 @@ export function ShiftSwap({
   // Swaps close 24 hours before the shift.
   if (!canSwap) {
     return (
-      <div className="mt-3 flex items-center justify-center gap-1.5 rounded-full bg-slate-100 py-3 text-xs font-medium text-slate-400">
+      <div className="mt-3 flex items-center justify-center gap-1.5 rounded-full bg-[#f1ece3] py-3 text-xs font-medium text-[#a8a29e]">
         <span className="material-symbols-rounded text-[16px]">lock_clock</span>
         Swaps close 24 hours before the shift
       </div>
@@ -60,7 +60,7 @@ export function ShiftSwap({
 
   if (candidates.length === 0) {
     return (
-      <p className="mt-3 text-center text-xs text-slate-400">
+      <p className="mt-3 text-center text-xs text-[#a8a29e]">
         No other workers are allocated to this client to swap with.
       </p>
     );
@@ -70,7 +70,7 @@ export function ShiftSwap({
     <>
       <button
         onClick={() => setOpen(true)}
-        className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-slate-100 py-3 text-sm font-bold text-slate-600 transition hover:bg-slate-200 active:scale-[0.99]"
+        className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#f1ece3] py-3 text-sm font-bold text-[#57534e] transition hover:bg-[#e8e2d9] active:scale-[0.99]"
       >
         <span className="material-symbols-rounded text-[20px]">swap_horiz</span>
         Request swap
@@ -78,17 +78,17 @@ export function ShiftSwap({
 
       <Sheet open={open} onClose={() => setOpen(false)} labelledBy="swap-title">
             <div className="mb-4 flex items-center justify-between">
-              <h2 id="swap-title" className="text-lg font-bold text-slate-900">Request a swap</h2>
+              <h2 id="swap-title" className="text-lg font-bold text-[#1c1917]">Request a swap</h2>
               <button
                 onClick={() => setOpen(false)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[#a8a29e] hover:text-[#57534e]"
                 aria-label="Close"
               >
                 <span className="material-symbols-rounded text-[20px]">close</span>
               </button>
             </div>
 
-            <p className="mb-3 text-xs text-slate-500">
+            <p className="mb-3 text-xs text-[#78716c]">
               Pick a worker who also supports this client. An admin has to
               approve before the shift moves.
             </p>
@@ -102,12 +102,12 @@ export function ShiftSwap({
             >
               <input type="hidden" name="shiftId" value={shiftId} />
 
-              <label className="block text-sm font-medium text-slate-700">
+              <label className="block text-sm font-medium text-[#44403c]">
                 Swap to
                 <select
                   name="toStaffId"
                   required
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-[var(--brand)]"
+                  className="mt-1 w-full rounded-xl border border-[#e8e2d9] bg-[#faf6ef] px-3 py-2.5 text-sm outline-none focus:border-[var(--brand)]"
                 >
                   <option value="">Choose a worker…</option>
                   {candidates.map((c) => (
@@ -118,12 +118,12 @@ export function ShiftSwap({
                 </select>
               </label>
 
-              <label className="block text-sm font-medium text-slate-700">
+              <label className="block text-sm font-medium text-[#44403c]">
                 Reason (optional)
                 <input
                   name="reason"
                   placeholder="e.g. Doctor's appointment"
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-[var(--brand)]"
+                  className="mt-1 w-full rounded-xl border border-[#e8e2d9] bg-[#faf6ef] px-3 py-2.5 text-sm outline-none focus:border-[var(--brand)]"
                 />
               </label>
 

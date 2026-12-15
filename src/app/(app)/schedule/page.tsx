@@ -328,10 +328,10 @@ export default async function SchedulePage({
     <div className="p-6 lg:p-8">
       <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-semibold tracking-tight text-[#1c1917]">
             Schedule
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-[#78716c]">
             {selectedBranch
               ? `${selectedBranch.name} · ${customRange ? "" : "week of "}${rangeLabel}`
               : "Create a branch schedule to start rostering"}
@@ -341,19 +341,19 @@ export default async function SchedulePage({
           <div className="flex items-center gap-2">
             <Link
               href={nav(prevWeek)}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
+              className="rounded-lg border border-[#d6cec2] px-3 py-2 text-sm font-medium text-[#57534e] hover:bg-[#faf6ef]"
             >
               ←
             </Link>
             <Link
               href={nav()}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
+              className="rounded-lg border border-[#d6cec2] px-3 py-2 text-sm font-medium text-[#57534e] hover:bg-[#faf6ef]"
             >
               Today
             </Link>
             <Link
               href={nav(nextWeek)}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
+              className="rounded-lg border border-[#d6cec2] px-3 py-2 text-sm font-medium text-[#57534e] hover:bg-[#faf6ef]"
             >
               →
             </Link>
@@ -373,35 +373,35 @@ export default async function SchedulePage({
         <form
           method="get"
           action="/schedule"
-          className="mb-4 flex flex-wrap items-end gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm"
+          className="mb-4 flex flex-wrap items-end gap-3 rounded-2xl border border-[#e8e2d9] bg-white p-3 shadow-sm"
         >
           <input type="hidden" name="branch" value={selected} />
 
-          <label className="text-xs font-medium text-slate-500">
+          <label className="text-xs font-medium text-[#78716c]">
             From
             <input
               type="date"
               name="from"
               defaultValue={from ?? ""}
-              className="mt-1 block rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm text-slate-700 outline-none focus:border-[var(--brand)]"
+              className="mt-1 block rounded-lg border border-[#d6cec2] px-2.5 py-1.5 text-sm text-[#44403c] outline-none focus:border-[var(--brand)]"
             />
           </label>
-          <label className="text-xs font-medium text-slate-500">
+          <label className="text-xs font-medium text-[#78716c]">
             To
             <input
               type="date"
               name="to"
               defaultValue={to ?? ""}
-              className="mt-1 block rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm text-slate-700 outline-none focus:border-[var(--brand)]"
+              className="mt-1 block rounded-lg border border-[#d6cec2] px-2.5 py-1.5 text-sm text-[#44403c] outline-none focus:border-[var(--brand)]"
             />
           </label>
 
-          <label className="text-xs font-medium text-slate-500">
+          <label className="text-xs font-medium text-[#78716c]">
             Worker
             <select
               name="staff"
               defaultValue={staffFilter ?? ""}
-              className="mt-1 block min-w-40 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm text-slate-700 outline-none focus:border-[var(--brand)]"
+              className="mt-1 block min-w-40 rounded-lg border border-[#d6cec2] px-2.5 py-1.5 text-sm text-[#44403c] outline-none focus:border-[var(--brand)]"
             >
               <option value="">All workers</option>
               {allStaff.map((s) => (
@@ -412,12 +412,12 @@ export default async function SchedulePage({
             </select>
           </label>
 
-          <label className="text-xs font-medium text-slate-500">
+          <label className="text-xs font-medium text-[#78716c]">
             Participant
             <select
               name="client"
               defaultValue={clientFilter ?? ""}
-              className="mt-1 block min-w-40 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm text-slate-700 outline-none focus:border-[var(--brand)]"
+              className="mt-1 block min-w-40 rounded-lg border border-[#d6cec2] px-2.5 py-1.5 text-sm text-[#44403c] outline-none focus:border-[var(--brand)]"
             >
               <option value="">All participants</option>
               {allClients.map((c) => (
@@ -434,13 +434,13 @@ export default async function SchedulePage({
           {filtersOn && (
             <Link
               href={`/schedule?branch=${selected}`}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-500 hover:bg-slate-50"
+              className="rounded-lg px-3 py-2 text-sm font-medium text-[#78716c] hover:bg-[#faf6ef]"
             >
               Clear
             </Link>
           )}
           {filtersOn && (
-            <span className="ml-auto self-center text-xs text-slate-400">
+            <span className="ml-auto self-center text-xs text-[#a8a29e]">
               Showing {rawShifts.length} shift
               {rawShifts.length === 1 ? "" : "s"}
             </span>
@@ -478,21 +478,21 @@ export default async function SchedulePage({
             canAuthorise={canAuthorise}
             weekIso={isoDate(start)}
           />
-          <p className="mt-3 text-xs text-slate-400">
+          <p className="mt-3 text-xs text-[#a8a29e]">
             Tip: hover a day cell to add a shift, drag a shift between staff or
             days to reassign, and drop onto “Open shifts” to unassign. Staff rows
             show workers assigned to {selectedBranch?.name}.
           </p>
         </>
       ) : (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
+        <div className="rounded-2xl border border-dashed border-[#d6cec2] bg-white p-12 text-center">
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 text-2xl">
             🗓️
           </div>
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-[#1c1917]">
             No schedules yet
           </h2>
-          <p className="mx-auto mt-1 max-w-sm text-sm text-slate-500">
+          <p className="mx-auto mt-1 max-w-sm text-sm text-[#78716c]">
             {isAdmin
               ? "Click “+ Add schedule” above to create your first branch, then start adding shifts to it."
               : "Ask an admin to add a branch schedule."}

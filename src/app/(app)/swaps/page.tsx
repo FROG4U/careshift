@@ -8,7 +8,7 @@ const statusStyle: Record<string, string> = {
   PENDING: "bg-amber-50 text-amber-700",
   APPROVED: "bg-emerald-50 text-emerald-700",
   REJECTED: "bg-red-50 text-red-700",
-  CANCELLED: "bg-slate-100 text-slate-500",
+  CANCELLED: "bg-[#f1ece3] text-[#78716c]",
 };
 
 export default async function SwapsPage({
@@ -103,7 +103,7 @@ export default async function SwapsPage({
                     {/* from → to */}
                     <div className="mt-2 flex items-center gap-2 text-sm">
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-100 text-[10px] font-semibold text-slate-600">
+                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#f1ece3] text-[10px] font-semibold text-[#57534e]">
                           {initials(s.fromStaff.firstName, s.fromStaff.lastName)}
                         </span>
                         {s.fromStaff.firstName} {s.fromStaff.lastName}
@@ -168,7 +168,7 @@ export default async function SwapsPage({
                 </div>
                 <span
                   className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                    statusStyle[s.status] ?? "bg-slate-100 text-slate-600"
+                    statusStyle[s.status] ?? "bg-[#f1ece3] text-[#57534e]"
                   }`}
                 >
                   {s.status.toLowerCase()}

@@ -228,7 +228,7 @@ function NewChat({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/40 sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#1c1917]/40 sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div
@@ -277,7 +277,7 @@ function NewChat({
                   on ? "bg-blue-50" : "hover:bg-[var(--background)]"
                 }`}
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-600">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f1ece3] text-xs font-semibold text-[#57534e]">
                   {initialsFromName(u.name)}
                 </span>
                 <span className="flex-1">

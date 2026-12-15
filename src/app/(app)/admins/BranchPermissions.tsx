@@ -92,17 +92,17 @@ export function BranchPermissions({
 
   if (groups.length === 0) {
     return (
-      <p className="mt-2 w-full text-xs text-slate-400">
+      <p className="mt-2 w-full text-xs text-[#a8a29e]">
         No branches yet. Add them in Settings, then tick access here.
       </p>
     );
   }
 
   return (
-    <div className="mt-3 w-full overflow-x-auto rounded-xl border border-slate-200 bg-slate-50/60">
+    <div className="mt-3 w-full overflow-x-auto rounded-xl border border-[#e8e2d9] bg-[#faf6ef]/60">
       <table className="w-full min-w-[30rem] text-sm">
         <thead>
-          <tr className="text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+          <tr className="text-left text-[11px] font-semibold uppercase tracking-wide text-[#a8a29e]">
             <th className="px-3 py-2 font-semibold">{name} can see</th>
             {KINDS.map((k) => (
               <th key={k.key} className="px-3 py-2 text-center font-semibold" title={k.hint}>
@@ -111,14 +111,14 @@ export function BranchPermissions({
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-200/70">
+        <tbody className="divide-y divide-[#e8e2d9]/70">
           {groups.map((g) => (
             <tr key={g.key} className={g.isGroup ? "bg-white" : ""}>
               <td className={`px-3 py-2 ${g.hq ? "pl-7" : ""}`}>
-                <div className={`text-slate-800 ${g.isGroup ? "font-semibold" : "font-medium"}`}>
+                <div className={`text-[#292524] ${g.isGroup ? "font-semibold" : "font-medium"}`}>
                   {g.label}
                 </div>
-                <div className="text-[11px] text-slate-400">{g.detail}</div>
+                <div className="text-[11px] text-[#a8a29e]">{g.detail}</div>
               </td>
               {KINDS.map((k) => {
                 const covered = coveredByHq(g, k.key);
@@ -131,7 +131,7 @@ export function BranchPermissions({
                       checked={covered || (ticks[g.key]?.[k.key] ?? false)}
                       disabled={covered}
                       onChange={() => toggle(g.key, k.key)}
-                      className="h-4 w-4 rounded border-slate-300 disabled:opacity-40"
+                      className="h-4 w-4 rounded border-[#d6cec2] disabled:opacity-40"
                     />
                   </td>
                 );
@@ -141,7 +141,7 @@ export function BranchPermissions({
         </tbody>
       </table>
 
-      <div className="flex flex-wrap items-center gap-3 border-t border-slate-200/70 px-3 py-2.5">
+      <div className="flex flex-wrap items-center gap-3 border-t border-[#e8e2d9]/70 px-3 py-2.5">
         <button
           onClick={save}
           disabled={pending}
@@ -152,7 +152,7 @@ export function BranchPermissions({
         </button>
         {saved && <span className="text-xs font-medium text-emerald-600">Saved</span>}
         {dirty && !saved && !nothing && (
-          <span className="text-xs text-slate-500">Unsaved changes</span>
+          <span className="text-xs text-[#78716c]">Unsaved changes</span>
         )}
         {dirty && nothing && (
           <span className="text-xs text-amber-700">

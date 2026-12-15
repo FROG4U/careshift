@@ -107,7 +107,7 @@ export function PayLevelsClient({ rows }: { rows: PayLevelRow[] }) {
                 <div className="flex items-center gap-3">
                   <span className="font-bold text-[var(--text-primary)]">{l.name}</span>
                   {l.award && (
-                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                    <span className="rounded-full bg-[#f1ece3] px-2 py-0.5 text-xs font-medium text-[#57534e]">
                       {l.award}
                     </span>
                   )}
@@ -167,7 +167,7 @@ export function PayLevelsClient({ rows }: { rows: PayLevelRow[] }) {
 
       {editing && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/40 p-4"
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#1c1917]/40 p-4"
           onClick={() => setEditing(null)}
         >
           <div

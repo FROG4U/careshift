@@ -70,26 +70,26 @@ export function WorkerCalendar({ shifts }: { shifts: CalShift[] }) {
   return (
     <div className="space-y-4 p-4">
       {/* Month grid */}
-      <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="rounded-3xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
         <div className="mb-3 flex items-center justify-between">
           <button
             onClick={() => step(-1)}
-            className="flex h-8 w-8 items-center justify-center rounded-full text-slate-500 transition hover:bg-slate-100"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-[#78716c] transition hover:bg-[#f1ece3]"
           >
             <span className="material-symbols-rounded text-[22px]">chevron_left</span>
           </button>
-          <div className="text-sm font-bold text-slate-900">
+          <div className="text-sm font-bold text-[#1c1917]">
             {MONTHS[view.month]} {view.year}
           </div>
           <button
             onClick={() => step(1)}
-            className="flex h-8 w-8 items-center justify-center rounded-full text-slate-500 transition hover:bg-slate-100"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-[#78716c] transition hover:bg-[#f1ece3]"
           >
             <span className="material-symbols-rounded text-[22px]">chevron_right</span>
           </button>
         </div>
 
-        <div className="mb-1 grid grid-cols-7 text-center text-[11px] font-semibold text-slate-400">
+        <div className="mb-1 grid grid-cols-7 text-center text-[11px] font-semibold text-[#a8a29e]">
           {WEEKDAYS.map((w, i) => (
             <div key={i}>{w}</div>
           ))}
@@ -113,7 +113,7 @@ export function WorkerCalendar({ shifts }: { shifts: CalShift[] }) {
                       ? "font-bold text-white"
                       : isToday
                         ? "font-bold text-[var(--brand)]"
-                        : "text-slate-700"
+                        : "text-[#44403c]"
                   }`}
                   style={
                     isSel
@@ -139,7 +139,7 @@ export function WorkerCalendar({ shifts }: { shifts: CalShift[] }) {
 
       {/* Agenda for the selected day */}
       <div>
-        <h2 className="mb-2 px-1 text-sm font-semibold text-slate-700">
+        <h2 className="mb-2 px-1 text-sm font-semibold text-[#44403c]">
           {selected.toLocaleDateString("en-AU", {
             weekday: "long",
             day: "numeric",
@@ -147,7 +147,7 @@ export function WorkerCalendar({ shifts }: { shifts: CalShift[] }) {
           })}
         </h2>
         {selectedShifts.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-6 text-center text-sm text-slate-400">
+          <div className="rounded-2xl border border-dashed border-[#e8e2d9] bg-white p-6 text-center text-sm text-[#a8a29e]">
             No shifts on this day.
           </div>
         ) : (
@@ -155,7 +155,7 @@ export function WorkerCalendar({ shifts }: { shifts: CalShift[] }) {
             {selectedShifts.map((s) => (
               <div
                 key={s.id}
-                className="flex gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+                className="flex gap-3 rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm"
               >
                 <div
                   className="w-1 shrink-0 rounded-full"
@@ -163,16 +163,16 @@ export function WorkerCalendar({ shifts }: { shifts: CalShift[] }) {
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-slate-900">
+                    <span className="text-sm font-semibold text-[#1c1917]">
                       {fmtTime(s.startIso)} – {fmtTime(s.endIso)}
                     </span>
                     <Badge publishState={s.publishState} status={s.status} />
                   </div>
-                  <div className="text-sm font-medium text-slate-800">
+                  <div className="text-sm font-medium text-[#292524]">
                     {s.client}
                   </div>
                   {s.address && (
-                    <div className="mt-0.5 truncate text-xs text-slate-400">
+                    <div className="mt-0.5 truncate text-xs text-[#a8a29e]">
                       📍 {s.address}
                     </div>
                   )}
@@ -194,7 +194,7 @@ function Badge({
   status: string;
 }) {
   if (status === "COMPLETED")
-    return <Pill className="bg-slate-100 text-slate-500">Done</Pill>;
+    return <Pill className="bg-[#f1ece3] text-[#78716c]">Done</Pill>;
   if (status === "IN_PROGRESS")
     return <Pill className="bg-blue-50 text-blue-700">On shift</Pill>;
   if (publishState === "PUBLISHED")

@@ -17,7 +17,7 @@ const money = (n: number) =>
 
 /** Colour per penalty band so public holidays / weekends stand out. */
 const bandStyle: Record<string, string> = {
-  WEEKDAY: "bg-slate-100 text-slate-600",
+  WEEKDAY: "bg-[#f1ece3] text-[#57534e]",
   AFTERNOON_SHIFT: "bg-sky-50 text-sky-700",
   NIGHT_SHIFT: "bg-indigo-50 text-indigo-700",
   SATURDAY: "bg-amber-50 text-amber-700",
@@ -200,7 +200,7 @@ export function PayrollTable({
                       >
                         chevron_right
                       </span>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-600">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f1ece3] text-xs font-semibold text-[#57534e]">
                         {initialsFromName(r.name)}
                       </span>
                       <div>
@@ -224,7 +224,7 @@ export function PayrollTable({
                         <span
                           key={band}
                           className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
-                            bandStyle[band] ?? "bg-slate-100 text-slate-600"
+                            bandStyle[band] ?? "bg-[#f1ece3] text-[#57534e]"
                           }`}
                         >
                           {DAY_TYPE_LABELS[band as DayType] ?? band} {h.toFixed(2)}h
@@ -286,7 +286,7 @@ export function PayrollTable({
                                   <span
                                     className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
                                       bandStyle[l.dayType] ??
-                                      "bg-slate-100 text-slate-600"
+                                      "bg-[#f1ece3] text-[#57534e]"
                                     }`}
                                   >
                                     {DAY_TYPE_LABELS[l.dayType as DayType] ??

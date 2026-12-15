@@ -78,12 +78,12 @@ export function TermsGuard({
     <div className="fixed inset-0 z-[80] flex items-stretch justify-center bg-black/60 p-0 sm:items-center sm:p-4">
       <div className="flex h-full w-full max-w-2xl flex-col bg-white sm:h-[92vh] sm:rounded-3xl sm:shadow-2xl">
         {/* Header */}
-        <div className="shrink-0 border-b border-slate-200 px-5 pb-4 pt-[max(1rem,env(safe-area-inset-top))]">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+        <div className="shrink-0 border-b border-[#e8e2d9] px-5 pb-4 pt-[max(1rem,env(safe-area-inset-top))]">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#a8a29e]">
             {terms.isUpdate ? "Updated terms" : "Before you start"} · Version{" "}
             {terms.version}
           </p>
-          <h2 className="mt-0.5 text-lg font-bold text-slate-900">{terms.title}</h2>
+          <h2 className="mt-0.5 text-lg font-bold text-[#1c1917]">{terms.title}</h2>
           {terms.changeNote && (
             <p className="mt-1 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
               <span className="font-semibold">What changed: </span>
@@ -101,14 +101,14 @@ export function TermsGuard({
         />
 
         {/* Sign */}
-        <div className="shrink-0 border-t border-slate-200 bg-slate-50 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
+        <div className="shrink-0 border-t border-[#e8e2d9] bg-[#faf6ef] px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
           {!readToEnd ? (
-            <p className="rounded-xl bg-white px-3 py-3 text-center text-sm font-medium text-slate-500">
+            <p className="rounded-xl bg-white px-3 py-3 text-center text-sm font-medium text-[#78716c]">
               Scroll to the end to agree
             </p>
           ) : (
             <>
-              <label className="flex items-start gap-2 text-sm text-slate-800">
+              <label className="flex items-start gap-2 text-sm text-[#292524]">
                 <input
                   type="checkbox"
                   checked={agreed}
@@ -120,28 +120,28 @@ export function TermsGuard({
                 </span>
               </label>
 
-              <label className="mt-3 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <label className="mt-3 block text-xs font-semibold uppercase tracking-wide text-[#78716c]">
                 Your full name
               </label>
               <input
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 autoComplete="name"
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
+                className="mt-1 w-full rounded-xl border border-[#d6cec2] px-3 py-2.5 text-sm"
               />
 
               <div className="mt-3 flex items-center gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <span className="text-xs font-semibold uppercase tracking-wide text-[#78716c]">
                   Signature
                 </span>
-                <div className="ml-auto flex rounded-lg bg-slate-200 p-0.5">
+                <div className="ml-auto flex rounded-lg bg-[#e8e2d9] p-0.5">
                   {(["TYPED", "DRAWN"] as const).map((m) => (
                     <button
                       key={m}
                       type="button"
                       onClick={() => setMode(m)}
                       className={`rounded-md px-3 py-1 text-xs font-semibold transition ${
-                        mode === m ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"
+                        mode === m ? "bg-white text-[#1c1917] shadow-sm" : "text-[#57534e]"
                       }`}
                     >
                       {m === "TYPED" ? "Type it" : "Sign it"}
@@ -151,9 +151,9 @@ export function TermsGuard({
               </div>
 
               {mode === "TYPED" ? (
-                <div className="mt-2 flex h-20 items-center justify-center rounded-xl border border-slate-300 bg-white px-3">
+                <div className="mt-2 flex h-20 items-center justify-center rounded-xl border border-[#d6cec2] bg-white px-3">
                   <span
-                    className="text-2xl text-slate-900"
+                    className="text-2xl text-[#1c1917]"
                     style={{ fontFamily: "'Brush Script MT', cursive" }}
                   >
                     {fullName || "Your name"}
@@ -173,7 +173,7 @@ export function TermsGuard({
               >
                 {pending ? "Saving…" : "Agree and continue"}
               </button>
-              <p className="mt-2 text-center text-[11px] text-slate-400">
+              <p className="mt-2 text-center text-[11px] text-[#a8a29e]">
                 Your name, signature and the date and time are recorded against
                 version {terms.version}. You can read the terms again any time
                 from the menu.
@@ -218,7 +218,7 @@ function SignaturePad({ onChange }: { onChange: (dataUrl: string | null) => void
     <div className="mt-2">
       <canvas
         ref={ref}
-        className="h-20 w-full touch-none rounded-xl border border-slate-300 bg-white"
+        className="h-20 w-full touch-none rounded-xl border border-[#d6cec2] bg-white"
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId);
           const ctx = e.currentTarget.getContext("2d");
@@ -242,7 +242,7 @@ function SignaturePad({ onChange }: { onChange: (dataUrl: string | null) => void
           onChange(e.currentTarget.toDataURL("image/png"));
         }}
       />
-      <div className="mt-1 flex items-center justify-between text-[11px] text-slate-400">
+      <div className="mt-1 flex items-center justify-between text-[11px] text-[#a8a29e]">
         <span>Sign with your finger</span>
         <button
           type="button"
@@ -253,7 +253,7 @@ function SignaturePad({ onChange }: { onChange: (dataUrl: string | null) => void
             setHasInk(false);
             onChange(null);
           }}
-          className="font-semibold text-slate-500 hover:underline"
+          className="font-semibold text-[#78716c] hover:underline"
         >
           {hasInk ? "Clear" : ""}
         </button>

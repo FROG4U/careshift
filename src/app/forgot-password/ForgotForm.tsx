@@ -27,7 +27,7 @@ export function ForgotForm() {
   return (
     <form action={action} className="space-y-3">
       <label className="block">
-        <span className="text-sm font-semibold text-slate-700">
+        <span className="text-sm font-semibold text-[#44403c]">
           Email address
         </span>
         <input
@@ -36,7 +36,7 @@ export function ForgotForm() {
           required
           autoComplete="email"
           placeholder="you@example.com"
-          className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-3 text-base outline-none focus:border-[var(--brand,#003146)] focus:ring-2 focus:ring-[var(--brand,#003146)]/15"
+          className="mt-1 w-full rounded-xl border border-[#d6cec2] px-3.5 py-3 text-base outline-none focus:border-[var(--brand,#003146)] focus:ring-2 focus:ring-[var(--brand,#003146)]/15"
         />
       </label>
 

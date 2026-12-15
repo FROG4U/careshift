@@ -26,7 +26,7 @@ export function ShiftOffer({ shiftId }: { shiftId: string }) {
           rows={2}
           autoFocus
           placeholder="Reason for declining (the office will see this)…"
-          className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
+          className="w-full rounded-xl border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
         />
         <div className="flex gap-2">
           <button
@@ -39,7 +39,7 @@ export function ShiftOffer({ shiftId }: { shiftId: string }) {
           <button
             onClick={() => setRejecting(false)}
             disabled={pending}
-            className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-600"
+            className="rounded-xl border border-[#d6cec2] px-4 py-2.5 text-sm font-medium text-[#57534e]"
           >
             Cancel
           </button>
@@ -61,7 +61,7 @@ export function ShiftOffer({ shiftId }: { shiftId: string }) {
       <button
         onClick={() => setRejecting(true)}
         disabled={pending}
-        className="flex items-center justify-center gap-1.5 rounded-full border border-slate-300 px-4 py-3 text-sm font-bold text-slate-600 transition hover:bg-slate-50"
+        className="flex items-center justify-center gap-1.5 rounded-full border border-[#d6cec2] px-4 py-3 text-sm font-bold text-[#57534e] transition hover:bg-[#faf6ef]"
       >
         <span className="material-symbols-rounded text-[18px]">close</span>
         Decline

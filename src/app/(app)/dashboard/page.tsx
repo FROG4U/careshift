@@ -208,7 +208,7 @@ export default async function DashboardPage() {
                 {activity.map((a, i) => {
                   const toneColor: Record<string, string> = {
                     in: "text-emerald-600 bg-emerald-50",
-                    out: "text-slate-500 bg-slate-100",
+                    out: "text-[#78716c] bg-[#f1ece3]",
                     accept: "text-blue-600 bg-blue-50",
                     swap: "text-violet-600 bg-violet-50",
                     leave: "text-amber-600 bg-amber-50",

@@ -35,9 +35,9 @@ export function ShiftTasks({
   const allDone = done === optimistic.length;
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <section className="rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="font-bold text-slate-900">Tasks for this shift</h2>
+        <h2 className="font-bold text-[#1c1917]">Tasks for this shift</h2>
         <span
           className={`rounded-full px-2.5 py-1 text-xs font-bold ${
             allDone
@@ -63,14 +63,14 @@ export function ShiftTasks({
               className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left transition active:scale-[0.99] disabled:opacity-60 ${
                 t.completed
                   ? "border-emerald-200 bg-emerald-50"
-                  : "border-slate-200 bg-white"
+                  : "border-[#e8e2d9] bg-white"
               }`}
             >
               <span
                 className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-2 ${
                   t.completed
                     ? "border-emerald-500 bg-emerald-500 text-white"
-                    : "border-slate-300"
+                    : "border-[#d6cec2]"
                 }`}
               >
                 {t.completed && (
@@ -85,13 +85,13 @@ export function ShiftTasks({
                   className={`block font-semibold ${
                     t.completed
                       ? "text-emerald-800 line-through"
-                      : "text-slate-900"
+                      : "text-[#1c1917]"
                   }`}
                 >
                   {t.title}
                 </span>
                 {t.dueTime && (
-                  <span className="mt-0.5 flex items-center gap-1 text-xs font-medium text-slate-500">
+                  <span className="mt-0.5 flex items-center gap-1 text-xs font-medium text-[#78716c]">
                     <span className="material-symbols-rounded text-[14px]">
                       schedule
                     </span>
@@ -99,7 +99,7 @@ export function ShiftTasks({
                   </span>
                 )}
                 {t.notes && (
-                  <span className="mt-1 block text-sm text-slate-500">
+                  <span className="mt-1 block text-sm text-[#78716c]">
                     {t.notes}
                   </span>
                 )}
@@ -110,7 +110,7 @@ export function ShiftTasks({
       </ul>
 
       {disabled && (
-        <p className="mt-3 text-xs text-slate-400">
+        <p className="mt-3 text-xs text-[#a8a29e]">
           Start the shift to tick tasks off.
         </p>
       )}

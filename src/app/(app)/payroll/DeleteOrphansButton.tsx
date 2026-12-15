@@ -23,10 +23,10 @@ export function DeleteOrphansButton({ count }: { count: number }) {
       {open && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/50 p-4">
           <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl">
-            <h3 className="text-base font-bold text-slate-900">
+            <h3 className="text-base font-bold text-[#1c1917]">
               Delete {count} no-branch draft{count === 1 ? "" : "s"}?
             </h3>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-sm text-[#57534e]">
               Nothing has been paid from these, so no pay records are lost. Your
               branch pay runs are not touched.
             </p>
@@ -47,7 +47,7 @@ export function DeleteOrphansButton({ count }: { count: number }) {
               </button>
               <button
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500 hover:bg-slate-50"
+                className="rounded-xl px-4 py-2.5 text-sm font-semibold text-[#78716c] hover:bg-[#faf6ef]"
               >
                 Cancel
               </button>

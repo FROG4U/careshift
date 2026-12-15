@@ -12,7 +12,7 @@ const KINDS: { key: Kind; label: string }[] = [
 ];
 
 const field =
-  "w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-[var(--brand)]";
+  "w-full rounded-xl border border-[#e8e2d9] bg-[#faf6ef] px-3 py-2.5 text-sm outline-none focus:border-[var(--brand)]";
 
 export function AvailabilityForm() {
   const [kind, setKind] = useState<Kind>("range");
@@ -31,22 +31,22 @@ export function AvailabilityForm() {
   }
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-      <h2 className="text-sm font-bold text-slate-900">Add time off</h2>
-      <p className="mt-0.5 text-xs text-slate-400">
+    <section className="rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
+      <h2 className="text-sm font-bold text-[#1c1917]">Add time off</h2>
+      <p className="mt-0.5 text-xs text-[#a8a29e]">
         Tell the office when you're not available. They'll approve it and won't
         roster you then.
       </p>
 
       {/* Kind selector */}
-      <div className="mt-3 flex gap-1 rounded-full bg-slate-100 p-1">
+      <div className="mt-3 flex gap-1 rounded-full bg-[#f1ece3] p-1">
         {KINDS.map((k) => (
           <button
             key={k.key}
             type="button"
             onClick={() => setKind(k.key)}
             className={`flex-1 rounded-full py-2 text-xs font-bold transition ${
-              kind === k.key ? "text-white shadow-sm" : "text-slate-500"
+              kind === k.key ? "text-white shadow-sm" : "text-[#78716c]"
             }`}
             style={kind === k.key ? { background: "var(--brand)" } : undefined}
           >
@@ -56,7 +56,7 @@ export function AvailabilityForm() {
       </div>
 
       <form action={submit} className="mt-4 space-y-3">
-        <label className="block text-xs font-semibold text-slate-600">
+        <label className="block text-xs font-semibold text-[#57534e]">
           Type
           <select
             value={leaveType}
@@ -71,17 +71,17 @@ export function AvailabilityForm() {
 
         {kind === "range" ? (
           <div className="grid grid-cols-2 gap-3">
-            <label className="block text-xs font-semibold text-slate-600">
+            <label className="block text-xs font-semibold text-[#57534e]">
               From
               <input type="date" name="startDate" required className={`mt-1 ${field}`} />
             </label>
-            <label className="block text-xs font-semibold text-slate-600">
+            <label className="block text-xs font-semibold text-[#57534e]">
               To
               <input type="date" name="endDate" required className={`mt-1 ${field}`} />
             </label>
           </div>
         ) : (
-          <label className="block text-xs font-semibold text-slate-600">
+          <label className="block text-xs font-semibold text-[#57534e]">
             Date
             <input type="date" name="startDate" required className={`mt-1 ${field}`} />
           </label>
@@ -89,18 +89,18 @@ export function AvailabilityForm() {
 
         {kind === "daytime" && (
           <div className="grid grid-cols-2 gap-3">
-            <label className="block text-xs font-semibold text-slate-600">
+            <label className="block text-xs font-semibold text-[#57534e]">
               From time
               <input type="time" name="startTime" required className={`mt-1 ${field}`} />
             </label>
-            <label className="block text-xs font-semibold text-slate-600">
+            <label className="block text-xs font-semibold text-[#57534e]">
               To time
               <input type="time" name="endTime" required className={`mt-1 ${field}`} />
             </label>
           </div>
         )}
 
-        <label className="block text-xs font-semibold text-slate-600">
+        <label className="block text-xs font-semibold text-[#57534e]">
           Reason (optional)
           <input name="reason" placeholder="e.g. Holiday, appointment" className={`mt-1 ${field}`} />
         </label>

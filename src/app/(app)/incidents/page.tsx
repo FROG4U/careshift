@@ -65,7 +65,7 @@ export default async function IncidentsPage({
       className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
         active
           ? "bg-[var(--brand)] text-white"
-          : "bg-white text-slate-600 hover:bg-slate-50"
+          : "bg-white text-[#57534e] hover:bg-[#faf6ef]"
       }`}
     >
       {label}
@@ -75,10 +75,10 @@ export default async function IncidentsPage({
   return (
     <div className="p-6 lg:p-8">
       <header className="mb-5">
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-semibold tracking-tight text-[#1c1917]">
           Incident records
         </h1>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-[#78716c]">
           Every incident reported by staff. Reportable incidents must be
           notified to the NDIS Commission — 24 hours for most categories,
           5 business days for the rest.
@@ -110,7 +110,7 @@ export default async function IncidentsPage({
       </div>
 
       {incidents.length === 0 ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-400">
+        <div className="rounded-2xl border border-[#e8e2d9] bg-white p-10 text-center text-sm text-[#a8a29e]">
           No incidents recorded.
         </div>
       ) : (
@@ -119,12 +119,12 @@ export default async function IncidentsPage({
             <Link
               key={i.id}
               href={`/incidents/${i.id}`}
-              className="block rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:shadow-md"
+              className="block rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm transition hover:shadow-md"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-slate-900">
+                    <span className="font-semibold text-[#1c1917]">
                       {incidentLabel(i.type)}
                     </span>
                     {i.reportable && (
@@ -139,27 +139,27 @@ export default async function IncidentsPage({
                           : i.severity === "HIGH"
                             ? "bg-orange-50 text-orange-700"
                             : i.severity === "LOW"
-                              ? "bg-slate-100 text-slate-600"
+                              ? "bg-[#f1ece3] text-[#57534e]"
                               : "bg-amber-50 text-amber-700"
                       }`}
                     >
                       {i.severity}
                     </span>
                   </div>
-                  <div className="mt-1 text-xs text-slate-500">
+                  <div className="mt-1 text-xs text-[#78716c]">
                     {fmtDateTime(i.occurredAt)}
                     {i.client && ` · ${i.client.firstName} ${i.client.lastName}`}
                     {` · reported by ${i.reportedBy.name}`}
                     {i.branch?.name && ` · ${i.branch.name}`}
                   </div>
-                  <p className="mt-2 line-clamp-2 max-w-3xl text-sm text-slate-600">
+                  <p className="mt-2 line-clamp-2 max-w-3xl text-sm text-[#57534e]">
                     {i.description}
                   </p>
                 </div>
 
                 <div className="flex shrink-0 items-center gap-2">
                   {i.photos.length > 0 && (
-                    <span className="flex items-center gap-1 text-xs text-slate-400">
+                    <span className="flex items-center gap-1 text-xs text-[#a8a29e]">
                       <span className="material-symbols-rounded text-[16px]">
                         image
                       </span>
@@ -169,7 +169,7 @@ export default async function IncidentsPage({
                   <span
                     className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
                       i.status === "CLOSED"
-                        ? "bg-slate-100 text-slate-600"
+                        ? "bg-[#f1ece3] text-[#57534e]"
                         : i.status === "UNDER_REVIEW"
                           ? "bg-amber-50 text-amber-700"
                           : "bg-blue-50 text-blue-700"

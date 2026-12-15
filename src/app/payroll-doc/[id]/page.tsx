@@ -81,7 +81,7 @@ export default async function PayrollDoc({
   });
 
   return (
-    <div className="mx-auto max-w-[900px] bg-white px-10 py-8 text-slate-900">
+    <div className="mx-auto max-w-[900px] bg-white px-10 py-8 text-[#1c1917]">
       <AutoPrint />
 
       {/* Letterhead */}
@@ -95,10 +95,10 @@ export default async function PayrollDoc({
           </div>
           <div>
             <div className="text-lg font-bold leading-tight">{tenant.name}</div>
-            <div className="text-xs text-slate-500">Payroll Report</div>
+            <div className="text-xs text-[#78716c]">Payroll Report</div>
           </div>
         </div>
-        <div className="text-right text-xs text-slate-500">
+        <div className="text-right text-xs text-[#78716c]">
           <div>Generated {generated}</div>
           <div>By {session.name}</div>
           <div className="mt-1">
@@ -120,7 +120,7 @@ export default async function PayrollDoc({
         <h1 className="text-2xl font-bold tracking-tight">
           {fmtDate(period.startDate)} – {fmtDate(period.endDate)}
         </h1>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-[#57534e]">
           {period.branch?.name ?? "All branches"}
           {branchState ? ` (${branchState})` : ""} · {report.length} worker
           {report.length === 1 ? "" : "s"} · {shiftCount} approved shift
@@ -139,9 +139,9 @@ export default async function PayrollDoc({
           ["Wages", money(totals.wages)],
           ["Total pay", money(totals.total)],
         ].map(([label, value]) => (
-          <div key={label} className="rounded-lg border border-slate-200 p-3">
+          <div key={label} className="rounded-lg border border-[#e8e2d9] p-3">
             <div className="text-lg font-bold">{value}</div>
-            <div className="text-[11px] uppercase tracking-wide text-slate-500">
+            <div className="text-[11px] uppercase tracking-wide text-[#78716c]">
               {label}
             </div>
           </div>
@@ -151,7 +151,7 @@ export default async function PayrollDoc({
       {/* Table */}
       <table className="w-full border-collapse text-sm">
         <thead>
-          <tr className="border-y border-slate-300 text-left text-[11px] uppercase tracking-wide text-slate-500">
+          <tr className="border-y border-[#d6cec2] text-left text-[11px] uppercase tracking-wide text-[#78716c]">
             <th className="py-2 pr-3 font-semibold">Worker</th>
             <th className="py-2 px-2 text-right font-semibold">Shifts</th>
             <th className="py-2 px-2 text-right font-semibold">Hours</th>
@@ -164,10 +164,10 @@ export default async function PayrollDoc({
         </thead>
         <tbody>
           {report.map((r) => (
-            <tr key={r.name} className="border-b border-slate-200 align-top">
+            <tr key={r.name} className="border-b border-[#e8e2d9] align-top">
               <td className="py-2.5 pr-3">
                 <div className="font-semibold">{r.name}</div>
-                <div className="text-[11px] text-slate-500">
+                <div className="text-[11px] text-[#78716c]">
                   {r.level}
                   {r.emp === "CASUAL" ? " · Casual" : ""}
                 </div>
@@ -176,7 +176,7 @@ export default async function PayrollDoc({
               <td className="py-2.5 px-2 text-right font-semibold tabular-nums">
                 {r.hours.toFixed(2)}
               </td>
-              <td className="py-2.5 px-2 text-[11px] text-slate-600">
+              <td className="py-2.5 px-2 text-[11px] text-[#57534e]">
                 {Object.entries(r.bands)
                   .map(
                     ([b, h]) =>
@@ -200,7 +200,7 @@ export default async function PayrollDoc({
           ))}
           {report.length === 0 && (
             <tr>
-              <td colSpan={8} className="py-8 text-center text-slate-400">
+              <td colSpan={8} className="py-8 text-center text-[#a8a29e]">
                 No completed shifts in this period.
               </td>
             </tr>
@@ -208,7 +208,7 @@ export default async function PayrollDoc({
         </tbody>
         {report.length > 0 && (
           <tfoot>
-            <tr className="border-t-2 border-slate-400 font-bold">
+            <tr className="border-t-2 border-[#a8a29e] font-bold">
               <td className="py-2.5 pr-3">Totals</td>
               <td />
               <td className="py-2.5 px-2 text-right tabular-nums">
@@ -233,18 +233,18 @@ export default async function PayrollDoc({
       </table>
 
       {/* Sign-off */}
-      <div className="mt-10 grid grid-cols-2 gap-10 text-xs text-slate-600">
+      <div className="mt-10 grid grid-cols-2 gap-10 text-xs text-[#57534e]">
         <div>
-          <div className="mb-8 border-b border-slate-400" />
+          <div className="mb-8 border-b border-[#a8a29e]" />
           Prepared by — {session.name}
         </div>
         <div>
-          <div className="mb-8 border-b border-slate-400" />
+          <div className="mb-8 border-b border-[#a8a29e]" />
           Approved by / date
         </div>
       </div>
 
-      <footer className="mt-8 border-t border-slate-200 pt-3 text-[10px] text-slate-400">
+      <footer className="mt-8 border-t border-[#e8e2d9] pt-3 text-[10px] text-[#a8a29e]">
         {tenant.name} · Payroll {fmtDate(period.startDate)}–{fmtDate(period.endDate)} ·
         Generated {generated}. Rates are calculated from SCHADS pay levels and
         recorded clock times; verify against your award before payment.

@@ -15,7 +15,7 @@ const statusStyle: Record<string, string> = {
 const leaveTypeStyle: Record<string, string> = {
   ANNUAL: "bg-blue-50 text-blue-700",
   SICK: "bg-purple-50 text-purple-700",
-  OTHER: "bg-slate-100 text-slate-600",
+  OTHER: "bg-[#f1ece3] text-[#57534e]",
 };
 
 const iso = (d: Date) =>
@@ -89,7 +89,7 @@ export default async function LeavePage() {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-100 text-[10px] font-semibold text-slate-600">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#f1ece3] text-[10px] font-semibold text-[#57534e]">
                         {initials(a.staff.firstName, a.staff.lastName)}
                       </span>
                       <span className="font-semibold text-[var(--text-primary)]">
@@ -172,7 +172,7 @@ export default async function LeavePage() {
                   />
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                      statusStyle[a.status] ?? "bg-slate-100 text-slate-600"
+                      statusStyle[a.status] ?? "bg-[#f1ece3] text-[#57534e]"
                     }`}
                   >
                     {a.status.toLowerCase()}

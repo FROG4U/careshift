@@ -28,25 +28,25 @@ export default async function AdminsPage() {
     return (
       <div className="max-w-3xl p-6 lg:p-8">
         <header className="mb-6">
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-semibold tracking-tight text-[#1c1917]">
             Admin
           </h1>
-          <p className="text-sm text-slate-500">Your admin account.</p>
+          <p className="text-sm text-[#78716c]">Your admin account.</p>
         </header>
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <section className="rounded-2xl border border-[#e8e2d9] bg-white p-5 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-sm font-semibold text-slate-900">
+              <p className="text-sm font-semibold text-[#1c1917]">
                 {session.name}
               </p>
-              <p className="text-xs text-slate-500">{session.email}</p>
+              <p className="text-xs text-[#78716c]">{session.email}</p>
             </div>
-            <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
+            <span className="rounded-full bg-[#f1ece3] px-2.5 py-1 text-xs font-semibold text-[#57534e]">
               {ROLE_LABELS[session.role as keyof typeof ROLE_LABELS] ??
                 session.role}
             </span>
           </div>
-          <p className="mt-4 border-t border-slate-100 pt-4 text-xs text-slate-400">
+          <p className="mt-4 border-t border-[#f1ece3] pt-4 text-xs text-[#a8a29e]">
             Only a super admin can invite new admins or change roles.
           </p>
         </section>
@@ -164,31 +164,31 @@ export default async function AdminsPage() {
   return (
     <div className="max-w-3xl p-6 lg:p-8">
       <header className="mb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-semibold tracking-tight text-[#1c1917]">
           Admins
         </h1>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-[#78716c]">
           Invite new admins, approve requests, and manage who is a super admin.
         </p>
       </header>
 
       {/* Invite an admin */}
-      <section className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h2 className="text-sm font-bold text-slate-900">Invite an admin</h2>
-        <p className="mt-0.5 text-xs text-slate-500">
+      <section className="mb-6 rounded-2xl border border-[#e8e2d9] bg-white p-5 shadow-sm">
+        <h2 className="text-sm font-bold text-[#1c1917]">Invite an admin</h2>
+        <p className="mt-0.5 text-xs text-[#78716c]">
           Creates a private link. They open it, set a password, then you approve
           them below.
         </p>
         <InviteForm groups={groups} />
 
         {invites.length > 0 && (
-          <div className="mt-4 space-y-3 border-t border-slate-100 pt-4">
+          <div className="mt-4 space-y-3 border-t border-[#f1ece3] pt-4">
             {invites.map((inv) => (
               <div key={inv.id} className="flex flex-col gap-2">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs font-medium text-slate-700">
+                  <p className="text-xs font-medium text-[#44403c]">
                     {inv.email}
-                    <span className="ml-2 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-500">
+                    <span className="ml-2 rounded-full bg-[#f1ece3] px-2 py-0.5 text-[11px] text-[#78716c]">
                       {ROLE_LABELS[inv.role as keyof typeof ROLE_LABELS] ?? inv.role}
                     </span>
                   </p>
@@ -209,7 +209,7 @@ export default async function AdminsPage() {
       {/* Awaiting approval */}
       {pendingAdmins.length > 0 && (
         <section className="mb-6 rounded-2xl border border-amber-200 bg-amber-50/50 p-5">
-          <h2 className="text-sm font-bold text-slate-900">Awaiting your approval</h2>
+          <h2 className="text-sm font-bold text-[#1c1917]">Awaiting your approval</h2>
           <div className="mt-3 space-y-3">
             {pendingAdmins.map((u) => (
               <div
@@ -217,8 +217,8 @@ export default async function AdminsPage() {
                 className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-white p-3"
               >
                 <div>
-                  <p className="text-sm font-semibold text-slate-900">{u.name}</p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-sm font-semibold text-[#1c1917]">{u.name}</p>
+                  <p className="text-xs text-[#78716c]">
                     {u.email} ·{" "}
                     {ROLE_LABELS[u.role as keyof typeof ROLE_LABELS] ?? u.role}
                   </p>
@@ -235,7 +235,7 @@ export default async function AdminsPage() {
                   </form>
                   <form action={rejectAdmin}>
                     <input type="hidden" name="userId" value={u.id} />
-                    <button className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50">
+                    <button className="rounded-lg border border-[#d6cec2] px-4 py-2 text-sm font-semibold text-[#57534e] hover:bg-[#faf6ef]">
                       Decline
                     </button>
                   </form>
@@ -255,9 +255,9 @@ export default async function AdminsPage() {
       )}
 
       {/* Current admins */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h2 className="text-sm font-bold text-slate-900">Current admins</h2>
-        <div className="mt-3 divide-y divide-slate-100">
+      <section className="rounded-2xl border border-[#e8e2d9] bg-white p-5 shadow-sm">
+        <h2 className="text-sm font-bold text-[#1c1917]">Current admins</h2>
+        <div className="mt-3 divide-y divide-[#f1ece3]">
           {admins.map((u) => {
             const isSuper = u.role === "SUPER_ADMIN";
             const isMe = u.id === session.id;
@@ -267,22 +267,22 @@ export default async function AdminsPage() {
                 className="flex flex-wrap items-center justify-between gap-3 py-3"
               >
                 <div>
-                  <p className="text-sm font-semibold text-slate-900">
+                  <p className="text-sm font-semibold text-[#1c1917]">
                     {u.name}
                     {isMe && (
-                      <span className="ml-2 text-xs font-normal text-slate-400">
+                      <span className="ml-2 text-xs font-normal text-[#a8a29e]">
                         (you)
                       </span>
                     )}
                   </p>
-                  <p className="text-xs text-slate-500">{u.email}</p>
+                  <p className="text-xs text-[#78716c]">{u.email}</p>
                 </div>
                 <div className="flex items-center gap-3">
                   <span
                     className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
                       isSuper
                         ? "bg-[#003146] text-white"
-                        : "bg-slate-100 text-slate-600"
+                        : "bg-[#f1ece3] text-[#57534e]"
                     }`}
                   >
                     {ROLE_LABELS[u.role as keyof typeof ROLE_LABELS] ?? u.role}

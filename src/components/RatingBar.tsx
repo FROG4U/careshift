@@ -24,21 +24,21 @@ const BAND_STYLE: Record<Band, { bar: string; text: string; chip: string; label:
 // Monochrome variant for the black-and-white worker app — band shown by shade.
 const MONO_STYLE: Record<Band, { bar: string; text: string; chip: string; label: string }> = {
   GREEN: {
-    bar: "bg-neutral-800",
-    text: "text-neutral-800",
-    chip: "bg-neutral-100 text-neutral-600",
+    bar: "bg-[#292524]",
+    text: "text-[#292524]",
+    chip: "bg-[#f1ece3] text-[#57534e]",
     label: "On track",
   },
   AMBER: {
-    bar: "bg-neutral-500",
-    text: "text-neutral-700",
-    chip: "bg-neutral-100 text-neutral-600",
+    bar: "bg-[#78716c]",
+    text: "text-[#44403c]",
+    chip: "bg-[#f1ece3] text-[#57534e]",
     label: "Needs attention",
   },
   RED: {
-    bar: "bg-neutral-900",
-    text: "text-neutral-900",
-    chip: "bg-neutral-200 text-neutral-800",
+    bar: "bg-[#1c1917]",
+    text: "text-[#1c1917]",
+    chip: "bg-[#e8e2d9] text-[#292524]",
     label: "Action required",
   },
 };
@@ -76,7 +76,7 @@ export function RatingBar({
           </span>
         )}
       </div>
-      <div className={`w-full overflow-hidden rounded-full bg-slate-200 ${h}`}>
+      <div className={`w-full overflow-hidden rounded-full bg-[#e8e2d9] ${h}`}>
         <div
           className={`${h} rounded-full ${s.bar} transition-all`}
           style={{ width: `${Math.max(2, score)}%` }}

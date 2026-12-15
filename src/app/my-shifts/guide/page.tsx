@@ -32,8 +32,8 @@ export default async function WorkerGuidePage() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-5">
-      <h1 className="mb-1 text-xl font-bold text-slate-900">How this app works</h1>
-      <p className="mb-4 text-sm text-slate-500">
+      <h1 className="mb-1 text-xl font-bold text-[#1c1917]">How this app works</h1>
+      <p className="mb-4 text-sm text-[#78716c]">
         Clocking in, the card, notes, handovers, pay and more - with examples of how to do each one.
       </p>
       <GuideContent

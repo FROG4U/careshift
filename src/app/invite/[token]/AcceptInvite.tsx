@@ -42,26 +42,26 @@ export function AcceptInvite({
     <form action={action} className="flex flex-col gap-4">
       <input type="hidden" name="token" value={token} />
 
-      <label className="flex flex-col gap-1.5 text-sm font-medium text-slate-700">
+      <label className="flex flex-col gap-1.5 text-sm font-medium text-[#44403c]">
         Email
         <input
           value={email}
           readOnly
-          className="rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-sm text-slate-500"
+          className="rounded-xl border border-[#e8e2d9] bg-[#f1ece3] px-3.5 py-2.5 text-sm text-[#78716c]"
         />
       </label>
 
-      <label className="flex flex-col gap-1.5 text-sm font-medium text-slate-700">
+      <label className="flex flex-col gap-1.5 text-sm font-medium text-[#44403c]">
         Your name
         <input
           name="name"
           required
           defaultValue={defaultName}
-          className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-[#003146] focus:bg-white focus:ring-2 focus:ring-[#003146]/15"
+          className="rounded-xl border border-[#e8e2d9] bg-[#faf6ef] px-3.5 py-2.5 text-sm outline-none focus:border-[#003146] focus:bg-white focus:ring-2 focus:ring-[#003146]/15"
         />
       </label>
 
-      <label className="flex flex-col gap-1.5 text-sm font-medium text-slate-700">
+      <label className="flex flex-col gap-1.5 text-sm font-medium text-[#44403c]">
         Create a password
         <input
           name="password"
@@ -69,7 +69,7 @@ export function AcceptInvite({
           required
           minLength={8}
           autoComplete="new-password"
-          className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-[#003146] focus:bg-white focus:ring-2 focus:ring-[#003146]/15"
+          className="rounded-xl border border-[#e8e2d9] bg-[#faf6ef] px-3.5 py-2.5 text-sm outline-none focus:border-[#003146] focus:bg-white focus:ring-2 focus:ring-[#003146]/15"
         />
       </label>
 

@@ -50,8 +50,8 @@ export default async function PendingShiftsPage() {
   return (
     <div className="space-y-4 p-4">
       <div className="px-1">
-        <h1 className="text-lg font-bold text-slate-900">Shift offers</h1>
-        <p className="text-sm text-slate-500">
+        <h1 className="text-lg font-bold text-[#1c1917]">Shift offers</h1>
+        <p className="text-sm text-[#78716c]">
           New shifts sent to you — accept or decline.
         </p>
       </div>
@@ -67,21 +67,21 @@ export default async function PendingShiftsPage() {
                 {DUTY_LABELS[i.duty.kind as DutyKind] ?? i.duty.kind} ·{" "}
                 {fmtDate(i.duty.start)}
               </div>
-              <div className="text-lg font-semibold text-slate-900">
+              <div className="text-lg font-semibold text-[#1c1917]">
                 {i.duty.title}
               </div>
-              <div className="text-sm text-slate-500">
+              <div className="text-sm text-[#78716c]">
                 {fmtTime(i.duty.start)} - {fmtTime(i.duty.end)} ·{" "}
                 {((i.duty.end.getTime() - i.duty.start.getTime()) / 3600000).toFixed(2)} h
                 paid
               </div>
               {i.duty.location && (
-                <div className="mt-1 text-sm text-slate-500">
+                <div className="mt-1 text-sm text-[#78716c]">
                   📍 <Linkify text={i.duty.location} />
                 </div>
               )}
               {i.duty.notes && (
-                <div className="mt-1 text-sm italic text-slate-500">
+                <div className="mt-1 text-sm italic text-[#78716c]">
                   <Linkify text={i.duty.notes} />
                 </div>
               )}
@@ -94,14 +94,14 @@ export default async function PendingShiftsPage() {
       )}
 
       {offers.length === 0 && dutyInvites.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-10 text-center">
-          <span className="material-symbols-rounded text-[40px] text-slate-300">
+        <div className="rounded-2xl border border-dashed border-[#e8e2d9] bg-white p-10 text-center">
+          <span className="material-symbols-rounded text-[40px] text-[#d6cec2]">
             inbox
           </span>
-          <p className="mt-2 text-sm font-medium text-slate-500">
+          <p className="mt-2 text-sm font-medium text-[#78716c]">
             No pending shifts
           </p>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#a8a29e]">
             New shift offers from the office will appear here.
           </p>
         </div>
@@ -115,14 +115,14 @@ export default async function PendingShiftsPage() {
               <div className="mb-1 text-xs font-medium uppercase tracking-wide text-amber-600">
                 {fmtDate(s.start)}
               </div>
-              <div className="text-lg font-semibold text-slate-900">
+              <div className="text-lg font-semibold text-[#1c1917]">
                 {s.client.firstName} {s.client.lastName}
               </div>
-              <div className="text-sm text-slate-500">
+              <div className="text-sm text-[#78716c]">
                 {fmtTime(s.start)} – {fmtTime(s.end)}
               </div>
               {s.client.address && (
-                <div className="mt-1 text-sm text-slate-400">
+                <div className="mt-1 text-sm text-[#a8a29e]">
                   📍 {s.client.address}
                 </div>
               )}

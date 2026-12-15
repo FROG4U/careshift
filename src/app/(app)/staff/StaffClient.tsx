@@ -236,7 +236,7 @@ export function StaffClient({
               <tr key={s.id} className="cursor-pointer hover:bg-[var(--background)]" onClick={() => open(s)}>
                 <td className="px-5 py-3">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-600">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f1ece3] text-xs font-semibold text-[#57534e]">
                       {initials(s.firstName, s.lastName)}
                     </span>
                     <div>
@@ -262,7 +262,7 @@ export function StaffClient({
                       className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
                         s.employmentType === "CASUAL"
                           ? "bg-orange-50 text-orange-700"
-                          : "bg-slate-100 text-slate-600"
+                          : "bg-[#f1ece3] text-[#57534e]"
                       }`}
                     >
                       {s.employmentType === "CASUAL" ? "Casual +25%" : "Permanent"}
@@ -331,7 +331,7 @@ export function StaffClient({
       </p>
 
       {editing && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/40 p-4">
+        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#1c1917]/40 p-4">
           <div className="mt-12 w-full max-w-2xl rounded-2xl bg-white p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-bold text-[var(--text-primary)]">{isNew ? "New staff member" : "Edit staff member"}</h2>

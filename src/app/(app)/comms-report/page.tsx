@@ -180,7 +180,7 @@ export default async function CommsReportPage({
                       {m.dateLabel} {m.timeLabel} · {m.senderName} ·{" "}
                       {m.conversationTitle}
                     </div>
-                    <div className="text-sm text-slate-800">{m.body}</div>
+                    <div className="text-sm text-[#292524]">{m.body}</div>
                   </li>
                 ))}
               </ul>

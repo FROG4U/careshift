@@ -299,10 +299,10 @@ export default async function TimesheetsPage({
   return (
     <div className="p-6 lg:p-8">
       <header className="mb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-semibold tracking-tight text-[#1c1917]">
           Timesheets
         </h1>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-[#78716c]">
           Completed shifts with actual clocked hours, breaks and mileage —{" "}
           <span className="font-medium text-amber-700">
             {pendingCount} awaiting approval
@@ -310,9 +310,9 @@ export default async function TimesheetsPage({
           .
         </p>
         {defaultedToThisMonth && (
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-[#78716c]">
             Showing{" "}
-            <span className="font-medium text-slate-700">
+            <span className="font-medium text-[#44403c]">
               {new Date().toLocaleDateString("en-AU", {
                 month: "long",
                 year: "numeric",
@@ -357,20 +357,20 @@ export default async function TimesheetsPage({
       {/* Filters */}
       <form className="mb-5 flex flex-wrap items-end gap-3">
         <div>
-          <label className="block text-xs font-medium text-slate-500">Search name</label>
+          <label className="block text-xs font-medium text-[#78716c]">Search name</label>
           <input
             name="q"
             defaultValue={q ?? ""}
             placeholder="Worker or participant…"
-            className="mt-1 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
+            className="mt-1 rounded-lg border border-[#e8e2d9] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-500">Month</label>
+          <label className="block text-xs font-medium text-[#78716c]">Month</label>
           <select
             name="month"
             defaultValue={month ?? ""}
-            className="mt-1 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
+            className="mt-1 rounded-lg border border-[#e8e2d9] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
           >
             <option value="">This month</option>
             <option value="all">Every month</option>
@@ -382,21 +382,21 @@ export default async function TimesheetsPage({
           </select>
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-500">From</label>
-          <input type="date" name="from" defaultValue={from ?? ""} className="mt-1 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[var(--brand)]" />
+          <label className="block text-xs font-medium text-[#78716c]">From</label>
+          <input type="date" name="from" defaultValue={from ?? ""} className="mt-1 rounded-lg border border-[#e8e2d9] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]" />
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-500">To</label>
-          <input type="date" name="to" defaultValue={to ?? ""} className="mt-1 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[var(--brand)]" />
+          <label className="block text-xs font-medium text-[#78716c]">To</label>
+          <input type="date" name="to" defaultValue={to ?? ""} className="mt-1 rounded-lg border border-[#e8e2d9] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]" />
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-500">
+          <label className="block text-xs font-medium text-[#78716c]">
             Participant
           </label>
           <select
             name="client"
             defaultValue={client ?? ""}
-            className="mt-1 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
+            className="mt-1 rounded-lg border border-[#e8e2d9] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
           >
             <option value="">All participants</option>
             {clientOptions.map((c) => (
@@ -410,11 +410,11 @@ export default async function TimesheetsPage({
             A Perth-only account would get a dropdown with one entry. */}
         {branchOptions.length > 1 && (
           <div>
-            <label className="block text-xs font-medium text-slate-500">Branch</label>
+            <label className="block text-xs font-medium text-[#78716c]">Branch</label>
             <select
               name="branch"
               defaultValue={branch ?? ""}
-              className="mt-1 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
+              className="mt-1 rounded-lg border border-[#e8e2d9] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
             >
               <option value="">All branches</option>
               {branchOptions.map((b) => (
@@ -427,11 +427,11 @@ export default async function TimesheetsPage({
           </div>
         )}
         <div>
-          <label className="block text-xs font-medium text-slate-500">Worker</label>
+          <label className="block text-xs font-medium text-[#78716c]">Worker</label>
           <select
             name="staff"
             defaultValue={staff ?? ""}
-            className="mt-1 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
+            className="mt-1 rounded-lg border border-[#e8e2d9] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
           >
             <option value="">All workers</option>
             {staffOptions.map((w) => (
@@ -445,7 +445,7 @@ export default async function TimesheetsPage({
           Filter
         </button>
         {hasFilter && (
-          <a href="/timesheets" className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50">
+          <a href="/timesheets" className="rounded-lg border border-[#e8e2d9] px-4 py-2 text-sm font-semibold text-[#57534e] hover:bg-[#faf6ef]">
             Clear
           </a>
         )}
@@ -467,16 +467,16 @@ export default async function TimesheetsPage({
           href={`/timesheets-doc${notesPrintQs}`}
           target="_blank"
           rel="noreferrer"
-          className="flex items-center gap-2 rounded-lg border border-[var(--border)] px-4 py-2 text-sm font-semibold text-[var(--text-secondary)] transition hover:bg-slate-50"
+          className="flex items-center gap-2 rounded-lg border border-[var(--border)] px-4 py-2 text-sm font-semibold text-[var(--text-secondary)] transition hover:bg-[#faf6ef]"
         >
           <span className="material-symbols-rounded text-[18px]">visibility</span>
           View on screen
         </a>
       </form>
 
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-2xl border border-[#e8e2d9] bg-white shadow-sm">
         <table className="w-full min-w-[820px] text-sm">
-          <thead className="border-b border-slate-200 bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+          <thead className="border-b border-[#e8e2d9] bg-[#faf6ef] text-left text-xs uppercase tracking-wide text-[#78716c]">
             <tr>
               <th className="px-5 py-3 font-medium">Worker</th>
               <th className="px-5 py-3 font-medium">Participant</th>
@@ -488,7 +488,7 @@ export default async function TimesheetsPage({
               <th className="px-5 py-3 font-medium"></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-[#f1ece3]">
             {entries.map((entry) => {
               // A section heading, spanning the table. The queue gets the
               // amber treatment because it is the part with work in it.
@@ -496,7 +496,7 @@ export default async function TimesheetsPage({
                 return (
                   <tr
                     key={entry.key}
-                    className={entry.queue ? "bg-amber-50" : "bg-slate-50"}
+                    className={entry.queue ? "bg-amber-50" : "bg-[#faf6ef]"}
                   >
                     <th
                       colSpan={8}
@@ -504,7 +504,7 @@ export default async function TimesheetsPage({
                       className={`px-5 py-2.5 text-left ${
                         entry.queue
                           ? "border-y border-amber-200"
-                          : "border-y border-slate-200"
+                          : "border-y border-[#e8e2d9]"
                       }`}
                     >
                       <span className="flex flex-wrap items-center gap-2">
@@ -515,14 +515,14 @@ export default async function TimesheetsPage({
                         )}
                         <span
                           className={`text-sm font-bold ${
-                            entry.queue ? "text-amber-900" : "text-slate-700"
+                            entry.queue ? "text-amber-900" : "text-[#44403c]"
                           }`}
                         >
                           {entry.title}
                         </span>
                         <span
                           className={`text-xs font-medium ${
-                            entry.queue ? "text-amber-700" : "text-slate-500"
+                            entry.queue ? "text-amber-700" : "text-[#78716c]"
                           }`}
                         >
                           {entry.note}
@@ -786,14 +786,14 @@ export default async function TimesheetsPage({
                   : null,
               };
               return (
-                <tr key={s.id} className="align-top hover:bg-slate-50">
+                <tr key={s.id} className="align-top hover:bg-[#faf6ef]">
                   <td className="px-5 py-3">
                     {s.staff ? (
                       <div className="flex items-center gap-2">
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-600">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#f1ece3] text-xs font-semibold text-[#57534e]">
                           {initials(s.staff.firstName, s.staff.lastName)}
                         </span>
-                        <span className="whitespace-nowrap text-slate-700">
+                        <span className="whitespace-nowrap text-[#44403c]">
                           {s.staff.firstName} {s.staff.lastName}
                         </span>
                       </div>
@@ -801,17 +801,17 @@ export default async function TimesheetsPage({
                       "—"
                     )}
                   </td>
-                  <td className="px-5 py-3 text-slate-600">
+                  <td className="px-5 py-3 text-[#57534e]">
                     <div className="whitespace-nowrap">
                       {s.client.firstName} {s.client.lastName}
                     </div>
                     {s.progressNote && (
-                      <div className="mt-0.5 max-w-[200px] truncate text-xs text-slate-400" title={s.progressNote}>
+                      <div className="mt-0.5 max-w-[200px] truncate text-xs text-[#a8a29e]" title={s.progressNote}>
                         “{s.progressNote}”
                       </div>
                     )}
                   </td>
-                  <td className="px-5 py-3 whitespace-nowrap text-slate-600">
+                  <td className="px-5 py-3 whitespace-nowrap text-[#57534e]">
                     {fmtDate(s.start)}
                     {holidayName && (
                       <div className="mt-0.5 rounded-md bg-rose-50 px-1.5 py-0.5 text-[10px] font-semibold text-rose-700">
@@ -832,10 +832,10 @@ export default async function TimesheetsPage({
                         {s.clockOutAt ? fmtTime(s.clockOutAt) : "…"}
                       </span>
                     ) : (
-                      <span className="text-slate-400">—</span>
+                      <span className="text-[#a8a29e]">—</span>
                     )}
                   </td>
-                  <td className="px-5 py-3 font-medium text-slate-700">
+                  <td className="px-5 py-3 font-medium text-[#44403c]">
                     {net.toFixed(2)}h
                     {breakHrs > 0 && (
                       <div className="text-xs font-normal text-amber-600">
@@ -844,7 +844,7 @@ export default async function TimesheetsPage({
                     )}
                     {trimmed && (
                       <div
-                        className="text-xs font-normal text-slate-400"
+                        className="text-xs font-normal text-[#a8a29e]"
                         title="Pay follows the rostered times unless the extra time is authorised."
                       >
                         clocked {clockedNet.toFixed(2)}h
@@ -881,7 +881,7 @@ export default async function TimesheetsPage({
                         {km.toFixed(1)} km
                       </span>
                     ) : (
-                      <span className="text-slate-400">—</span>
+                      <span className="text-[#a8a29e]">—</span>
                     )}
                   </td>
                   <td className="px-5 py-3">
@@ -918,7 +918,7 @@ export default async function TimesheetsPage({
                           <form action={setApproval}>
                             <input type="hidden" name="shiftId" value={s.id} />
                             <input type="hidden" name="approval" value="REJECTED" />
-                            <button className="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+                            <button className="rounded-md border border-[#d6cec2] px-2.5 py-1 text-xs font-semibold text-[#57534e] hover:bg-[#faf6ef]">
                               Reject
                             </button>
                           </form>
@@ -932,7 +932,7 @@ export default async function TimesheetsPage({
             })}
             {shifts.length === 0 && (
               <tr>
-                <td colSpan={8} className="px-5 py-10 text-center text-slate-400">
+                <td colSpan={8} className="px-5 py-10 text-center text-[#a8a29e]">
                   No completed shifts yet. Once a worker clocks out, timesheets
                   appear here.
                 </td>

@@ -46,11 +46,11 @@ export default async function AvailabilityPage() {
       <AvailabilityForm />
 
       <section>
-        <h2 className="mb-2 px-1 text-sm font-bold text-slate-700">
+        <h2 className="mb-2 px-1 text-sm font-bold text-[#44403c]">
           My time off
         </h2>
         {requests.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center text-sm text-slate-400">
+          <div className="rounded-2xl border border-dashed border-[#e8e2d9] bg-white p-8 text-center text-sm text-[#a8a29e]">
             No time off requested yet.
           </div>
         ) : (
@@ -58,17 +58,17 @@ export default async function AvailabilityPage() {
             {requests.map((a) => (
               <div
                 key={a.id}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+                className="flex items-center justify-between gap-3 rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm"
               >
                 <div className="min-w-0">
-                  <div className="font-semibold text-slate-900">{label(a)}</div>
+                  <div className="font-semibold text-[#1c1917]">{label(a)}</div>
                   {a.reason && (
-                    <div className="truncate text-xs text-slate-400">{a.reason}</div>
+                    <div className="truncate text-xs text-[#a8a29e]">{a.reason}</div>
                   )}
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                   <span
-                    className={`rounded-full px-2.5 py-1 text-xs font-semibold ${STATUS[a.status] ?? "bg-slate-100 text-slate-600"}`}
+                    className={`rounded-full px-2.5 py-1 text-xs font-semibold ${STATUS[a.status] ?? "bg-[#f1ece3] text-[#57534e]"}`}
                   >
                     {a.status.charAt(0) + a.status.slice(1).toLowerCase()}
                   </span>
@@ -76,7 +76,7 @@ export default async function AvailabilityPage() {
                     <form action={cancelAvailability}>
                       <input type="hidden" name="id" value={a.id} />
                       <button
-                        className="flex h-7 w-7 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-red-600"
+                        className="flex h-7 w-7 items-center justify-center rounded-full text-[#a8a29e] transition hover:bg-[#f1ece3] hover:text-red-600"
                         aria-label="Cancel"
                       >
                         <span className="material-symbols-rounded text-[18px]">close</span>

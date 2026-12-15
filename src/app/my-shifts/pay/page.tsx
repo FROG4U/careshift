@@ -151,22 +151,22 @@ export default async function MyPayPage() {
       </div>
 
       {/* Breakdown of the total */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
         <div className="flex justify-between py-1.5 text-sm">
-          <span className="text-slate-500">Shift pay</span>
-          <span className="font-semibold text-slate-900">
+          <span className="text-[#78716c]">Shift pay</span>
+          <span className="font-semibold text-[#1c1917]">
             {money(totals.wages)}
           </span>
         </div>
         <div className="flex justify-between py-1.5 text-sm">
-          <span className="text-slate-500">Mileage</span>
-          <span className="font-semibold text-slate-900">
+          <span className="text-[#78716c]">Mileage</span>
+          <span className="font-semibold text-[#1c1917]">
             {money(totals.mileage)}
           </span>
         </div>
-        <div className="mt-1 flex justify-between border-t border-slate-100 pt-2.5 text-base">
-          <span className="font-semibold text-slate-700">Total</span>
-          <span className="font-bold text-slate-900">{money(totals.total)}</span>
+        <div className="mt-1 flex justify-between border-t border-[#f1ece3] pt-2.5 text-base">
+          <span className="font-semibold text-[#44403c]">Total</span>
+          <span className="font-bold text-[#1c1917]">{money(totals.total)}</span>
         </div>
       </div>
 
@@ -186,12 +186,12 @@ export default async function MyPayPage() {
 
       {/* Every shift that counts towards it */}
       <section>
-        <h2 className="mb-2 px-1 text-sm font-bold uppercase tracking-wide text-slate-500">
+        <h2 className="mb-2 px-1 text-sm font-bold uppercase tracking-wide text-[#78716c]">
           Shifts in this period
         </h2>
 
         {lines.length === 0 ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-400">
+          <div className="rounded-2xl border border-[#e8e2d9] bg-white p-8 text-center text-sm text-[#a8a29e]">
             No completed shifts in this period yet.
           </div>
         ) : (
@@ -199,14 +199,14 @@ export default async function MyPayPage() {
             {lines.map(({ shift: s, line, needsNotes }) => (
               <div
                 key={s.id}
-                className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+                className="rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="font-semibold text-slate-900">
+                    <div className="font-semibold text-[#1c1917]">
                       {s.client.firstName} {s.client.lastName}
                     </div>
-                    <div className="text-xs text-slate-500">
+                    <div className="text-xs text-[#78716c]">
                       {fmtInTz(s.start, tz, {
                         weekday: "short",
                         day: "numeric",
@@ -225,7 +225,7 @@ export default async function MyPayPage() {
                     </div>
                   </div>
                   <div className="shrink-0 text-right">
-                    <div className="font-bold text-slate-900">
+                    <div className="font-bold text-[#1c1917]">
                       {money(line.pay)}
                     </div>
                     {needsNotes && (
@@ -237,10 +237,10 @@ export default async function MyPayPage() {
                 </div>
 
                 <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
-                  <span className="rounded-md bg-slate-100 px-2 py-1 font-medium text-slate-600">
+                  <span className="rounded-md bg-[#f1ece3] px-2 py-1 font-medium text-[#57534e]">
                     {line.hours.toFixed(2)} h × {money(line.rate)}
                   </span>
-                  <span className="rounded-md bg-slate-100 px-2 py-1 font-medium text-slate-600">
+                  <span className="rounded-md bg-[#f1ece3] px-2 py-1 font-medium text-[#57534e]">
                     {DAY_TYPE_LABELS[line.dayType as DayType]}
                   </span>
                   {line.km > 0 && (
@@ -255,7 +255,7 @@ export default async function MyPayPage() {
         )}
       </section>
 
-      <p className="px-1 pb-2 text-center text-xs text-slate-400">
+      <p className="px-1 pb-2 text-center text-xs text-[#a8a29e]">
         {approved
           ? "This pay run has been approved by the office."
           : "This is an estimate based on your completed shifts. The office checks and approves every pay run before it's paid."}

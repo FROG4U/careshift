@@ -10,7 +10,7 @@ export function CopyLink({ url }: { url: string }) {
         readOnly
         value={url}
         onFocus={(e) => e.currentTarget.select()}
-        className="min-w-0 flex-1 truncate rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs text-slate-600"
+        className="min-w-0 flex-1 truncate rounded-lg border border-[#d6cec2] bg-[#faf6ef] px-3 py-1.5 text-xs text-[#57534e]"
       />
       <button
         type="button"

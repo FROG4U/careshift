@@ -46,15 +46,15 @@ export default async function NewIncidentPage() {
     <div className="space-y-4 p-4">
       <Link
         href="/my-shifts/incidents"
-        className="inline-flex items-center gap-1 text-sm font-medium text-slate-500"
+        className="inline-flex items-center gap-1 text-sm font-medium text-[#78716c]"
       >
         <span className="material-symbols-rounded text-[18px]">arrow_back</span>
         My reports
       </Link>
 
       <div className="rounded-2xl bg-[var(--brand)]/5 p-4">
-        <h1 className="text-lg font-bold text-slate-900">Report an incident</h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <h1 className="text-lg font-bold text-[#1c1917]">Report an incident</h1>
+        <p className="mt-1 text-sm text-[#57534e]">
           Fill this in as soon as you safely can. If someone is in danger,
           call <strong>000</strong> first.
         </p>

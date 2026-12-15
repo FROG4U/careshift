@@ -43,22 +43,22 @@ export default async function ApprovalsPage() {
   return (
     <div className="p-6 lg:p-8">
       <header className="mb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-semibold tracking-tight text-[#1c1917]">
           Worker approvals
         </h1>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-[#78716c]">
           Support workers who signed up with your company code and are waiting to
           be let in.
         </p>
       </header>
 
       {pending.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">
+        <div className="rounded-2xl border border-dashed border-[#d6cec2] bg-white p-12 text-center">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#f1ece3] text-[#a8a29e]">
             <span className="material-symbols-rounded text-2xl">how_to_reg</span>
           </div>
-          <p className="font-medium text-slate-700">No pending sign-ups</p>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="font-medium text-[#44403c]">No pending sign-ups</p>
+          <p className="mt-1 text-sm text-[#78716c]">
             New worker requests will appear here for you to approve.
           </p>
         </div>
@@ -67,22 +67,22 @@ export default async function ApprovalsPage() {
           {pending.map((u) => (
             <div
               key={u.id}
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+              className="rounded-2xl border border-[#e8e2d9] bg-white p-5 shadow-sm"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <p className="text-base font-semibold text-slate-900">
+                  <p className="text-base font-semibold text-[#1c1917]">
                     {u.staff
                       ? `${u.staff.firstName} ${u.staff.lastName}`
                       : u.name}
                   </p>
-                  <p className="text-sm text-slate-500">{u.email}</p>
+                  <p className="text-sm text-[#78716c]">{u.email}</p>
                   {(u.phone || u.staff?.phone) && (
-                    <p className="text-sm text-slate-500">
+                    <p className="text-sm text-[#78716c]">
                       {u.phone ?? u.staff?.phone}
                     </p>
                   )}
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs text-[#a8a29e]">
                     Requested {fmtDate(u.createdAt)}
                   </p>
                 </div>
@@ -91,16 +91,16 @@ export default async function ApprovalsPage() {
                 </span>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-end gap-3 border-t border-slate-100 pt-4">
+              <div className="mt-4 flex flex-wrap items-end gap-3 border-t border-[#f1ece3] pt-4">
                 <form action={approveWorker} className="flex flex-wrap items-end gap-3">
                   <input type="hidden" name="userId" value={u.id} />
 
-                  <label className="flex flex-col gap-1 text-xs font-medium text-slate-600">
+                  <label className="flex flex-col gap-1 text-xs font-medium text-[#57534e]">
                     Branch
                     <select
                       name="branchId"
                       defaultValue=""
-                      className="rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+                      className="rounded-lg border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
                     >
                       <option value="">Assign later</option>
                       {branches.map((b) => (
@@ -111,24 +111,24 @@ export default async function ApprovalsPage() {
                     </select>
                   </label>
 
-                  <label className="flex flex-col gap-1 text-xs font-medium text-slate-600">
+                  <label className="flex flex-col gap-1 text-xs font-medium text-[#57534e]">
                     Employment
                     <select
                       name="employmentType"
                       defaultValue="PERMANENT"
-                      className="rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+                      className="rounded-lg border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
                     >
                       <option value="PERMANENT">Permanent</option>
                       <option value="CASUAL">Casual</option>
                     </select>
                   </label>
 
-                  <label className="flex flex-col gap-1 text-xs font-medium text-slate-600">
+                  <label className="flex flex-col gap-1 text-xs font-medium text-[#57534e]">
                     Pay level
                     <select
                       name="payLevelId"
                       defaultValue=""
-                      className="rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+                      className="rounded-lg border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
                     >
                       <option value="">
                         {payLevels.length ? "Set later" : "No pay levels yet"}
@@ -153,7 +153,7 @@ export default async function ApprovalsPage() {
                   <input type="hidden" name="userId" value={u.id} />
                   <button
                     type="submit"
-                    className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+                    className="rounded-lg border border-[#d6cec2] px-4 py-2 text-sm font-semibold text-[#57534e] transition hover:bg-[#faf6ef]"
                   >
                     Decline
                   </button>

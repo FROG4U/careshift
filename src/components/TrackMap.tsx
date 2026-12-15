@@ -104,7 +104,7 @@ export function TrackMap({
   return (
     <div
       ref={ref}
-      className="w-full rounded-xl bg-slate-100"
+      className="w-full rounded-xl bg-[#f1ece3]"
       style={{ height: 240, minHeight: 240, isolation: "isolate", position: "relative", zIndex: 0 }}
     />
   );

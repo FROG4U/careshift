@@ -41,7 +41,7 @@ export function DutyInvite({ dutyId }: { dutyId: string }) {
             value={reason}
             onChange={(e) => setReason(e.target.value)}
             placeholder="Why can't you make it?"
-            className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
+            className="w-full rounded-xl border border-[#d6cec2] px-3 py-2.5 text-sm"
           />
           <div className="flex gap-2">
             <button
@@ -54,7 +54,7 @@ export function DutyInvite({ dutyId }: { dutyId: string }) {
             <button
               onClick={() => setDeclining(false)}
               disabled={pending}
-              className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-600"
+              className="rounded-xl border border-[#d6cec2] px-4 py-3 text-sm font-semibold text-[#57534e]"
             >
               Back
             </button>
@@ -72,7 +72,7 @@ export function DutyInvite({ dutyId }: { dutyId: string }) {
           <button
             onClick={() => setDeclining(true)}
             disabled={pending}
-            className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-600"
+            className="rounded-xl border border-[#d6cec2] px-4 py-3 text-sm font-semibold text-[#57534e]"
           >
             Can't make it
           </button>

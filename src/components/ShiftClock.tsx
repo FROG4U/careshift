@@ -618,7 +618,7 @@ export function ShiftClock(props: ShiftClockProps) {
               value={tripPurpose}
               onChange={(e) => setTripPurpose(e.target.value)}
               placeholder="Where to? e.g. Doctor, Shops"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-violet-500"
+              className="w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-violet-500"
             />
             <button
               onClick={() =>
@@ -648,29 +648,29 @@ export function ShiftClock(props: ShiftClockProps) {
           onChange={(e) => setNote(e.target.value)}
           placeholder="Shift notes… (required to be paid)"
           rows={2}
-          className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-blue-100"
+          className="w-full rounded-xl border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-blue-100"
         />
 
         {/* Handover to the next worker. Optional - it must never stand between
             a worker and clocking out - but prompted here because this is the
             moment the shift is still fresh in mind. */}
         <div className="mt-3">
-          <label className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-slate-600">
+          <label className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-[#57534e]">
             <span className="material-symbols-rounded text-[16px] text-[var(--brand)]">
               swap_horiz
             </span>
             Pass on to the next worker
-            <span className="font-normal text-slate-400">(optional)</span>
+            <span className="font-normal text-[#a8a29e]">(optional)</span>
           </label>
           <textarea
             value={handover}
             onChange={(e) => setHandover(e.target.value)}
             placeholder="Anything the next person should know before they arrive?"
             rows={2}
-            className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-blue-100"
+            className="w-full rounded-xl border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-blue-100"
           />
           {handover.trim() && (
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-[#78716c]">
               The next worker with this participant must read this before they
               can start.
             </p>
@@ -688,10 +688,10 @@ export function ShiftClock(props: ShiftClockProps) {
                 wrong_location
               </span>
             </div>
-            <h2 className="text-center text-lg font-bold text-slate-900">
+            <h2 className="text-center text-lg font-bold text-[#1c1917]">
               Finishing away from {awayPrompt.clientName}&apos;s place?
             </h2>
-            <p className="mt-1 text-center text-sm text-slate-500">
+            <p className="mt-1 text-center text-sm text-[#78716c]">
               You&apos;re about {awayPrompt.distanceFt} ft away. That&apos;s
               fine - just tell us why so it&apos;s on the record.
             </p>
@@ -704,8 +704,8 @@ export function ShiftClock(props: ShiftClockProps) {
                   onClick={() => setAwayReason(r)}
                   className={`w-full rounded-xl border px-4 py-2.5 text-left text-sm font-medium transition ${
                     awayReason === r
-                      ? "border-[var(--brand)] bg-[var(--brand)]/5 text-slate-900"
-                      : "border-slate-300 text-slate-700 hover:bg-slate-50"
+                      ? "border-[var(--brand)] bg-[var(--brand)]/5 text-[#1c1917]"
+                      : "border-[#d6cec2] text-[#44403c] hover:bg-[#faf6ef]"
                   }`}
                 >
                   {r}
@@ -720,7 +720,7 @@ export function ShiftClock(props: ShiftClockProps) {
                 rows={2}
                 autoFocus
                 placeholder="Where did you finish, and why?"
-                className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-blue-100"
+                className="mt-2 w-full rounded-xl border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-blue-100"
               />
             )}
 
@@ -746,7 +746,7 @@ export function ShiftClock(props: ShiftClockProps) {
             <button
               type="button"
               onClick={() => setAwayPrompt(null)}
-              className="mt-2 w-full rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500 transition hover:bg-slate-50"
+              className="mt-2 w-full rounded-xl px-4 py-2.5 text-sm font-semibold text-[#78716c] transition hover:bg-[#faf6ef]"
             >
               Cancel
             </button>
@@ -772,13 +772,13 @@ function HeroName({
   return (
     <div className="mt-4 text-center">
       {when && (
-        <div className="text-xs font-medium uppercase tracking-wide text-slate-400">
+        <div className="text-xs font-medium uppercase tracking-wide text-[#a8a29e]">
           {when}
         </div>
       )}
-      <div className="text-2xl font-bold text-slate-900">{name}</div>
+      <div className="text-2xl font-bold text-[#1c1917]">{name}</div>
       {address && (
-        <div className="mt-1 flex items-center justify-center gap-1 text-sm text-slate-500">
+        <div className="mt-1 flex items-center justify-center gap-1 text-sm text-[#78716c]">
           <span className="material-symbols-rounded text-[16px] text-red-500">location_on</span>
           {address}
         </div>
@@ -821,10 +821,10 @@ export function StartAwayPrompt({
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-amber-100 text-amber-600">
           <span className="material-symbols-rounded text-[30px]">wrong_location</span>
         </div>
-        <h2 className="text-center text-lg font-bold text-slate-900">
+        <h2 className="text-center text-lg font-bold text-[#1c1917]">
           Starting away from {clientName}&apos;s place?
         </h2>
-        <p className="mt-1 text-center text-sm text-slate-500">
+        <p className="mt-1 text-center text-sm text-[#78716c]">
           You&apos;re about {`${distanceFt.toLocaleString()} ft`} away. That&apos;s fine
           if the shift starts somewhere else today. Tell us where and you can
           start.
@@ -838,8 +838,8 @@ export function StartAwayPrompt({
               onClick={() => onReason(r)}
               className={`w-full rounded-xl border px-4 py-2.5 text-left text-sm font-medium transition ${
                 reason === r
-                  ? "border-[var(--brand)] bg-[var(--brand)]/5 text-slate-900"
-                  : "border-slate-300 text-slate-700 hover:bg-slate-50"
+                  ? "border-[var(--brand)] bg-[var(--brand)]/5 text-[#1c1917]"
+                  : "border-[#d6cec2] text-[#44403c] hover:bg-[#faf6ef]"
               }`}
             >
               {r}
@@ -848,13 +848,13 @@ export function StartAwayPrompt({
         </div>
 
         {needsPlace && (
-          <label className="mt-3 block text-xs font-semibold text-slate-700">
+          <label className="mt-3 block text-xs font-semibold text-[#44403c]">
             Where are you?
             <input
               value={place}
               onChange={(e) => onPlace(e.target.value)}
               placeholder="e.g. Shamon's work, 12 Smith St"
-              className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-normal outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-blue-100"
+              className="mt-1 w-full rounded-xl border border-[#d6cec2] px-3 py-2.5 text-sm font-normal outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-blue-100"
             />
           </label>
         )}
@@ -873,11 +873,11 @@ export function StartAwayPrompt({
         <button
           type="button"
           onClick={onCancel}
-          className="mt-2 w-full rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500 transition hover:bg-slate-50"
+          className="mt-2 w-full rounded-xl px-4 py-2.5 text-sm font-semibold text-[#78716c] transition hover:bg-[#faf6ef]"
         >
           Cancel
         </button>
-        <p className="mt-2 text-center text-[11px] text-slate-400">
+        <p className="mt-2 text-center text-[11px] text-[#a8a29e]">
           Your answer and your location are saved with the shift for the office.
         </p>
       </div>

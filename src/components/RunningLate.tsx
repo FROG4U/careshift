@@ -46,19 +46,19 @@ export function RunningLate({
 
       <Sheet open={open} onClose={() => setOpen(false)} labelledBy="running-late-title">
         <div className="mb-4 flex items-center justify-between">
-              <h2 id="running-late-title" className="text-lg font-bold text-slate-900">
+              <h2 id="running-late-title" className="text-lg font-bold text-[#1c1917]">
                 Running late?
               </h2>
               <button
                 onClick={() => setOpen(false)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[#a8a29e] hover:text-[#57534e]"
                 aria-label="Close"
               >
                 <span className="material-symbols-rounded text-[20px]">close</span>
               </button>
             </div>
 
-            <p className="mb-3 text-xs text-slate-500">
+            <p className="mb-3 text-xs text-[#78716c]">
               Let the office know so they can support the participant. This is
               recorded against the shift.
             </p>
@@ -72,13 +72,13 @@ export function RunningLate({
             >
               <input type="hidden" name="shiftId" value={shiftId} />
 
-              <label className="block text-sm font-medium text-slate-700">
+              <label className="block text-sm font-medium text-[#44403c]">
                 Reason
                 <select
                   name="reason"
                   required
                   defaultValue=""
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-[var(--brand)]"
+                  className="mt-1 w-full rounded-xl border border-[#e8e2d9] bg-[#faf6ef] px-3 py-2.5 text-sm outline-none focus:border-[var(--brand)]"
                 >
                   <option value="" disabled>
                     Choose a reason…
@@ -91,14 +91,14 @@ export function RunningLate({
                 </select>
               </label>
 
-              <label className="block text-sm font-medium text-slate-700">
+              <label className="block text-sm font-medium text-[#44403c]">
                 How many minutes late? (optional)
                 <input
                   name="etaMin"
                   type="number"
                   min="1"
                   placeholder="e.g. 15"
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-[var(--brand)]"
+                  className="mt-1 w-full rounded-xl border border-[#e8e2d9] bg-[#faf6ef] px-3 py-2.5 text-sm outline-none focus:border-[var(--brand)]"
                 />
               </label>
 

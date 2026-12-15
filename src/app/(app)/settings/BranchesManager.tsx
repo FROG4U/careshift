@@ -16,7 +16,7 @@ export type BranchRow = {
 };
 
 const field =
-  "rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100";
+  "rounded-lg border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100";
 
 /** Human label for the branch's clock, e.g. "Brisbane time (AEST…)". */
 function tzLabel(state: string | null) {
@@ -28,14 +28,14 @@ function tzLabel(state: string | null) {
 function HqToggle({ defaultChecked = true }: { defaultChecked?: boolean }) {
   return (
     <label
-      className="flex items-center gap-1.5 text-xs text-slate-600"
+      className="flex items-center gap-1.5 text-xs text-[#57534e]"
       title="Untick for a branch run separately by its own manager, like Perth"
     >
       <input
         type="checkbox"
         name="hq"
         defaultChecked={defaultChecked}
-        className="h-4 w-4 rounded border-slate-300"
+        className="h-4 w-4 rounded border-[#d6cec2]"
       />
       Part of HQ
     </label>
@@ -70,15 +70,15 @@ export function BranchesManager({ branches }: { branches: BranchRow[] }) {
   const missingState = branches.some((b) => !b.state);
 
   return (
-    <div className="max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h2 className="mb-1 font-semibold text-slate-900">Branches / locations</h2>
-      <p className="mb-4 text-sm text-slate-500">
+    <div className="max-w-lg rounded-2xl border border-[#e8e2d9] bg-white p-6 shadow-sm">
+      <h2 className="mb-1 font-semibold text-[#1c1917]">Branches / locations</h2>
+      <p className="mb-4 text-sm text-[#78716c]">
         Each branch gets its own Schedule calendar. Assign workers and
         participants to a branch on their profiles. The state sets the branch&apos;s
         <strong> timezone and public holidays</strong> — which decide shift
         penalty rates, so it must be right.
       </p>
-      <p className="mb-4 text-sm text-slate-500">
+      <p className="mb-4 text-sm text-[#78716c]">
         <strong>Part of HQ</strong> groups the branch under head office. Untick it
         for a branch run by its own manager, like Perth, then give that manager
         access to just their branch on the Admin page.
@@ -92,7 +92,7 @@ export function BranchesManager({ branches }: { branches: BranchRow[] }) {
         </p>
       )}
 
-      <ul className="mb-4 divide-y divide-slate-100">
+      <ul className="mb-4 divide-y divide-[#f1ece3]">
         {branches.map((b) => (
           <li key={b.id} className="flex items-center gap-3 py-2.5">
             {editingId === b.id ? (
@@ -118,7 +118,7 @@ export function BranchesManager({ branches }: { branches: BranchRow[] }) {
                 <button
                   type="button"
                   onClick={() => setEditingId(null)}
-                  className="text-sm text-slate-400"
+                  className="text-sm text-[#a8a29e]"
                 >
                   Cancel
                 </button>
@@ -126,10 +126,10 @@ export function BranchesManager({ branches }: { branches: BranchRow[] }) {
             ) : (
               <>
                 <div className="flex-1">
-                  <div className="text-sm font-medium text-slate-800">
+                  <div className="text-sm font-medium text-[#292524]">
                     {b.name}
                     {b.state && (
-                      <span className="ml-2 rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-600">
+                      <span className="ml-2 rounded bg-[#f1ece3] px-1.5 py-0.5 text-[11px] font-semibold text-[#57534e]">
                         {b.state}
                       </span>
                     )}
@@ -141,20 +141,20 @@ export function BranchesManager({ branches }: { branches: BranchRow[] }) {
                       {b.hq ? "HQ" : "Separate branch"}
                     </span>
                   </div>
-                  <div className="text-xs text-slate-400">
+                  <div className="text-xs text-[#a8a29e]">
                     {b.staff} staff · {b.clients} participants
                     {tzLabel(b.state) ? ` · ${tzLabel(b.state)}` : " · no state set"}
                   </div>
                 </div>
                 <button
                   onClick={() => setEditingId(b.id)}
-                  className="text-sm font-medium text-slate-500 hover:text-[var(--brand)]"
+                  className="text-sm font-medium text-[#78716c] hover:text-[var(--brand)]"
                 >
                   Edit
                 </button>
                 <form action={deleteBranch}>
                   <input type="hidden" name="id" value={b.id} />
-                  <button className="text-sm font-medium text-slate-400 hover:text-red-600">
+                  <button className="text-sm font-medium text-[#a8a29e] hover:text-red-600">
                     Delete
                   </button>
                 </form>
@@ -163,7 +163,7 @@ export function BranchesManager({ branches }: { branches: BranchRow[] }) {
           </li>
         ))}
         {branches.length === 0 && (
-          <li className="py-4 text-center text-sm text-slate-400">
+          <li className="py-4 text-center text-sm text-[#a8a29e]">
             No branches yet. Add your first location below.
           </li>
         )}

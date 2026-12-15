@@ -54,12 +54,12 @@ export function ReliabilityCard({
   return (
     <>
       {/* ── Modern summary card ── */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <section className="rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
         <div className="flex items-center justify-between">
-          <span className="text-sm font-semibold text-slate-500">My reliability</span>
+          <span className="text-sm font-semibold text-[#78716c]">My reliability</span>
           <button
             onClick={() => setOpen(true)}
-            className="flex items-center gap-0.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-[var(--brand)] transition hover:bg-slate-200"
+            className="flex items-center gap-0.5 rounded-full bg-[#f1ece3] px-3 py-1 text-xs font-bold text-[var(--brand)] transition hover:bg-[#e8e2d9]"
           >
             View
             <span className="material-symbols-rounded text-[16px]">chevron_right</span>
@@ -68,22 +68,22 @@ export function ReliabilityCard({
 
         <div className="mt-1 flex items-end justify-between">
           <div className="flex items-baseline gap-0.5">
-            <span className="text-4xl font-bold text-slate-900">{score}</span>
-            <span className="text-lg font-bold text-slate-400">%</span>
+            <span className="text-4xl font-bold text-[#1c1917]">{score}</span>
+            <span className="text-lg font-bold text-[#a8a29e]">%</span>
           </div>
           <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${b.chip}`}>
             {b.label}
           </span>
         </div>
 
-        <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200">
+        <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#e8e2d9]">
           <div
             className={`h-2 rounded-full ${b.bar} transition-all`}
             style={{ width: `${Math.max(2, score)}%` }}
           />
         </div>
 
-        <p className="mt-2 text-xs text-slate-400">
+        <p className="mt-2 text-xs text-[#a8a29e]">
           {total === 0
             ? "Clock in and out on time to build your score."
             : `${clean} of ${total} shifts on time · ${graceMin} min grace`}
@@ -102,28 +102,28 @@ export function ReliabilityCard({
           >
             <div className="mb-4 flex items-start justify-between">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">Your reliability</h2>
-                <p className="text-xs text-slate-400">
+                <h2 className="text-lg font-bold text-[#1c1917]">Your reliability</h2>
+                <p className="text-xs text-[#a8a29e]">
                   Based on your last {total} completed shift{total === 1 ? "" : "s"}
                 </p>
               </div>
               <button
                 onClick={() => setOpen(false)}
                 aria-label="Close"
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition hover:bg-slate-200"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f1ece3] text-[#78716c] transition hover:bg-[#e8e2d9]"
               >
                 <span className="material-symbols-rounded text-[20px]">close</span>
               </button>
             </div>
 
-            <div className="flex items-center gap-3 rounded-2xl bg-slate-50 p-4">
-              <span className="text-4xl font-bold text-slate-900">{score}%</span>
+            <div className="flex items-center gap-3 rounded-2xl bg-[#faf6ef] p-4">
+              <span className="text-4xl font-bold text-[#1c1917]">{score}%</span>
               <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${b.chip}`}>
                 {b.label}
               </span>
             </div>
 
-            <p className="mt-3 text-sm text-slate-600">{b.why}</p>
+            <p className="mt-3 text-sm text-[#57534e]">{b.why}</p>
 
             <div className="mt-4 space-y-2">
               <Row icon="check_circle" ok text={`${clean} of ${total} shifts on time`} />
@@ -144,7 +144,7 @@ export function ReliabilityCard({
               )}
             </div>
 
-            <p className="mt-4 rounded-xl bg-slate-50 px-3 py-2.5 text-xs text-slate-500">
+            <p className="mt-4 rounded-xl bg-[#faf6ef] px-3 py-2.5 text-xs text-[#78716c]">
               💡 Finishing late is <strong>never</strong> counted against you — only late
               starts and early finishes affect your score.
             </p>
@@ -175,10 +175,10 @@ function Row({
   good?: boolean;
 }) {
   return (
-    <div className="flex items-center gap-2.5 text-sm text-slate-700">
+    <div className="flex items-center gap-2.5 text-sm text-[#44403c]">
       <span
         className={`material-symbols-rounded text-[20px] ${
-          good ? "text-emerald-600" : ok ? "text-emerald-500" : "text-slate-400"
+          good ? "text-emerald-600" : ok ? "text-emerald-500" : "text-[#a8a29e]"
         }`}
       >
         {icon}

@@ -81,7 +81,7 @@ export function ShiftNotes({
             rows={3}
             autoFocus
             placeholder="What did you do this shift? (required to be paid)"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+            className="w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
           />
           <button
             onClick={save}

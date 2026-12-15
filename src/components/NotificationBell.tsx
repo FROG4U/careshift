@@ -43,7 +43,7 @@ export function NotificationBell({
       <button
         onClick={toggle}
         className={`relative flex h-9 w-9 items-center justify-center rounded-lg ${
-          onDark ? "bg-white/15 text-white" : "text-slate-500 hover:bg-slate-100"
+          onDark ? "bg-white/15 text-white" : "text-[#78716c] hover:bg-[#f1ece3]"
         }`}
         title="Notifications"
       >
@@ -58,13 +58,13 @@ export function NotificationBell({
       {open && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 z-50 mt-2 w-80 max-w-[85vw] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
-            <div className="border-b border-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-800">
+          <div className="absolute right-0 z-50 mt-2 w-80 max-w-[85vw] overflow-hidden rounded-xl border border-[#e8e2d9] bg-white shadow-xl">
+            <div className="border-b border-[#f1ece3] px-4 py-2.5 text-sm font-semibold text-[#292524]">
               Notifications
             </div>
-            <ul className="max-h-96 divide-y divide-slate-100 overflow-auto">
+            <ul className="max-h-96 divide-y divide-[#f1ece3] overflow-auto">
               {notifications.length === 0 && (
-                <li className="px-4 py-8 text-center text-sm text-slate-400">
+                <li className="px-4 py-8 text-center text-sm text-[#a8a29e]">
                   No notifications yet.
                 </li>
               )}
@@ -73,13 +73,13 @@ export function NotificationBell({
                   key={n.id}
                   className={`px-4 py-3 ${n.read ? "" : "bg-blue-50/40"}`}
                 >
-                  <div className="text-sm font-medium text-slate-800">
+                  <div className="text-sm font-medium text-[#292524]">
                     {n.title}
                   </div>
                   {n.body && (
-                    <div className="mt-0.5 text-xs text-slate-500">{n.body}</div>
+                    <div className="mt-0.5 text-xs text-[#78716c]">{n.body}</div>
                   )}
-                  <div className="mt-1 text-[11px] text-slate-400">
+                  <div className="mt-1 text-[11px] text-[#a8a29e]">
                     {ago(n.createdAt)}
                   </div>
                 </li>

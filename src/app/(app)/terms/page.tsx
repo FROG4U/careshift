@@ -127,7 +127,7 @@ export default async function TermsPage() {
                         ? "bg-emerald-50 text-emerald-700"
                         : v.status === "DRAFT"
                           ? "bg-amber-50 text-amber-700"
-                          : "bg-slate-100 text-slate-500"
+                          : "bg-[#f1ece3] text-[#78716c]"
                     }`}
                   >
                     {v.status === "PUBLISHED"

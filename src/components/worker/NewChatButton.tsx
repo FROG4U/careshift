@@ -56,10 +56,10 @@ export function NewChatButton({ contacts }: { contacts: ChatContact[] }) {
       </button>
 
       <Sheet open={open} onClose={() => setOpen(false)} labelledBy="new-chat-title">
-        <h2 id="new-chat-title" className="mb-1 text-lg font-bold text-slate-900">
+        <h2 id="new-chat-title" className="mb-1 text-lg font-bold text-[#1c1917]">
           New message
         </h2>
-        <p className="mb-3 text-sm text-slate-500">
+        <p className="mb-3 text-sm text-[#78716c]">
           Pick someone from your team to message.
         </p>
 
@@ -68,7 +68,7 @@ export function NewChatButton({ contacts }: { contacts: ChatContact[] }) {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search name…"
-            className="mb-3 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base outline-none focus:border-[var(--brand)]"
+            className="mb-3 w-full rounded-xl border border-[#d6cec2] px-3.5 py-2.5 text-base outline-none focus:border-[var(--brand)]"
           />
         )}
 
@@ -79,7 +79,7 @@ export function NewChatButton({ contacts }: { contacts: ChatContact[] }) {
         )}
 
         {visible.length === 0 ? (
-          <p className="py-6 text-center text-sm text-slate-400">
+          <p className="py-6 text-center text-sm text-[#a8a29e]">
             No one to message yet.
           </p>
         ) : (
@@ -89,7 +89,7 @@ export function NewChatButton({ contacts }: { contacts: ChatContact[] }) {
                 <button
                   disabled={busy !== null}
                   onClick={() => start(c.id)}
-                  className="flex w-full items-center gap-3 rounded-xl px-2 py-2.5 text-left transition active:bg-slate-50 disabled:opacity-50"
+                  className="flex w-full items-center gap-3 rounded-xl px-2 py-2.5 text-left transition active:bg-[#faf6ef] disabled:opacity-50"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand)] text-sm font-bold text-white">
                     {c.name
@@ -100,13 +100,13 @@ export function NewChatButton({ contacts }: { contacts: ChatContact[] }) {
                       .slice(0, 2)}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-semibold text-slate-900">
+                    <span className="block truncate font-semibold text-[#1c1917]">
                       {c.name}
                     </span>
-                    <span className="block text-xs text-slate-500">{c.role}</span>
+                    <span className="block text-xs text-[#78716c]">{c.role}</span>
                   </span>
                   {busy === c.id && (
-                    <span className="material-symbols-rounded animate-spin text-[18px] text-slate-400">
+                    <span className="material-symbols-rounded animate-spin text-[18px] text-[#a8a29e]">
                       progress_activity
                     </span>
                   )}

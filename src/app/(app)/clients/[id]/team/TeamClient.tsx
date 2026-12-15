@@ -79,7 +79,7 @@ export function TeamClient({
           <ul className="divide-y divide-[var(--border)]">
             {allocated.map((m) => (
               <li key={m.id} className="flex items-center gap-3 px-5 py-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-600">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f1ece3] text-xs font-semibold text-[#57534e]">
                   {initialsFromName(m.name)}
                 </span>
                 <div className="flex-1 min-w-0">
@@ -111,7 +111,7 @@ export function TeamClient({
       {/* Add-worker picker */}
       {picking && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/40 p-4"
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#1c1917]/40 p-4"
           onClick={() => setPicking(false)}
         >
           <div
@@ -147,7 +147,7 @@ export function TeamClient({
                       <input type="hidden" name="clientId" value={clientId} />
                       <input type="hidden" name="staffId" value={s.id} />
                       <button className="flex w-full items-center gap-3 px-1 py-3 text-left hover:bg-[var(--background)]">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-600">
+                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f1ece3] text-xs font-semibold text-[#57534e]">
                           {initialsFromName(s.name)}
                         </span>
                         <span className="flex-1">

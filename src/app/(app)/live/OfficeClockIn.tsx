@@ -61,24 +61,24 @@ export function OfficeClockIn({
           onClick={(e) => e.stopPropagation()}
         >
           <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl">
-            <h3 className="text-base font-bold text-slate-900">
+            <h3 className="text-base font-bold text-[#1c1917]">
               Clock in {worker}?
             </h3>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-sm text-[#57534e]">
               Use this when they&apos;re working but couldn&apos;t clock in
               themselves. They can still clock out normally at the end.
             </p>
 
-            <label className="mt-4 block text-xs font-medium text-slate-600">
+            <label className="mt-4 block text-xs font-medium text-[#57534e]">
               Started at
               <input
                 type="time"
                 value={time}
                 onChange={(e) => setTime(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
+                className="mt-1 w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
               />
             </label>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-[#78716c]">
               Defaults to the rostered start. Change it only if they genuinely
               began later, since this is what they&apos;re paid from.
             </p>
@@ -100,12 +100,12 @@ export function OfficeClockIn({
               </button>
               <button
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500 hover:bg-slate-50"
+                className="rounded-xl px-4 py-2.5 text-sm font-semibold text-[#78716c] hover:bg-[#faf6ef]"
               >
                 Cancel
               </button>
             </div>
-            <p className="mt-3 text-xs text-slate-400">
+            <p className="mt-3 text-xs text-[#a8a29e]">
               Recorded as clocked in by you. No location is saved, because they
               didn&apos;t press anything.
             </p>

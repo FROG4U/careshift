@@ -60,14 +60,14 @@ export function DeleteStaffButton({
           onClick={(e) => e.stopPropagation()}
         >
           <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl">
-            <h3 className="text-base font-bold text-slate-900">
+            <h3 className="text-base font-bold text-[#1c1917]">
               Delete {name}?
             </h3>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-sm text-[#57534e]">
               This removes the staff record for good. Any login they had stops
               working.
             </p>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-sm text-[#57534e]">
               If they have ever worked a shift this will be refused, because
               their shifts have to keep their worker. Archiving is the right
               choice for anyone who has.
@@ -92,7 +92,7 @@ export function DeleteStaffButton({
                   setOpen(false);
                   setError(null);
                 }}
-                className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500 hover:bg-slate-50"
+                className="rounded-xl px-4 py-2.5 text-sm font-semibold text-[#78716c] hover:bg-[#faf6ef]"
               >
                 Cancel
               </button>

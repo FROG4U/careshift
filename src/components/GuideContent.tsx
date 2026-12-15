@@ -35,7 +35,7 @@ function Section({
 }) {
   return (
     <section className="rounded-2xl border border-[var(--border,#e5e7eb)] bg-white p-5 shadow-sm">
-      <h2 className="mb-3 flex items-center gap-2 text-base font-bold text-slate-900">
+      <h2 className="mb-3 flex items-center gap-2 text-base font-bold text-[#1c1917]">
         <span
           className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white"
           style={{ background: "var(--brand)" }}
@@ -44,7 +44,7 @@ function Section({
         </span>
         {title}
       </h2>
-      <div className="space-y-2.5 text-sm leading-relaxed text-slate-700">
+      <div className="space-y-2.5 text-sm leading-relaxed text-[#44403c]">
         {children}
       </div>
     </section>
@@ -66,7 +66,7 @@ function Never({ children }: { children: React.ReactNode }) {
 
 function Key({ children }: { children: React.ReactNode }) {
   return (
-    <p className="rounded-xl bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800">
+    <p className="rounded-xl bg-[#faf6ef] px-3 py-2 text-sm font-medium text-[#292524]">
       {children}
     </p>
   );
@@ -79,12 +79,12 @@ function Key({ children }: { children: React.ReactNode }) {
  */
 function Example({ label, children }: { label?: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-xl border-l-4 border-[var(--brand)] bg-slate-50 px-3.5 py-2.5">
-      <p className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-500">
+    <div className="rounded-xl border-l-4 border-[var(--brand)] bg-[#faf6ef] px-3.5 py-2.5">
+      <p className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#78716c]">
         <span className="material-symbols-rounded text-[15px]">lightbulb</span>
         {label ?? "For example"}
       </p>
-      <div className="space-y-1.5 text-sm text-slate-800">{children}</div>
+      <div className="space-y-1.5 text-sm text-[#292524]">{children}</div>
     </div>
   );
 }
@@ -93,7 +93,7 @@ function Example({ label, children }: { label?: string; children: React.ReactNod
  *  not an instruction. */
 function Sample({ children }: { children: React.ReactNode }) {
   return (
-    <p className="rounded-lg bg-white px-3 py-2 text-sm italic text-slate-700 shadow-sm ring-1 ring-slate-200">
+    <p className="rounded-lg bg-white px-3 py-2 text-sm italic text-[#44403c] shadow-sm ring-1 ring-[#e8e2d9]">
       &ldquo;{children}&rdquo;
     </p>
   );
@@ -130,12 +130,12 @@ export function GuideContent({ s }: { s: GuideSettings }) {
             you&apos;re on shift, and the office can see exactly where and why.
           </p>
         </Example>
-        <p className="text-slate-500">
+        <p className="text-[#78716c]">
           Neither is a black mark. Your answer and your location are saved with
           the shift so the office can see what happened, which is what protects
           you if anyone asks later.
         </p>
-        <p className="font-semibold text-slate-900">No signal at the door?</p>
+        <p className="font-semibold text-[#1c1917]">No signal at the door?</p>
         <p>
           Some homes have no phone signal. Every participant has a{" "}
           <strong>clock-in card</strong> on the wall - the office gives it to
@@ -153,7 +153,7 @@ export function GuideContent({ s }: { s: GuideSettings }) {
           away. They can clock you in from their end, and every failed try is
           recorded, so there&apos;s proof you were trying.
         </p>
-        <p className="text-slate-500">
+        <p className="text-[#78716c]">
           Clock in when you <em>arrive</em>. Starting early doesn&apos;t earn
           extra pay, and starting late is recorded. See Pay below.
         </p>
@@ -206,7 +206,7 @@ export function GuideContent({ s }: { s: GuideSettings }) {
             rail. Low on milk and bread - left a note on the fridge. No
             concerns.
           </Sample>
-          <p className="text-slate-500">
+          <p className="text-[#78716c]">
             A few honest lines is plenty. &ldquo;All good&rdquo; on its own is
             not - it tells the next worker and the office nothing.
           </p>
@@ -245,7 +245,7 @@ export function GuideContent({ s }: { s: GuideSettings }) {
             His daughter is visiting at 5, so try to be finished and tidied up
             before then.
           </Sample>
-          <p className="text-slate-500">
+          <p className="text-[#78716c]">
             Short and practical. The things the next worker would otherwise have
             to find out the hard way.
           </p>
@@ -255,7 +255,7 @@ export function GuideContent({ s }: { s: GuideSettings }) {
           they clock in, and has to tap <strong>I&apos;ve read this</strong>{" "}
           before they can carry on. Their name and the time are recorded.
         </p>
-        <p className="text-slate-500">
+        <p className="text-[#78716c]">
           It goes to the next shift for that participant, not to a particular
           person, so it reaches whoever actually turns up.
         </p>
@@ -291,7 +291,7 @@ export function GuideContent({ s }: { s: GuideSettings }) {
             {s.payRoundingMin} minutes, so you are never rounded down.
           </p>
         )}
-        <p className="text-slate-500">
+        <p className="text-[#78716c]">
           Evening, night, Saturday, Sunday and public holiday rates are applied
           automatically from the day and time of the shift.
         </p>
@@ -316,7 +316,7 @@ export function GuideContent({ s }: { s: GuideSettings }) {
           Plan the shift to fit the hours. Do the things that take longest
           first, and leave yourself enough time at the end.
         </Key>
-        <p className="font-semibold text-slate-900">
+        <p className="font-semibold text-[#1c1917]">
           If the participant asks for more time
         </p>
         <ul className="list-disc space-y-1 pl-5">
@@ -335,7 +335,7 @@ export function GuideContent({ s }: { s: GuideSettings }) {
             are paid for that time at the correct rate.
           </li>
         </ul>
-        <p className="font-semibold text-slate-900">
+        <p className="font-semibold text-[#1c1917]">
           If you cannot leave safely
         </p>
         <p>
@@ -353,7 +353,7 @@ export function GuideContent({ s }: { s: GuideSettings }) {
             Ring the office the <strong>same day</strong> on 02 9146 6547.
           </li>
         </ol>
-        <p className="text-slate-500">
+        <p className="text-[#78716c]">
           The office reviews every shift that ran over. Where the extra time was
           asked for by the participant, or was needed to keep someone safe, it
           is approved and paid. Where it was not, for example staying on to
@@ -380,7 +380,7 @@ export function GuideContent({ s }: { s: GuideSettings }) {
           rostered hours or give you make-up time. With less than 12
           hours&apos; notice, the shift is paid.
         </p>
-        <p className="text-slate-500">
+        <p className="text-[#78716c]">
           Casual workers are not covered by that rule, but the office will
           always try to offer you other work.
         </p>
@@ -410,7 +410,7 @@ export function GuideContent({ s }: { s: GuideSettings }) {
           trip as normal. The part that wasn&apos;t tracked is worked out along
           the roads between where you were last seen and where you ended.
         </p>
-        <p className="text-slate-500">
+        <p className="text-[#78716c]">
           Only trips started in the app can be paid. Forgot to start one? Tell
           the office the same day, with where you drove, so they can add it.
         </p>
@@ -466,7 +466,7 @@ export function GuideContent({ s }: { s: GuideSettings }) {
             do.
           </li>
         </ul>
-        <p className="text-slate-500">
+        <p className="text-[#78716c]">
           Inside 24 hours, or nobody available? Use{" "}
           <strong>Running late</strong> if you&apos;ll be delayed, or message
           your coordinator.
@@ -479,7 +479,7 @@ export function GuideContent({ s }: { s: GuideSettings }) {
           so you don&apos;t get rostered then. Requests go to a coordinator to
           approve.
         </p>
-        <p className="text-slate-500">
+        <p className="text-[#78716c]">
           Put leave in as far ahead as you can - once a shift is rostered and
           accepted, undoing it needs a swap.
         </p>
@@ -505,12 +505,12 @@ export function GuideContent({ s }: { s: GuideSettings }) {
             <em>&ldquo;Graze to left forearm, cleaned and dressed&rdquo;</em>,
             and send. The office now has the report and the evidence together.
           </p>
-          <p className="text-slate-500">
+          <p className="text-[#78716c]">
             Only photograph what matters to the incident, and only where
             it&apos;s appropriate to do so.
           </p>
         </Example>
-        <p className="text-slate-500">
+        <p className="text-[#78716c]">
           Report it even if you&apos;re not sure it counts. An unnecessary
           report costs nothing; a missing one is an NDIS problem.
         </p>

@@ -56,7 +56,7 @@ export default async function TermsVersionPage({
                   ? "bg-emerald-50 text-emerald-700"
                   : version.status === "DRAFT"
                     ? "bg-amber-50 text-amber-700"
-                    : "bg-slate-100 text-slate-500"
+                    : "bg-[#f1ece3] text-[#78716c]"
               }`}
             >
               {version.status === "PUBLISHED"

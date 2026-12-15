@@ -552,7 +552,7 @@ export function ParticipantsClient({
                   <td className="px-5 py-3">
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                        AGREEMENT_BADGE[at] ?? "bg-slate-100 text-slate-600"
+                        AGREEMENT_BADGE[at] ?? "bg-[#f1ece3] text-[#57534e]"
                       }`}
                     >
                       {AGREEMENT_LABELS[at] ?? c.agreementType}
@@ -646,7 +646,7 @@ export function ParticipantsClient({
 
       {/* Add / edit modal */}
       {editing && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/40 p-4">
+        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#1c1917]/40 p-4">
           <div className="mt-12 w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-bold text-[var(--text-primary)]">

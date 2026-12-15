@@ -124,13 +124,13 @@ export function DutyBar({
   }
 
   return (
-    <section className="mb-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <section className="mb-4 rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
       <header className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-sm font-bold text-slate-900">
+          <h2 className="text-sm font-bold text-[#1c1917]">
             Meetings, supervision &amp; training
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#78716c]">
             Paid work that is not a participant visit. {weekLabel}
           </p>
         </div>
@@ -147,22 +147,22 @@ export function DutyBar({
       {error && <p className="mb-2 text-xs text-red-600">{error}</p>}
 
       {open && (
-        <form action={submit} className="mb-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+        <form action={submit} className="mb-3 rounded-xl border border-[#e8e2d9] bg-[#faf6ef] p-3">
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-            <label className="text-xs font-medium text-slate-600">
+            <label className="text-xs font-medium text-[#57534e]">
               What is it
               <input
                 name="title"
                 required
                 placeholder="e.g. Monthly team meeting"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm"
               />
             </label>
-            <label className="text-xs font-medium text-slate-600">
+            <label className="text-xs font-medium text-[#57534e]">
               Type
               <select
                 name="kind"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm"
               >
                 {DUTY_KINDS.map((k) => (
                   <option key={k} value={k}>
@@ -171,60 +171,60 @@ export function DutyBar({
                 ))}
               </select>
             </label>
-            <label className="text-xs font-medium text-slate-600">
+            <label className="text-xs font-medium text-[#57534e]">
               Date
               <input
                 name="date"
                 type="date"
                 required
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm"
               />
             </label>
-            <label className="text-xs font-medium text-slate-600">
+            <label className="text-xs font-medium text-[#57534e]">
               Where (optional)
               <input
                 name="location"
                 placeholder="Office, Zoom, participant's home"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm"
               />
             </label>
-            <label className="text-xs font-medium text-slate-600">
+            <label className="text-xs font-medium text-[#57534e]">
               Start
               <input
                 name="start"
                 type="time"
                 required
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm"
               />
             </label>
-            <label className="text-xs font-medium text-slate-600">
+            <label className="text-xs font-medium text-[#57534e]">
               Finish
               <input
                 name="end"
                 type="time"
                 required
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm"
               />
             </label>
-            <label className="text-xs font-medium text-slate-600 sm:col-span-2">
+            <label className="text-xs font-medium text-[#57534e] sm:col-span-2">
               Notes for the workers (optional)
               <input
                 name="notes"
                 placeholder="Agenda, what to bring"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm"
               />
             </label>
           </div>
 
           <fieldset className="mt-3">
-            <legend className="text-xs font-semibold text-slate-600">
+            <legend className="text-xs font-semibold text-[#57534e]">
               Who has to be there
             </legend>
             <div className="mt-1 flex flex-wrap gap-2">
               {staff.map((s) => (
                 <label
                   key={s.id}
-                  className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                  className="flex items-center gap-1.5 rounded-lg border border-[#d6cec2] bg-white px-2.5 py-1.5 text-xs"
                 >
                   <input type="checkbox" name="staffIds" value={s.id} />
                   {s.name}
@@ -239,7 +239,7 @@ export function DutyBar({
           >
             {pending ? "Sending…" : "Schedule and ask them"}
           </button>
-          <p className="mt-1.5 text-[11px] text-slate-500">
+          <p className="mt-1.5 text-[11px] text-[#78716c]">
             They are asked to accept in their own app. After it happens, tick
             who attended and it goes into the pay run at their normal rate.
           </p>
@@ -247,24 +247,24 @@ export function DutyBar({
       )}
 
       {editing && (
-        <form action={saveEdit} className="mb-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+        <form action={saveEdit} className="mb-3 rounded-xl border border-[#e8e2d9] bg-[#faf6ef] p-3">
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-            <label className="text-xs font-medium text-slate-600">
+            <label className="text-xs font-medium text-[#57534e]">
               What is it
               <input
                 name="title"
                 required
                 defaultValue={editing.title}
                 placeholder="e.g. Monthly team meeting"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm"
               />
             </label>
-            <label className="text-xs font-medium text-slate-600">
+            <label className="text-xs font-medium text-[#57534e]">
               Type
               <select
                 name="kind"
                 defaultValue={editing.kind}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm"
               >
                 {DUTY_KINDS.map((k) => (
                   <option key={k} value={k}>
@@ -273,65 +273,65 @@ export function DutyBar({
                 ))}
               </select>
             </label>
-            <label className="text-xs font-medium text-slate-600">
+            <label className="text-xs font-medium text-[#57534e]">
               Date
               <input
                 name="date"
                 type="date"
                 required
                 defaultValue={editing.dateValue}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm"
               />
             </label>
-            <label className="text-xs font-medium text-slate-600">
+            <label className="text-xs font-medium text-[#57534e]">
               Where (optional)
               <input
                 name="location"
                 defaultValue={editing.location ?? ""}
                 placeholder="Office, Zoom, participant's home"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm"
               />
             </label>
-            <label className="text-xs font-medium text-slate-600">
+            <label className="text-xs font-medium text-[#57534e]">
               Start
               <input
                 name="start"
                 type="time"
                 required
                 defaultValue={editing.startValue}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm"
               />
             </label>
-            <label className="text-xs font-medium text-slate-600">
+            <label className="text-xs font-medium text-[#57534e]">
               Finish
               <input
                 name="end"
                 type="time"
                 required
                 defaultValue={editing.endValue}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm"
               />
             </label>
-            <label className="text-xs font-medium text-slate-600 sm:col-span-2">
+            <label className="text-xs font-medium text-[#57534e] sm:col-span-2">
               Notes for the workers (optional)
               <input
                 name="notes"
                 defaultValue={editing.notes ?? ""}
                 placeholder="Agenda, what to bring"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm"
               />
             </label>
           </div>
 
           <fieldset className="mt-3">
-            <legend className="text-xs font-semibold text-slate-600">
+            <legend className="text-xs font-semibold text-[#57534e]">
               Who has to be there
             </legend>
             <div className="mt-1 flex flex-wrap gap-2">
               {staff.map((s) => (
                 <label
                   key={s.id}
-                  className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                  className="flex items-center gap-1.5 rounded-lg border border-[#d6cec2] bg-white px-2.5 py-1.5 text-xs"
                 >
                   <input
                     type="checkbox"
@@ -354,11 +354,11 @@ export function DutyBar({
           <button
             type="button"
             onClick={() => setEditing(null)}
-            className="mt-3 ml-2 rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-600"
+            className="mt-3 ml-2 rounded-lg border border-[#d6cec2] px-4 py-2 text-xs font-semibold text-[#57534e]"
           >
             Cancel
           </button>
-          <p className="mt-1.5 text-[11px] text-slate-500">
+          <p className="mt-1.5 text-[11px] text-[#78716c]">
             Changing the date or time asks everyone to accept again, because a
             yes to one time is not a yes to another. Anyone already approved
             for pay cannot be removed here.
@@ -367,22 +367,22 @@ export function DutyBar({
       )}
 
       {duties.length === 0 ? (
-        <p className="py-3 text-center text-xs text-slate-400">
+        <p className="py-3 text-center text-xs text-[#a8a29e]">
           Nothing scheduled this week.
         </p>
       ) : (
         <ul className="space-y-2">
           {duties.map((d) => (
-            <li key={d.id} className="rounded-xl border border-slate-200 p-3">
+            <li key={d.id} className="rounded-xl border border-[#e8e2d9] p-3">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-600">
+                  <span className="rounded-full bg-[#f1ece3] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#57534e]">
                     {DUTY_LABELS[d.kind as DutyKind] ?? d.kind}
                   </span>
-                  <span className="ml-2 text-sm font-bold text-slate-900">
+                  <span className="ml-2 text-sm font-bold text-[#1c1917]">
                     {d.title}
                   </span>
-                  <div className="text-xs text-slate-500">
+                  <div className="text-xs text-[#78716c]">
                     {d.dateLabel} · {d.timeLabel} · {d.hours.toFixed(2)} h
                     {d.location ? (
                       <>
@@ -392,7 +392,7 @@ export function DutyBar({
                     ) : null}
                   </div>
                   {d.notes && (
-                    <div className="mt-0.5 text-xs italic text-slate-500">
+                    <div className="mt-0.5 text-xs italic text-[#78716c]">
                       <Linkify text={d.notes} />
                     </div>
                   )}
@@ -424,14 +424,14 @@ export function DutyBar({
                 {d.attendees.map((a) => (
                   <div
                     key={a.id}
-                    className="flex items-center gap-2 rounded-lg border border-slate-200 px-2.5 py-1.5"
+                    className="flex items-center gap-2 rounded-lg border border-[#e8e2d9] px-2.5 py-1.5"
                   >
-                    <span className="text-xs font-medium text-slate-700">
+                    <span className="text-xs font-medium text-[#44403c]">
                       {a.name}
                     </span>
                     <span
                       className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                        STATUS_STYLE[a.status] ?? "bg-slate-100 text-slate-600"
+                        STATUS_STYLE[a.status] ?? "bg-[#f1ece3] text-[#57534e]"
                       }`}
                       title={a.declineReason ?? undefined}
                     >
@@ -453,7 +453,7 @@ export function DutyBar({
                         <button
                           onClick={() => attendance(a.id, "APPROVED")}
                           disabled={pending}
-                          className="rounded-md border border-slate-300 px-2 py-0.5 text-[10px] font-semibold text-slate-600 disabled:opacity-60"
+                          className="rounded-md border border-[#d6cec2] px-2 py-0.5 text-[10px] font-semibold text-[#57534e] disabled:opacity-60"
                         >
                           attended
                         </button>

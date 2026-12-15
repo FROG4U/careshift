@@ -59,7 +59,7 @@ export function CompleteRunsButton({
           <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
             {errors.length > 0 ? (
               <>
-                <h3 className="text-base font-bold text-slate-900">
+                <h3 className="text-base font-bold text-[#1c1917]">
                   Some pay runs weren&apos;t completed
                 </h3>
                 <ul className="mt-3 space-y-2">
@@ -82,8 +82,8 @@ export function CompleteRunsButton({
               </>
             ) : (
               <>
-                <h3 className="text-base font-bold text-slate-900">{confirmTitle}</h3>
-                <p className="mt-2 text-sm text-slate-600">{confirmBody}</p>
+                <h3 className="text-base font-bold text-[#1c1917]">{confirmTitle}</h3>
+                <p className="mt-2 text-sm text-[#57534e]">{confirmBody}</p>
                 <div className="mt-5 flex gap-2">
                   <button
                     onClick={run}
@@ -94,7 +94,7 @@ export function CompleteRunsButton({
                   </button>
                   <button
                     onClick={() => setOpen(false)}
-                    className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500 hover:bg-slate-50"
+                    className="rounded-xl px-4 py-2.5 text-sm font-semibold text-[#78716c] hover:bg-[#faf6ef]"
                   >
                     Cancel
                   </button>

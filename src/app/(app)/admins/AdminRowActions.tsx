@@ -47,7 +47,7 @@ export function AdminRowActions({
     <>
       <button
         onClick={() => setConfirming("reset")}
-        className="text-xs font-semibold text-slate-500 hover:text-slate-800 hover:underline"
+        className="text-xs font-semibold text-[#78716c] hover:text-[#292524] hover:underline"
       >
         Reset password
       </button>
@@ -65,12 +65,12 @@ export function AdminRowActions({
       {confirming && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/50 p-4">
           <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl">
-            <h3 className="text-base font-bold text-slate-900">
+            <h3 className="text-base font-bold text-[#1c1917]">
               {confirming === "remove"
                 ? `Remove ${name}?`
                 : `Reset ${name}'s password?`}
             </h3>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-sm text-[#57534e]">
               {confirming === "remove" ? (
                 <>
                   They won&apos;t be able to log in again. Their messages and
@@ -100,7 +100,7 @@ export function AdminRowActions({
               </button>
               <button
                 onClick={() => setConfirming(null)}
-                className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500 hover:bg-slate-50"
+                className="rounded-xl px-4 py-2.5 text-sm font-semibold text-[#78716c] hover:bg-[#faf6ef]"
               >
                 Cancel
               </button>
@@ -112,17 +112,17 @@ export function AdminRowActions({
       {newPassword && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/50 p-4">
           <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl">
-            <h3 className="text-base font-bold text-slate-900">
+            <h3 className="text-base font-bold text-[#1c1917]">
               New password for {name}
             </h3>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-sm text-[#57534e]">
               Copy this now. It isn&apos;t stored anywhere and can&apos;t be
               shown again, though you can always reset it a second time.
             </p>
-            <div className="mt-3 select-all break-all rounded-xl bg-slate-900 px-4 py-3 text-center font-mono text-base font-bold text-white">
+            <div className="mt-3 select-all break-all rounded-xl bg-[#1c1917] px-4 py-3 text-center font-mono text-base font-bold text-white">
               {newPassword}
             </div>
-            <p className="mt-3 text-xs text-slate-500">
+            <p className="mt-3 text-xs text-[#78716c]">
               Give it to them directly, and ask them to change it once
               they&apos;re in. They&apos;ve been notified their password was
               reset, but not what it is.

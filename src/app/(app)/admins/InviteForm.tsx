@@ -14,7 +14,7 @@ const KINDS: { key: Kind; label: string }[] = [
 type Ticks = Record<string, Record<Kind, boolean>>;
 
 const input =
-  "rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#003146] focus:ring-2 focus:ring-[#003146]/15";
+  "rounded-lg border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-[#003146] focus:ring-2 focus:ring-[#003146]/15";
 
 /**
  * The invite form, with its refusals made visible.
@@ -66,7 +66,7 @@ export function InviteForm({ groups = [] }: { groups?: AccessGroup[] }) {
         action={submit}
         className="mt-3 flex flex-wrap items-end gap-3"
       >
-        <label className="flex flex-1 flex-col gap-1 text-xs font-medium text-slate-600">
+        <label className="flex flex-1 flex-col gap-1 text-xs font-medium text-[#57534e]">
           Email
           <input
             name="email"
@@ -76,11 +76,11 @@ export function InviteForm({ groups = [] }: { groups?: AccessGroup[] }) {
             className={input}
           />
         </label>
-        <label className="flex flex-col gap-1 text-xs font-medium text-slate-600">
+        <label className="flex flex-col gap-1 text-xs font-medium text-[#57534e]">
           Name (optional)
           <input name="name" className={input} />
         </label>
-        <label className="flex flex-col gap-1 text-xs font-medium text-slate-600">
+        <label className="flex flex-col gap-1 text-xs font-medium text-[#57534e]">
           Role
           <select name="role" defaultValue="ADMIN" className={input}>
             <option value="ADMIN">Admin</option>
@@ -88,21 +88,21 @@ export function InviteForm({ groups = [] }: { groups?: AccessGroup[] }) {
           </select>
         </label>
         {groups.length > 0 && (
-          <div className="basis-full overflow-x-auto rounded-xl border border-slate-200 bg-slate-50/60">
+          <div className="basis-full overflow-x-auto rounded-xl border border-[#e8e2d9] bg-[#faf6ef]/60">
             <table className="w-full min-w-[30rem] text-sm">
               <thead>
-                <tr className="text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                <tr className="text-left text-[11px] font-semibold uppercase tracking-wide text-[#a8a29e]">
                   <th className="px-3 py-2">They can see</th>
                   {KINDS.map((k) => (
                     <th key={k.key} className="px-3 py-2 text-center">{k.label}</th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200/70">
+              <tbody className="divide-y divide-[#e8e2d9]/70">
                 {groups.map((g) => (
                   <tr key={g.key}>
                     <td className={`px-3 py-1.5 ${g.hq ? "pl-7" : ""}`}>
-                      <span className={g.isGroup ? "font-semibold text-slate-800" : "text-slate-700"}>
+                      <span className={g.isGroup ? "font-semibold text-[#292524]" : "text-[#44403c]"}>
                         {g.label}
                       </span>
                     </td>
@@ -114,7 +114,7 @@ export function InviteForm({ groups = [] }: { groups?: AccessGroup[] }) {
                           checked={covered(g, k.key) || (ticks[g.key]?.[k.key] ?? false)}
                           disabled={covered(g, k.key)}
                           onChange={() => toggle(g.key, k.key)}
-                          className="h-4 w-4 rounded border-slate-300 disabled:opacity-40"
+                          className="h-4 w-4 rounded border-[#d6cec2] disabled:opacity-40"
                         />
                       </td>
                     ))}
@@ -122,7 +122,7 @@ export function InviteForm({ groups = [] }: { groups?: AccessGroup[] }) {
                 ))}
               </tbody>
             </table>
-            <p className="border-t border-slate-200/70 px-3 py-2 text-[11px] text-slate-500">
+            <p className="border-t border-[#e8e2d9]/70 px-3 py-2 text-[11px] text-[#78716c]">
               {nothing
                 ? "Nothing ticked: they'll see nothing until you give them access on their row."
                 : "Applied the moment they join. You can change it any time on their row."}

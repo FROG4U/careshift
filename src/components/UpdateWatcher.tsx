@@ -88,7 +88,7 @@ export function UpdateWatcher({ buildId }: { buildId: string }) {
   return (
     <button
       onClick={() => window.location.reload()}
-      className="fixed inset-x-0 top-0 z-[100] bg-amber-400 px-4 py-2.5 text-center text-sm font-semibold text-slate-900 shadow"
+      className="fixed inset-x-0 top-0 z-[100] bg-amber-400 px-4 py-2.5 text-center text-sm font-semibold text-[#1c1917] shadow"
     >
       PCG Shift Care has been updated. Tap here to refresh.
     </button>

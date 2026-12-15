@@ -108,10 +108,10 @@ export default async function ScansPage({
   return (
     <div className="p-6 lg:p-8">
       <header className="mb-5">
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-semibold tracking-tight text-[#1c1917]">
           Card scans
         </h1>
-        <p className="mt-1 max-w-2xl text-sm text-slate-500">
+        <p className="mt-1 max-w-2xl text-sm text-[#78716c]">
           Every scan of a clock-in card in the last {windowDays}{" "}
           days. A scan
           records the time and, where the phone can get one, the position and
@@ -163,9 +163,9 @@ export default async function ScansPage({
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-2xl border border-[#e8e2d9] bg-white shadow-sm">
         <table className="w-full min-w-[760px] text-sm">
-          <thead className="border-b border-slate-200 bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+          <thead className="border-b border-[#e8e2d9] bg-[#faf6ef] text-left text-xs uppercase tracking-wide text-[#78716c]">
             <tr>
               <th className="px-5 py-3 font-medium">Scanned</th>
               <th className="px-5 py-3 font-medium">Worker</th>
@@ -175,19 +175,19 @@ export default async function ScansPage({
               <th className="px-5 py-3 font-medium">Sent</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-[#f1ece3]">
             {shown.map((s) => (
               <tr
                 key={s.id}
                 className={s.noLocation || s.farAway ? "bg-amber-50/60" : ""}
               >
-                <td className="whitespace-nowrap px-5 py-3 font-medium text-slate-800">
+                <td className="whitespace-nowrap px-5 py-3 font-medium text-[#292524]">
                   {fmtDate(s.scannedAt)} {fmtTime(s.scannedAt)}
                 </td>
-                <td className="whitespace-nowrap px-5 py-3 text-slate-700">
+                <td className="whitespace-nowrap px-5 py-3 text-[#44403c]">
                   {s.staff.firstName} {s.staff.lastName}
                 </td>
-                <td className="whitespace-nowrap px-5 py-3 text-slate-700">
+                <td className="whitespace-nowrap px-5 py-3 text-[#44403c]">
                   {s.client.firstName} {s.client.lastName}
                 </td>
                 <td className="whitespace-nowrap px-5 py-3">
@@ -196,7 +196,7 @@ export default async function ScansPage({
                   ) : s.outcome === "CLOCKED_OUT" ? (
                     <span className="font-medium text-blue-700">out</span>
                   ) : (
-                    <span className="font-medium text-slate-500">
+                    <span className="font-medium text-[#78716c]">
                       no shift matched
                     </span>
                   )}
@@ -206,23 +206,23 @@ export default async function ScansPage({
                     className={
                       s.noLocation || s.farAway
                         ? "font-semibold text-amber-800"
-                        : "text-slate-600"
+                        : "text-[#57534e]"
                     }
                   >
                     {distanceLabel(s)}
                   </span>
                   {s.noLocationReason && (
-                    <div className="text-xs text-slate-500">
+                    <div className="text-xs text-[#78716c]">
                       &ldquo;{s.noLocationReason}&rdquo;
                     </div>
                   )}
                   {s.client.lat == null && (
-                    <div className="text-xs text-slate-400">
+                    <div className="text-xs text-[#a8a29e]">
                       no address pin set for this participant
                     </div>
                   )}
                 </td>
-                <td className="whitespace-nowrap px-5 py-3 text-slate-500">
+                <td className="whitespace-nowrap px-5 py-3 text-[#78716c]">
                   {s.offline ? (
                     <>
                       held, sent {fmtTime(s.syncedAt)}
@@ -241,7 +241,7 @@ export default async function ScansPage({
             ))}
             {shown.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-5 py-10 text-center text-slate-400">
+                <td colSpan={6} className="px-5 py-10 text-center text-[#a8a29e]">
                   {problemsOnly
                     ? "Nothing worth a look in this period. Every scan had a position and was at the home."
                     : "No card scans in this period."}

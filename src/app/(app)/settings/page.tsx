@@ -18,7 +18,7 @@ import {
 import { CopyButton } from "./CopyButton";
 
 const field =
-  "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100";
+  "mt-1 w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100";
 
 export default async function SettingsPage() {
   const { tenant, session , scope } = await requireScope();
@@ -56,31 +56,31 @@ export default async function SettingsPage() {
   return (
     <div className="p-6 lg:p-8">
       <header className="mb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-semibold tracking-tight text-[#1c1917]">
           Settings
         </h1>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-[#78716c]">
           White-label branding for {tenant.name}.
         </p>
       </header>
 
-      <div className="max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="mb-4 font-semibold text-slate-900">Branding</h2>
+      <div className="max-w-lg rounded-2xl border border-[#e8e2d9] bg-white p-6 shadow-sm">
+        <h2 className="mb-4 font-semibold text-[#1c1917]">Branding</h2>
         <form action={updateBranding} className="space-y-4">
-          <label className="block text-sm font-medium text-slate-700">
+          <label className="block text-sm font-medium text-[#44403c]">
             Organisation name
             <input name="name" defaultValue={tenant.name} className={field} />
           </label>
-          <label className="block text-sm font-medium text-slate-700">
+          <label className="block text-sm font-medium text-[#44403c]">
             Brand colour
             <div className="mt-1 flex items-center gap-3">
               <input
                 name="brandColor"
                 type="color"
                 defaultValue={tenant.brandColor}
-                className="h-10 w-16 cursor-pointer rounded border border-slate-300"
+                className="h-10 w-16 cursor-pointer rounded border border-[#d6cec2]"
               />
-              <span className="text-sm text-slate-500">
+              <span className="text-sm text-[#78716c]">
                 Applied across the sidebar, buttons and highlights.
               </span>
             </div>
@@ -92,9 +92,9 @@ export default async function SettingsPage() {
       </div>
 
       {/* Worker sign-up — company code + registration link */}
-      <div className="mt-6 max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="mb-1 font-semibold text-slate-900">Worker sign-up</h2>
-        <p className="mb-4 text-sm text-slate-500">
+      <div className="mt-6 max-w-lg rounded-2xl border border-[#e8e2d9] bg-white p-6 shadow-sm">
+        <h2 className="mb-1 font-semibold text-[#1c1917]">Worker sign-up</h2>
+        <p className="mb-4 text-sm text-[#78716c]">
           Support workers register themselves at the link below using this code.
           Each request lands in{" "}
           <Link href="/approvals" className="font-medium text-teal-700 hover:underline">
@@ -103,19 +103,19 @@ export default async function SettingsPage() {
           for you to accept or decline.
         </p>
 
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+        <div className="rounded-xl border border-[#e8e2d9] bg-[#faf6ef] p-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#a8a29e]">
             Company code
           </p>
           {tenant.joinCode ? (
             <div className="mt-1.5 flex items-center gap-3">
-              <span className="font-mono text-2xl font-bold tracking-widest text-slate-900">
+              <span className="font-mono text-2xl font-bold tracking-widest text-[#1c1917]">
                 {tenant.joinCode}
               </span>
               <CopyButton value={tenant.joinCode} label="Copy code" />
             </div>
           ) : (
-            <p className="mt-1.5 text-sm text-slate-500">
+            <p className="mt-1.5 text-sm text-[#78716c]">
               Not set up yet — generate a code to let workers sign up.
             </p>
           )}
@@ -123,11 +123,11 @@ export default async function SettingsPage() {
 
         {tenant.joinCode && (
           <div className="mt-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#a8a29e]">
               Registration link
             </p>
             <div className="mt-1.5 flex items-center gap-3">
-              <code className="min-w-0 flex-1 truncate rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-700">
+              <code className="min-w-0 flex-1 truncate rounded-lg bg-[#faf6ef] px-3 py-2 text-sm text-[#44403c]">
                 {registerUrl}
               </code>
               <CopyButton value={registerUrl} label="Copy link" />
@@ -144,20 +144,20 @@ export default async function SettingsPage() {
             </form>
             {tenant.joinCode && (
               <form action={clearJoinCode}>
-                <button className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">
+                <button className="rounded-lg border border-[#d6cec2] px-4 py-2.5 text-sm font-semibold text-[#57534e] transition hover:bg-[#faf6ef]">
                   Turn off sign-up
                 </button>
               </form>
             )}
           </div>
         ) : (
-          <p className="mt-4 text-xs text-slate-400">
+          <p className="mt-4 text-xs text-[#a8a29e]">
             Only an administrator can change the sign-up code.
           </p>
         )}
 
         {tenant.joinCode && (
-          <p className="mt-4 text-xs text-slate-400">
+          <p className="mt-4 text-xs text-[#a8a29e]">
             Regenerating makes the old code stop working — share the new one with
             your team.
           </p>
@@ -181,9 +181,9 @@ export default async function SettingsPage() {
 
       {/* How paid time is rounded — changes what workers are paid, so it
           lives on its own rather than buried in the attendance card. */}
-      <div className="mt-6 max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="mb-1 font-semibold text-slate-900">Paid time rounding</h2>
-        <p className="mb-4 text-sm text-slate-500">
+      <div className="mt-6 max-w-lg rounded-2xl border border-[#e8e2d9] bg-white p-6 shadow-sm">
+        <h2 className="mb-1 font-semibold text-[#1c1917]">Paid time rounding</h2>
+        <p className="mb-4 text-sm text-[#78716c]">
           Paying to the exact minute gives figures like 11.6170 hours, which
           have to be typed into Xero to four decimals. Rounding up to a block
           puts every figure on one decimal. It only ever rounds up, so nobody
@@ -199,7 +199,7 @@ export default async function SettingsPage() {
           <input type="hidden" name="ratingAmberAt" value={tenant.ratingAmberAt} />
           <input type="hidden" name="lateNoticePenalty" value={tenant.lateNoticePenalty} />
 
-          <label className="block text-xs font-medium text-slate-600">
+          <label className="block text-xs font-medium text-[#57534e]">
             Round each shift up to
             <select
               name="payRoundingMin"
@@ -212,12 +212,12 @@ export default async function SettingsPage() {
               <option value="30">30 minutes — 0.5 h blocks (12.0 h)</option>
             </select>
           </label>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#78716c]">
             On this fortnight, 6 minute blocks add about 1.6 hours across both
             branches.
           </p>
 
-          <label className="flex items-start gap-2 rounded-xl border border-slate-200 p-3 text-xs text-slate-600">
+          <label className="flex items-start gap-2 rounded-xl border border-[#e8e2d9] p-3 text-xs text-[#57534e]">
             <input
               type="checkbox"
               name="minEngagementOnDuties"
@@ -225,7 +225,7 @@ export default async function SettingsPage() {
               className="mt-0.5"
             />
             <span>
-              <span className="font-semibold text-slate-800">
+              <span className="font-semibold text-[#292524]">
                 Apply the 2 hour minimum engagement to meetings and training
               </span>
               <br />
@@ -246,16 +246,16 @@ export default async function SettingsPage() {
       </div>
 
       {/* Attendance thresholds — drive the worker reliability score */}
-      <div className="mt-6 max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="mb-1 font-semibold text-slate-900">
+      <div className="mt-6 max-w-lg rounded-2xl border border-[#e8e2d9] bg-white p-6 shadow-sm">
+        <h2 className="mb-1 font-semibold text-[#1c1917]">
           Attendance &amp; reliability
         </h2>
-        <p className="mb-4 text-sm text-slate-500">
+        <p className="mb-4 text-sm text-[#78716c]">
           How punctual a worker has to be before it counts against their score.
         </p>
         <form action={updateAttendanceSettings} className="space-y-4">
           <div className="grid grid-cols-3 gap-3">
-            <label className="text-xs font-medium text-slate-600">
+            <label className="text-xs font-medium text-[#57534e]">
               Late start grace (min)
               <input
                 name="lateGraceMin"
@@ -266,7 +266,7 @@ export default async function SettingsPage() {
                 className={field}
               />
             </label>
-            <label className="text-xs font-medium text-slate-600">
+            <label className="text-xs font-medium text-[#57534e]">
               Early finish grace (min)
               <input
                 name="earlyFinishGraceMin"
@@ -277,7 +277,7 @@ export default async function SettingsPage() {
                 className={field}
               />
             </label>
-            <label className="text-xs font-medium text-slate-600">
+            <label className="text-xs font-medium text-[#57534e]">
               Late finish grace (min)
               <input
                 name="lateFinishGraceMin"
@@ -289,14 +289,14 @@ export default async function SettingsPage() {
               />
             </label>
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#a8a29e]">
             Clocking in within the late-start grace still counts as on time.
             Clocking out more than the early-finish grace before the rostered
             end counts against the worker.
           </p>
 
           <div className="grid grid-cols-3 gap-3">
-            <label className="text-xs font-medium text-slate-600">
+            <label className="text-xs font-medium text-[#57534e]">
               Green at or above (%)
               <input
                 name="ratingGreenAt"
@@ -307,7 +307,7 @@ export default async function SettingsPage() {
                 className={field}
               />
             </label>
-            <label className="text-xs font-medium text-slate-600">
+            <label className="text-xs font-medium text-[#57534e]">
               Amber at or above (%)
               <input
                 name="ratingAmberAt"
@@ -318,7 +318,7 @@ export default async function SettingsPage() {
                 className={field}
               />
             </label>
-            <label className="text-xs font-medium text-slate-600">
+            <label className="text-xs font-medium text-[#57534e]">
               “Running late” penalty
               <input
                 name="lateNoticePenalty"
@@ -330,7 +330,7 @@ export default async function SettingsPage() {
               />
             </label>
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#a8a29e]">
             Below the amber threshold shows red. Each “running late” report
             deducts the penalty from the worker&apos;s score.
           </p>
@@ -342,14 +342,14 @@ export default async function SettingsPage() {
       </div>
 
       {/* Leave & time off */}
-      <div className="mt-6 max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="mb-1 font-semibold text-slate-900">Leave &amp; Time Off</h2>
-        <p className="mb-4 text-sm text-slate-500">
+      <div className="mt-6 max-w-lg rounded-2xl border border-[#e8e2d9] bg-white p-6 shadow-sm">
+        <h2 className="mb-1 font-semibold text-[#1c1917]">Leave &amp; Time Off</h2>
+        <p className="mb-4 text-sm text-[#78716c]">
           Yearly allowances used to work out each worker&apos;s balance.
         </p>
         <form action={updateLeaveSettings} className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
-            <label className="block text-sm font-medium text-slate-700">
+            <label className="block text-sm font-medium text-[#44403c]">
               Annual leave (days/year)
               <input
                 type="number"
@@ -357,10 +357,10 @@ export default async function SettingsPage() {
                 min={0}
                 max={365}
                 defaultValue={tenant.annualLeaveDays}
-                className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
+                className="mt-1 w-full rounded-lg border border-[#e8e2d9] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
               />
             </label>
-            <label className="block text-sm font-medium text-slate-700">
+            <label className="block text-sm font-medium text-[#44403c]">
               Sick leave (days/year)
               <input
                 type="number"
@@ -368,20 +368,20 @@ export default async function SettingsPage() {
                 min={0}
                 max={365}
                 defaultValue={tenant.sickLeaveDays}
-                className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
+                className="mt-1 w-full rounded-lg border border-[#e8e2d9] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
               />
             </label>
           </div>
-          <label className="flex items-center gap-3 rounded-xl bg-slate-50 px-4 py-3">
+          <label className="flex items-center gap-3 rounded-xl bg-[#faf6ef] px-4 py-3">
             <input
               type="checkbox"
               name="showLeaveBalance"
               defaultChecked={tenant.showLeaveBalance}
               className="h-4 w-4 rounded accent-[var(--brand)]"
             />
-            <span className="text-sm font-medium text-slate-700">
+            <span className="text-sm font-medium text-[#44403c]">
               Show leave balance on workers&apos; profiles
-              <span className="block text-xs font-normal text-slate-400">
+              <span className="block text-xs font-normal text-[#a8a29e]">
                 Workers see days taken vs their allowance.
               </span>
             </span>
@@ -395,16 +395,16 @@ export default async function SettingsPage() {
       {/* Public holidays — drive the public-holiday pay rate */}
       <Link
         href="/settings/holidays"
-        className="mt-6 flex max-w-lg items-center justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-[var(--brand)]"
+        className="mt-6 flex max-w-lg items-center justify-between rounded-2xl border border-[#e8e2d9] bg-white p-6 shadow-sm transition hover:border-[var(--brand)]"
       >
         <div>
-          <h2 className="font-semibold text-slate-900">Public Holidays</h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <h2 className="font-semibold text-[#1c1917]">Public Holidays</h2>
+          <p className="mt-1 text-sm text-[#78716c]">
             Manage the holiday calendar per state, or import it from a URL.
             Shifts on these dates are paid at the public-holiday rate.
           </p>
         </div>
-        <span className="material-symbols-rounded text-[22px] text-slate-400">
+        <span className="material-symbols-rounded text-[22px] text-[#a8a29e]">
           arrow_forward
         </span>
       </Link>
@@ -414,26 +414,26 @@ export default async function SettingsPage() {
       {session.role === "SUPER_ADMIN" && (
         <Link
           href="/settings/api"
-          className="mt-6 flex max-w-lg items-center justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-[var(--brand)]"
+          className="mt-6 flex max-w-lg items-center justify-between rounded-2xl border border-[#e8e2d9] bg-white p-6 shadow-sm transition hover:border-[var(--brand)]"
         >
           <div>
-            <h2 className="font-semibold text-slate-900">Data export (API)</h2>
-            <p className="mt-1 text-sm text-slate-500">
+            <h2 className="font-semibold text-[#1c1917]">Data export (API)</h2>
+            <p className="mt-1 text-sm text-[#78716c]">
               Issue the read-only key another system uses to pull shifts, notes,
               timesheets and payroll out of here, and see what it has taken.
             </p>
           </div>
-          <span className="material-symbols-rounded text-[22px] text-slate-400">
+          <span className="material-symbols-rounded text-[22px] text-[#a8a29e]">
             arrow_forward
           </span>
         </Link>
       )}
 
-      <div className="mt-6 max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="mb-2 font-semibold text-slate-900">Plan</h2>
-        <p className="text-sm text-slate-500">
+      <div className="mt-6 max-w-lg rounded-2xl border border-[#e8e2d9] bg-white p-6 shadow-sm">
+        <h2 className="mb-2 font-semibold text-[#1c1917]">Plan</h2>
+        <p className="text-sm text-[#78716c]">
           You&apos;re on the{" "}
-          <span className="font-medium text-slate-700">PCG Shift Care</span>{" "}
+          <span className="font-medium text-[#44403c]">PCG Shift Care</span>{" "}
           foundation — rostering, clock-in, timesheets and participant
           management. NDIS invoicing &amp; claiming arrives in the next phase.
         </p>

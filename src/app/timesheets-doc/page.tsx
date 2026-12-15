@@ -150,7 +150,7 @@ export default async function TimesheetNotesDoc({
   const totalHours = shifts.reduce((sum, s) => sum + netHoursOf(s), 0);
 
   return (
-    <div className="mx-auto max-w-[900px] bg-white px-10 py-8 text-slate-900">
+    <div className="mx-auto max-w-[900px] bg-white px-10 py-8 text-[#1c1917]">
       <PrintButton
         backHref="/timesheets"
         downloadHref={`/timesheets-doc/pdf${downloadQs}`}
@@ -170,13 +170,13 @@ export default async function TimesheetNotesDoc({
           </div>
           <div>
             <div className="text-lg font-bold leading-tight">{tenant.name}</div>
-            <div className="text-xs text-slate-500">Shift Notes Record</div>
+            <div className="text-xs text-[#78716c]">Shift Notes Record</div>
           </div>
         </div>
-        <div className="text-right text-xs text-slate-500">
+        <div className="text-right text-xs text-[#78716c]">
           <div>Generated {generated}</div>
           <div>By {session.name}</div>
-          <div className="mt-1 font-semibold text-slate-700">
+          <div className="mt-1 font-semibold text-[#44403c]">
             Contains participant care information
           </div>
         </div>
@@ -184,7 +184,7 @@ export default async function TimesheetNotesDoc({
 
       <div className="mb-5">
         <h1 className="text-2xl font-bold tracking-tight">{rangeText}</h1>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-[#57534e]">
           {clientRow
             ? `${clientRow.firstName} ${clientRow.lastName}${clientRow.ndisNumber ? ` · ${clientRow.ndisNumber}` : ""}`
             : "All participants"}{" "}
@@ -203,7 +203,7 @@ export default async function TimesheetNotesDoc({
       </div>
 
       {shifts.length === 0 ? (
-        <p className="rounded border border-slate-200 p-8 text-center text-sm text-slate-500">
+        <p className="rounded border border-[#e8e2d9] p-8 text-center text-sm text-[#78716c]">
           No completed shifts match these filters.
         </p>
       ) : (
@@ -216,7 +216,7 @@ export default async function TimesheetNotesDoc({
             return (
               <article
                 key={s.id}
-                className="break-inside-avoid border-b border-slate-200 py-3"
+                className="break-inside-avoid border-b border-[#e8e2d9] py-3"
               >
                 <div className="text-sm font-bold">
                   {fmtInTz(s.start, tz, {
@@ -229,7 +229,7 @@ export default async function TimesheetNotesDoc({
                   {t(s.start)} – {t(s.end)}
                 </div>
 
-                <div className="text-xs text-slate-600">
+                <div className="text-xs text-[#57534e]">
                   {s.client.firstName} {s.client.lastName} ·{" "}
                   {s.staff
                     ? `${s.staff.firstName} ${s.staff.lastName}`
@@ -242,14 +242,14 @@ export default async function TimesheetNotesDoc({
                     {s.progressNote}
                   </p>
                 ) : (
-                  <p className="mt-1.5 text-sm italic text-slate-500">
+                  <p className="mt-1.5 text-sm italic text-[#78716c]">
                     No notes recorded.
                   </p>
                 )}
 
                 {s.handoverNote?.trim() && (
-                  <div className="mt-2 border-t border-slate-100 pt-1.5">
-                    <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                  <div className="mt-2 border-t border-[#f1ece3] pt-1.5">
+                    <div className="text-[11px] font-semibold uppercase tracking-wide text-[#78716c]">
                       Handover to next worker
                       {s.handoverAckAt ? " — acknowledged" : " — not yet read"}
                     </div>
@@ -260,15 +260,15 @@ export default async function TimesheetNotesDoc({
                 )}
 
                 {s.tasks.length > 0 && (
-                  <div className="mt-2 border-t border-slate-100 pt-1.5">
-                    <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                  <div className="mt-2 border-t border-[#f1ece3] pt-1.5">
+                    <div className="text-[11px] font-semibold uppercase tracking-wide text-[#78716c]">
                       Tasks — {s.tasks.filter((t) => t.completedAt).length} of{" "}
                       {s.tasks.length} completed
                     </div>
                     <ul className="mt-1 space-y-0.5">
                       {s.tasks.map((t) => (
                         <li key={t.id} className="text-xs">
-                          <span className={t.completedAt ? "" : "text-slate-500"}>
+                          <span className={t.completedAt ? "" : "text-[#78716c]"}>
                             {t.completedAt ? "\u2713" : "\u2717"} {t.title}
                             {t.dueTime ? ` (due ${t.dueTime})` : ""}
                             {t.completedAt ? "" : " — not completed"}
@@ -284,7 +284,7 @@ export default async function TimesheetNotesDoc({
         </div>
       )}
 
-      <footer className="mt-8 border-t border-slate-200 pt-3 text-[11px] text-slate-500">
+      <footer className="mt-8 border-t border-[#e8e2d9] pt-3 text-[11px] text-[#78716c]">
         {tenant.name} · Shift Notes · {rangeText} · Generated {generated} ·
         Page notes are the support worker&apos;s own record of the visit.
       </footer>

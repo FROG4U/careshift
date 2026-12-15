@@ -72,7 +72,7 @@ export default async function ClientProfilePage({
   const used = budget.usedPct;
   const barColour =
     used == null
-      ? "bg-slate-300"
+      ? "bg-[#d6cec2]"
       : used >= 90
         ? "bg-red-500"
         : used >= 75
@@ -138,7 +138,7 @@ export default async function ClientProfilePage({
               {client.ndisNumber && <span>{client.ndisNumber}</span>}
               {client.branch?.name && <span>· {client.branch.name}</span>}
               {!client.active && (
-                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-500">
+                <span className="rounded-full bg-[#f1ece3] px-2 py-0.5 text-xs font-semibold text-[#78716c]">
                   Archived
                 </span>
               )}

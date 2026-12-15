@@ -87,9 +87,9 @@ export function ShiftTaskFields() {
   };
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-      <div className="text-sm font-medium text-slate-700">Tasks</div>
-      <p className="mt-0.5 text-xs text-slate-500">
+    <div className="rounded-lg border border-[#e8e2d9] bg-[#faf6ef] p-3">
+      <div className="text-sm font-medium text-[#44403c]">Tasks</div>
+      <p className="mt-0.5 text-xs text-[#78716c]">
         What the worker needs to tick off. Repeating ones are saved to the
         participant and appear on their future shifts too.
       </p>
@@ -102,21 +102,21 @@ export function ShiftTaskFields() {
               key={`${t.title}-${i}`}
               className="flex items-start gap-2 rounded-md bg-white px-2.5 py-2 text-sm"
             >
-              <span className="material-symbols-rounded mt-0.5 text-[16px] text-slate-400">
+              <span className="material-symbols-rounded mt-0.5 text-[16px] text-[#a8a29e]">
                 check_box_outline_blank
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-medium text-slate-800">
+                <span className="block truncate font-medium text-[#292524]">
                   {t.title}
                 </span>
-                <span className="block text-[11px] text-slate-500">
+                <span className="block text-[11px] text-[#78716c]">
                   {summary(t)}
                 </span>
               </span>
               <button
                 type="button"
                 onClick={() => setTasks((p) => p.filter((_, j) => j !== i))}
-                className="shrink-0 text-xs font-semibold text-slate-400 hover:text-red-600"
+                className="shrink-0 text-xs font-semibold text-[#a8a29e] hover:text-red-600"
               >
                 Remove
               </button>
@@ -129,7 +129,7 @@ export function ShiftTaskFields() {
       <input type="hidden" name="tasksJson" value={JSON.stringify(tasks)} />
 
       {/* Builder */}
-      <div className="mt-2 space-y-2 rounded-md border border-slate-200 bg-white p-2.5">
+      <div className="mt-2 space-y-2 rounded-md border border-[#e8e2d9] bg-white p-2.5">
         <input
           value={draft.title}
           onChange={(e) => update({ title: e.target.value })}
@@ -141,7 +141,7 @@ export function ShiftTaskFields() {
             }
           }}
           placeholder="e.g. Change bed linen"
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
+          className="w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
         />
 
         <div className="flex flex-wrap items-center gap-2">
@@ -150,20 +150,20 @@ export function ShiftTaskFields() {
             onChange={(e) =>
               update({ recurrence: e.target.value as DraftTask["recurrence"] })
             }
-            className="rounded-lg border border-slate-300 px-2 py-1.5 text-xs outline-none focus:border-[var(--brand)]"
+            className="rounded-lg border border-[#d6cec2] px-2 py-1.5 text-xs outline-none focus:border-[var(--brand)]"
           >
             <option value="ONCE">This shift only</option>
             <option value="EVERY">Every shift</option>
             <option value="DAYS">Certain days</option>
           </select>
 
-          <label className="flex items-center gap-1.5 text-xs text-slate-600">
+          <label className="flex items-center gap-1.5 text-xs text-[#57534e]">
             Due
             <input
               type="time"
               value={draft.dueTime}
               onChange={(e) => update({ dueTime: e.target.value })}
-              className="rounded-lg border border-slate-300 px-2 py-1.5 text-xs outline-none focus:border-[var(--brand)]"
+              className="rounded-lg border border-[#d6cec2] px-2 py-1.5 text-xs outline-none focus:border-[var(--brand)]"
             />
           </label>
         </div>
@@ -178,7 +178,7 @@ export function ShiftTaskFields() {
                 className={`h-7 w-7 rounded-md border text-xs font-bold transition ${
                   draft.days.includes(d.value)
                     ? "border-[var(--brand)] bg-[var(--brand)] text-white"
-                    : "border-slate-300 bg-white text-slate-500"
+                    : "border-[#d6cec2] bg-white text-[#78716c]"
                 }`}
               >
                 {d.label}
@@ -188,7 +188,7 @@ export function ShiftTaskFields() {
         )}
 
         <div className="flex flex-wrap items-center gap-2">
-          <label className="flex items-center gap-1.5 text-xs font-medium text-slate-700">
+          <label className="flex items-center gap-1.5 text-xs font-medium text-[#44403c]">
             <input
               type="checkbox"
               checked={draft.reminder}
@@ -197,7 +197,7 @@ export function ShiftTaskFields() {
             Remind the worker
           </label>
           {draft.reminder && draft.dueTime && (
-            <span className="flex items-center gap-1 text-xs text-slate-600">
+            <span className="flex items-center gap-1 text-xs text-[#57534e]">
               <input
                 type="number"
                 min="0"
@@ -206,13 +206,13 @@ export function ShiftTaskFields() {
                 onChange={(e) =>
                   update({ reminderMinutesBefore: Number(e.target.value) || 0 })
                 }
-                className="w-16 rounded-lg border border-slate-300 px-2 py-1 text-xs"
+                className="w-16 rounded-lg border border-[#d6cec2] px-2 py-1 text-xs"
               />
               min before
             </span>
           )}
           {draft.reminder && !draft.dueTime && (
-            <span className="text-xs text-slate-500">at the start of the shift</span>
+            <span className="text-xs text-[#78716c]">at the start of the shift</span>
           )}
 
           <button

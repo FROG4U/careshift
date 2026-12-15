@@ -31,8 +31,8 @@ export default async function AdminGuidePage() {
         </p>
       </header>
 
-      <div className="mb-5 rounded-2xl border border-sky-200 bg-sky-50 p-4 text-sm text-slate-700">
-        <p className="font-semibold text-slate-900">Why this page exists</p>
+      <div className="mb-5 rounded-2xl border border-sky-200 bg-sky-50 p-4 text-sm text-[#44403c]">
+        <p className="font-semibold text-[#1c1917]">Why this page exists</p>
         <p className="mt-1">
           The numbers below come from your own Settings - the clock-in radius,
           the lateness grace periods, the rating thresholds. Change them in
@@ -40,7 +40,7 @@ export default async function AdminGuidePage() {
           workers, so nobody is working from stale instructions.
         </p>
         {radii.length > 1 && (
-          <p className="mt-2 text-slate-600">
+          <p className="mt-2 text-[#57534e]">
             Your participants currently use different clock-in radii, so the
             guide quotes the {DEFAULT_GEOFENCE_FT} ft default. Workers see the
             radius that applies to their own participants.

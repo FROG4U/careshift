@@ -258,7 +258,7 @@ export function ClockScreen() {
   const today = shifts.filter((s) => s.status !== "COMPLETED").slice(0, 6);
 
   return (
-    <div className="min-h-full bg-[#f6f7f9] pb-10">
+    <div className="min-h-full bg-[#faf8f5] pb-10">
       <header
         className="bg-[#003146] px-5 pb-5 text-white"
         style={{ paddingTop: "calc(env(safe-area-inset-top, 0px) + 18px)" }}
@@ -286,11 +286,11 @@ export function ClockScreen() {
                 online ? "bg-emerald-500" : "bg-amber-500"
               }`}
             />
-            <span className="font-semibold text-slate-800">
+            <span className="font-semibold text-[#292524]">
               {online ? "You have signal" : "No signal - scanning still works"}
             </span>
           </div>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-[#78716c]">
             {shifts.length > 0
               ? `Your shifts were saved to this phone ${fmtAgo(fetchedAt) ?? "earlier"}.`
               : "Open this screen once while you have signal, so your shifts are saved to this phone."}
@@ -300,8 +300,8 @@ export function ClockScreen() {
         {/* ── Scanned with the phone's own camera ── */}
         {fromLink && (
           <div className="mb-4 rounded-2xl border border-[#003146]/20 bg-white p-4 shadow-sm">
-            <p className="font-bold text-slate-800">Card scanned</p>
-            <p className="mt-0.5 text-sm text-slate-600">
+            <p className="font-bold text-[#292524]">Card scanned</p>
+            <p className="mt-0.5 text-sm text-[#57534e]">
               Tap below to {running ? "finish" : "start"} the shift. Next time
               you can tap Scan card here instead - it is quicker.
             </p>
@@ -411,7 +411,7 @@ export function ClockScreen() {
                 key={s.id}
                 className={`rounded-xl px-3 py-2 text-xs ${
                   s.state === "DONE"
-                    ? "bg-white text-slate-600"
+                    ? "bg-white text-[#57534e]"
                     : "bg-rose-50 text-rose-800"
                 }`}
               >
@@ -430,7 +430,7 @@ export function ClockScreen() {
         {/* ── The roster this phone is holding ── */}
         {today.length > 0 && (
           <section className="mt-7">
-            <h2 className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+            <h2 className="mb-2 text-xs font-bold uppercase tracking-wide text-[#78716c]">
               Saved on this phone
             </h2>
             <ul className="space-y-2">
@@ -440,7 +440,7 @@ export function ClockScreen() {
                   className="rounded-2xl bg-white p-3 text-sm shadow-sm"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold text-slate-800">
+                    <span className="font-semibold text-[#292524]">
                       {s.clientName}
                     </span>
                     {s.status === "IN_PROGRESS" ? (
@@ -448,14 +448,14 @@ export function ClockScreen() {
                         running
                       </span>
                     ) : s.codeHash ? null : (
-                      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-500">
+                      <span className="rounded-full bg-[#f1ece3] px-2 py-0.5 text-[11px] font-bold text-[#78716c]">
                         no card
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-slate-500">{s.whenLabel}</p>
+                  <p className="text-xs text-[#78716c]">{s.whenLabel}</p>
                   {s.address && (
-                    <p className="text-xs text-slate-400">{s.address}</p>
+                    <p className="text-xs text-[#a8a29e]">{s.address}</p>
                   )}
                 </li>
               ))}
@@ -463,7 +463,7 @@ export function ClockScreen() {
           </section>
         )}
 
-        <p className="mt-7 text-center text-xs text-slate-400">
+        <p className="mt-7 text-center text-xs text-[#a8a29e]">
           Every scan records the time and, where your phone can get one, your
           location. That is what proves you were there.
         </p>
@@ -477,13 +477,13 @@ export function ClockScreen() {
       {noGps && (
         <div className="fixed inset-0 z-[150] flex items-end justify-center bg-black/50 p-4 sm:items-center">
           <div className="w-full max-w-md rounded-3xl bg-white p-5 shadow-xl">
-            <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
+            <h2 className="flex items-center gap-2 text-lg font-bold text-[#1c1917]">
               <span className="material-symbols-rounded text-[22px] text-amber-600">
                 location_off
               </span>
               Your phone didn&apos;t give a location
             </h2>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-[#57534e]">
               The scan still counts. We just need a line about why, so the
               office can see it was you and not a problem with the card.
             </p>
@@ -496,8 +496,8 @@ export function ClockScreen() {
                   onClick={() => setGpsReason(r)}
                   className={`w-full rounded-xl border px-3.5 py-3 text-left text-sm font-medium ${
                     gpsReason === r
-                      ? "border-[#003146] bg-[#003146]/5 text-slate-900"
-                      : "border-slate-200 text-slate-700"
+                      ? "border-[#003146] bg-[#003146]/5 text-[#1c1917]"
+                      : "border-[#e8e2d9] text-[#44403c]"
                   }`}
                 >
                   {r}
@@ -511,7 +511,7 @@ export function ClockScreen() {
               rows={2}
               maxLength={300}
               placeholder="Anything else worth saying (optional)"
-              className="mt-3 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#003146]"
+              className="mt-3 w-full rounded-xl border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-[#003146]"
             />
 
             <div className="mt-4 flex gap-2">
@@ -522,7 +522,7 @@ export function ClockScreen() {
                   setGpsReason("");
                   setGpsNote("");
                 }}
-                className="flex-1 rounded-xl border border-slate-300 py-3 text-sm font-semibold text-slate-600"
+                className="flex-1 rounded-xl border border-[#d6cec2] py-3 text-sm font-semibold text-[#57534e]"
               >
                 Cancel
               </button>

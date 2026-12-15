@@ -55,35 +55,35 @@ export default function LoginPage() {
             >
               Pristine Care Group
             </h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-[#78716c]">
               Shift &amp; schedule platform for support workers
             </p>
           </div>
 
-          <h2 className="mb-5 text-lg font-bold text-slate-900">
+          <h2 className="mb-5 text-lg font-bold text-[#1c1917]">
             Sign in to your account
           </h2>
 
           <form action={action} className="flex flex-col gap-4">
-            <label className="flex flex-col gap-1.5 text-sm font-medium text-slate-700">
+            <label className="flex flex-col gap-1.5 text-sm font-medium text-[#44403c]">
               Email address
               <input
                 name="email"
                 type="email"
                 required
                 autoComplete="email"
-                className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none transition focus:border-[#003146] focus:bg-white focus:ring-2 focus:ring-[#003146]/15"
+                className="rounded-xl border border-[#e8e2d9] bg-[#faf6ef] px-3.5 py-2.5 text-sm outline-none transition focus:border-[#003146] focus:bg-white focus:ring-2 focus:ring-[#003146]/15"
               />
             </label>
 
-            <label className="flex flex-col gap-1.5 text-sm font-medium text-slate-700">
+            <label className="flex flex-col gap-1.5 text-sm font-medium text-[#44403c]">
               Password
               <input
                 name="password"
                 type="password"
                 required
                 autoComplete="current-password"
-                className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none transition focus:border-[#003146] focus:bg-white focus:ring-2 focus:ring-[#003146]/15"
+                className="rounded-xl border border-[#e8e2d9] bg-[#faf6ef] px-3.5 py-2.5 text-sm outline-none transition focus:border-[#003146] focus:bg-white focus:ring-2 focus:ring-[#003146]/15"
               />
             </label>
 
@@ -106,13 +106,13 @@ export default function LoginPage() {
           <p className="mt-4 text-sm">
             <a
               href="/forgot-password"
-              className="font-semibold text-slate-500 hover:underline"
+              className="font-semibold text-[#78716c] hover:underline"
             >
               Forgot your password?
             </a>
           </p>
 
-          <p className="mt-3 text-sm text-slate-500">
+          <p className="mt-3 text-sm text-[#78716c]">
             New support worker?{" "}
             <a
               href="/register"
@@ -123,7 +123,7 @@ export default function LoginPage() {
             </a>
           </p>
 
-          <p className="mt-10 text-xs text-slate-400">
+          <p className="mt-10 text-xs text-[#a8a29e]">
             &copy; {new Date().getFullYear()} Pristine Care Group. All rights
             reserved.
           </p>

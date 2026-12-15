@@ -53,15 +53,15 @@ export function HandoverGuard({ handover }: { handover: PendingHandover }) {
           <span className="material-symbols-rounded text-[36px]">swap_horiz</span>
         </div>
 
-        <h2 className="text-center text-lg font-bold text-slate-900">
+        <h2 className="text-center text-lg font-bold text-[#1c1917]">
           Handover from the last shift
         </h2>
-        <p className="mt-1 text-center text-sm text-slate-500">
+        <p className="mt-1 text-center text-sm text-[#78716c]">
           {handover.fromWorker} · {handover.clientName} ·{" "}
           {whenLabel(handover.writtenAt)}
         </p>
 
-        <div className="mt-4 max-h-64 overflow-y-auto whitespace-pre-wrap rounded-2xl bg-slate-50 p-4 text-sm text-slate-800">
+        <div className="mt-4 max-h-64 overflow-y-auto whitespace-pre-wrap rounded-2xl bg-[#faf6ef] p-4 text-sm text-[#292524]">
           {handover.body}
         </div>
 
@@ -77,7 +77,7 @@ export function HandoverGuard({ handover }: { handover: PendingHandover }) {
         >
           {pending ? "Saving…" : "I've read this"}
         </button>
-        <p className="mt-3 text-center text-xs text-slate-400">
+        <p className="mt-3 text-center text-xs text-[#a8a29e]">
           Your name and the time are recorded on the shift.
         </p>
       </div>

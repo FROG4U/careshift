@@ -3,10 +3,10 @@
  *  map tile provider (a real map can be layered on later). */
 export function GeofenceMap({ label }: { label?: string }) {
   return (
-    <div className="relative h-48 w-full overflow-hidden rounded-2xl bg-gradient-to-br from-sky-50 via-slate-50 to-emerald-50">
+    <div className="relative h-48 w-full overflow-hidden rounded-2xl bg-gradient-to-br from-sky-50 via-[#faf6ef] to-emerald-50">
       {/* faux streets */}
       <svg
-        className="absolute inset-0 h-full w-full text-slate-200"
+        className="absolute inset-0 h-full w-full text-[#e8e2d9]"
         preserveAspectRatio="none"
       >
         <g stroke="currentColor" strokeWidth="6" fill="none">
@@ -34,7 +34,7 @@ export function GeofenceMap({ label }: { label?: string }) {
       </div>
 
       {label && (
-        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-slate-600 shadow-sm backdrop-blur">
+        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-[#57534e] shadow-sm backdrop-blur">
           {label}
         </div>
       )}

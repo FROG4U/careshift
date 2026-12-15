@@ -17,8 +17,8 @@ type Option = { id: string; name: string };
 type Shot = { file: File; preview: string; caption: string };
 
 const field =
-  "w-full rounded-xl border border-slate-300 px-3.5 py-3 text-base outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/15";
-const label = "mb-1.5 block text-sm font-semibold text-slate-700";
+  "w-full rounded-xl border border-[#d6cec2] px-3.5 py-3 text-base outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/15";
+const label = "mb-1.5 block text-sm font-semibold text-[#44403c]";
 
 /** Shrink phone photos before upload — a raw camera shot is 3–5MB. */
 async function compress(file: File): Promise<Blob> {
@@ -124,7 +124,7 @@ export function IncidentForm({
 
   return (
     <form action={formAction} className="space-y-5">
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
         <label className={label}>What kind of incident was it? *</label>
         <select
           name="type"
@@ -165,7 +165,7 @@ export function IncidentForm({
         )}
       </div>
 
-      <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="space-y-4 rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
         <div>
           <label className={label}>When did it happen? *</label>
           <input
@@ -226,7 +226,7 @@ export function IncidentForm({
         </div>
       </div>
 
-      <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="space-y-4 rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
         <div>
           <label className={label}>What happened? *</label>
           <textarea
@@ -258,13 +258,13 @@ export function IncidentForm({
           />
         </div>
 
-        <label className="flex items-center gap-3 text-sm font-medium text-slate-700">
+        <label className="flex items-center gap-3 text-sm font-medium text-[#44403c]">
           <input
             type="checkbox"
             name="medicalTreatment"
             checked={medical}
             onChange={(e) => setMedical(e.target.checked)}
-            className="h-5 w-5 rounded border-slate-300"
+            className="h-5 w-5 rounded border-[#d6cec2]"
           />
           Medical treatment was needed
         </label>
@@ -287,14 +287,14 @@ export function IncidentForm({
         </div>
       </div>
 
-      <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-        <label className="flex items-center gap-3 text-sm font-medium text-slate-700">
+      <div className="space-y-4 rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
+        <label className="flex items-center gap-3 text-sm font-medium text-[#44403c]">
           <input
             type="checkbox"
             name="policeNotified"
             checked={police}
             onChange={(e) => setPolice(e.target.checked)}
-            className="h-5 w-5 rounded border-slate-300"
+            className="h-5 w-5 rounded border-[#d6cec2]"
           />
           Police were called
         </label>
@@ -306,20 +306,20 @@ export function IncidentForm({
           />
         )}
 
-        <label className="flex items-center gap-3 text-sm font-medium text-slate-700">
+        <label className="flex items-center gap-3 text-sm font-medium text-[#44403c]">
           <input
             type="checkbox"
             name="familyNotified"
-            className="h-5 w-5 rounded border-slate-300"
+            className="h-5 w-5 rounded border-[#d6cec2]"
           />
           Family / guardian has been told
         </label>
       </div>
 
       {/* Photos */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
         <label className={label}>Photos</label>
-        <p className="mb-3 text-xs text-slate-500">
+        <p className="mb-3 text-xs text-[#78716c]">
           Add photos if they help show what happened (up to 6), then say what
           each one shows. Only take photos where it&apos;s appropriate and the
           participant has consented.
@@ -329,7 +329,7 @@ export function IncidentForm({
             a worker in a hurry reads buttons, not sheets - and "capture"
             opens the camera straight away. */}
         <div className="grid grid-cols-2 gap-2">
-          <label className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-slate-300 px-3 py-5 text-sm font-semibold text-slate-600">
+          <label className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-[#d6cec2] px-3 py-5 text-sm font-semibold text-[#57534e]">
             <span className="material-symbols-rounded text-[26px] text-[var(--brand)]">
               photo_camera
             </span>
@@ -342,7 +342,7 @@ export function IncidentForm({
               onChange={(e) => addPhotos(e.target.files)}
             />
           </label>
-          <label className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-slate-300 px-3 py-5 text-sm font-semibold text-slate-600">
+          <label className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-[#d6cec2] px-3 py-5 text-sm font-semibold text-[#57534e]">
             <span className="material-symbols-rounded text-[26px] text-[var(--brand)]">
               attach_file
             </span>
@@ -362,7 +362,7 @@ export function IncidentForm({
             {photos.map((shot, i) => (
               <li
                 key={shot.preview}
-                className="rounded-xl border border-slate-200 bg-slate-50 p-3"
+                className="rounded-xl border border-[#e8e2d9] bg-[#faf6ef] p-3"
               >
                 <div className="flex gap-3">
                   {/* eslint-disable-next-line @next/next/no-img-element -- a
@@ -374,7 +374,7 @@ export function IncidentForm({
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
-                      <span className="text-xs font-semibold text-slate-500">
+                      <span className="text-xs font-semibold text-[#78716c]">
                         Photo {i + 1}
                       </span>
                       <button
@@ -391,7 +391,7 @@ export function IncidentForm({
                       rows={2}
                       maxLength={300}
                       placeholder="What does this photo show? (optional)"
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm outline-none focus:border-[var(--brand)]"
+                      className="mt-1 w-full rounded-lg border border-[#d6cec2] px-2.5 py-2 text-sm outline-none focus:border-[var(--brand)]"
                     />
                   </div>
                 </div>
@@ -414,7 +414,7 @@ export function IncidentForm({
         {submitting ? "Sending…" : "Submit incident report"}
       </button>
 
-      <p className="pb-2 text-center text-xs text-slate-400">
+      <p className="pb-2 text-center text-xs text-[#a8a29e]">
         Once submitted this report can&apos;t be edited — the office will follow
         up with you if anything needs adding.
       </p>

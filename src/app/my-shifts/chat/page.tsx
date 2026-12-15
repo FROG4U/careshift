@@ -105,21 +105,21 @@ export default async function WorkerChatPage() {
   return (
     <div className="p-4">
       <div className="mb-3 flex items-center justify-between">
-        <h1 className="text-lg font-bold text-slate-900">Chat</h1>
+        <h1 className="text-lg font-bold text-[#1c1917]">Chat</h1>
         <NewChatButton contacts={contacts} />
       </div>
 
       {convos.length === 0 ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-400">
+        <div className="rounded-2xl border border-[#e8e2d9] bg-white p-8 text-center text-sm text-[#a8a29e]">
           No conversations yet. Tap the pencil to message someone in your team.
         </div>
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-[#e8e2d9] bg-white shadow-sm">
           {convos.map((c) => (
             <Link
               key={c.id}
               href={`/my-shifts/chat/${c.id}`}
-              className="flex items-center gap-3 border-b border-slate-100 px-4 py-3 transition last:border-0 hover:bg-slate-50"
+              className="flex items-center gap-3 border-b border-[#f1ece3] px-4 py-3 transition last:border-0 hover:bg-[#faf6ef]"
             >
               <span className="relative shrink-0">
                 <span
@@ -141,16 +141,16 @@ export default async function WorkerChatPage() {
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="truncate font-semibold text-slate-900">
+                  <span className="truncate font-semibold text-[#1c1917]">
                     {c.title}
                   </span>
-                  <span className="shrink-0 text-xs text-slate-400">
+                  <span className="shrink-0 text-xs text-[#a8a29e]">
                     {ago(c.lastAt)}
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`truncate text-sm ${c.unread > 0 ? "font-semibold text-slate-700" : "text-slate-400"}`}
+                    className={`truncate text-sm ${c.unread > 0 ? "font-semibold text-[#44403c]" : "text-[#a8a29e]"}`}
                   >
                     {c.lastBody}
                   </span>
@@ -169,7 +169,7 @@ export default async function WorkerChatPage() {
         </div>
       )}
 
-      <p className="mt-4 text-center text-xs text-slate-400">
+      <p className="mt-4 text-center text-xs text-[#a8a29e]">
         Tap a conversation to open it.
       </p>
     </div>

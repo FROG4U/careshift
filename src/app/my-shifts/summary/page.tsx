@@ -101,7 +101,7 @@ export default async function SummaryPage({
   return (
     <div className="space-y-4 p-4">
         {/* Period toggle */}
-        <div className="flex gap-1 rounded-xl bg-slate-200/70 p-1">
+        <div className="flex gap-1 rounded-xl bg-[#e8e2d9]/70 p-1">
           {periods.map((p) => (
             <Link
               key={p.key}
@@ -109,7 +109,7 @@ export default async function SummaryPage({
               className={`flex-1 rounded-lg py-2 text-center text-sm font-semibold transition ${
                 period === p.key
                   ? "bg-white text-[var(--brand)] shadow-sm"
-                  : "text-slate-500"
+                  : "text-[#78716c]"
               }`}
             >
               {p.label}
@@ -119,49 +119,49 @@ export default async function SummaryPage({
 
         {/* Totals */}
         <div className="grid grid-cols-3 gap-3">
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-sm">
-            <div className="text-2xl font-bold text-slate-900">
+          <div className="rounded-2xl border border-[#e8e2d9] bg-white p-4 text-center shadow-sm">
+            <div className="text-2xl font-bold text-[#1c1917]">
               {totalHours.toFixed(1)}
             </div>
-            <div className="text-xs text-slate-500">hours worked</div>
+            <div className="text-xs text-[#78716c]">hours worked</div>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-sm">
-            <div className="text-2xl font-bold text-slate-900">
+          <div className="rounded-2xl border border-[#e8e2d9] bg-white p-4 text-center shadow-sm">
+            <div className="text-2xl font-bold text-[#1c1917]">
               {totalKm.toFixed(1)}
             </div>
-            <div className="text-xs text-slate-500">km travelled</div>
+            <div className="text-xs text-[#78716c]">km travelled</div>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-sm">
-            <div className="text-2xl font-bold text-slate-900">
+          <div className="rounded-2xl border border-[#e8e2d9] bg-white p-4 text-center shadow-sm">
+            <div className="text-2xl font-bold text-[#1c1917]">
               {shifts.length}
             </div>
-            <div className="text-xs text-slate-500">shifts</div>
+            <div className="text-xs text-[#78716c]">shifts</div>
           </div>
         </div>
 
         {/* Per-client breakdown */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <h2 className="mb-3 text-sm font-semibold text-slate-700">
+        <div className="rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
+          <h2 className="mb-3 text-sm font-semibold text-[#44403c]">
             By participant
           </h2>
           {clients.length === 0 ? (
-            <p className="py-6 text-center text-sm text-slate-400">
+            <p className="py-6 text-center text-sm text-[#a8a29e]">
               No completed shifts in this period.
             </p>
           ) : (
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-[#f1ece3]">
               {clients.map((c) => (
                 <li key={c.name} className="flex items-center justify-between py-2.5">
                   <div>
-                    <div className="text-sm font-medium text-slate-800">
+                    <div className="text-sm font-medium text-[#292524]">
                       {c.name}
                     </div>
-                    <div className="text-xs text-slate-400">
+                    <div className="text-xs text-[#a8a29e]">
                       {c.shifts} shift{c.shifts === 1 ? "" : "s"}
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="text-sm font-semibold text-slate-800">
+                    <div className="text-sm font-semibold text-[#292524]">
                       {c.hours.toFixed(1)} h
                     </div>
                     {c.km > 0 && (

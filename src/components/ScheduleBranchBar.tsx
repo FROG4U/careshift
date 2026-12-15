@@ -49,7 +49,7 @@ export function ScheduleBranchBar({
           className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
             selected === b.id
               ? "bg-[var(--brand)] text-white shadow-sm"
-              : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+              : "border border-[#e8e2d9] bg-white text-[#57534e] hover:bg-[#faf6ef]"
           }`}
         >
           {b.name}
@@ -67,7 +67,7 @@ export function ScheduleBranchBar({
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/40 p-4"
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#1c1917]/40 p-4"
           onClick={() => setOpen(false)}
         >
           <div
@@ -75,17 +75,17 @@ export function ScheduleBranchBar({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-slate-900">
+              <h2 className="text-lg font-semibold text-[#1c1917]">
                 Add schedule
               </h2>
               <button
                 onClick={() => setOpen(false)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[#a8a29e] hover:text-[#57534e]"
               >
                 ✕
               </button>
             </div>
-            <label className="block text-sm font-medium text-slate-700">
+            <label className="block text-sm font-medium text-[#44403c]">
               Branch / location name
               <input
                 autoFocus
@@ -93,7 +93,7 @@ export function ScheduleBranchBar({
                 onChange={(e) => setName(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && create()}
                 placeholder="e.g. Perth CBD"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+                className="mt-1 w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
               />
             </label>
             {err && <p className="mt-2 text-sm text-red-600">{err}</p>}

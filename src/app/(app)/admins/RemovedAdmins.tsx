@@ -37,9 +37,9 @@ export function RemovedAdmins({
   }
 
   return (
-    <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <h2 className="text-sm font-bold text-slate-900">Removed admins</h2>
-      <p className="mt-0.5 text-xs text-slate-500">
+    <section className="mt-6 rounded-2xl border border-[#e8e2d9] bg-white p-5 shadow-sm">
+      <h2 className="text-sm font-bold text-[#1c1917]">Removed admins</h2>
+      <p className="mt-0.5 text-xs text-[#78716c]">
         They can&apos;t log in. Their messages and incident reports are still on
         the record, so restore the same account rather than sending a new
         invite.
@@ -51,20 +51,20 @@ export function RemovedAdmins({
         </p>
       )}
 
-      <div className="mt-3 divide-y divide-slate-100">
+      <div className="mt-3 divide-y divide-[#f1ece3]">
         {admins.map((u) => (
           <div
             key={u.id}
             className="flex flex-wrap items-center justify-between gap-3 py-3"
           >
             <div>
-              <p className="text-sm font-semibold text-slate-500">{u.name}</p>
-              <p className="text-xs text-slate-400">{u.email}</p>
+              <p className="text-sm font-semibold text-[#78716c]">{u.name}</p>
+              <p className="text-xs text-[#a8a29e]">{u.email}</p>
             </div>
             <button
               onClick={() => restore(u.id)}
               disabled={pending}
-              className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60"
+              className="rounded-lg border border-[#d6cec2] px-3 py-1.5 text-xs font-semibold text-[#44403c] transition hover:bg-[#faf6ef] disabled:opacity-60"
             >
               {pending ? "Working…" : "Restore access"}
             </button>

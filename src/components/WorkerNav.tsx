@@ -14,7 +14,7 @@ export function WorkerNav({
       className={`flex-1 rounded-lg py-2 text-center text-sm font-semibold transition ${
         active === key
           ? "bg-white text-[var(--brand)] shadow-sm"
-          : "text-slate-500"
+          : "text-[#78716c]"
       }`}
     >
       {label}
@@ -24,7 +24,7 @@ export function WorkerNav({
   return (
     <div className="mx-auto max-w-md px-4 pt-4">
       <div className="mb-1 flex items-center justify-between">
-        <p className="text-sm text-slate-500">Hi {name.split(" ")[0]} 👋</p>
+        <p className="text-sm text-[#78716c]">Hi {name.split(" ")[0]} 👋</p>
         <div className="flex items-center gap-3">
           <Link
             href="/install"
@@ -34,13 +34,13 @@ export function WorkerNav({
             Get the app
           </Link>
           <form action={logoutAction}>
-            <button className="text-xs font-medium text-slate-400 hover:text-slate-600">
+            <button className="text-xs font-medium text-[#a8a29e] hover:text-[#57534e]">
               Sign out
             </button>
           </form>
         </div>
       </div>
-      <div className="flex gap-1 rounded-xl bg-slate-200/70 p-1">
+      <div className="flex gap-1 rounded-xl bg-[#e8e2d9]/70 p-1">
         {tab("shifts", "/my-shifts", "Shifts")}
         {tab("hours", "/my-shifts/summary", "My hours")}
       </div>

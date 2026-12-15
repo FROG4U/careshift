@@ -56,17 +56,17 @@ export function BroadcastGuard({ item }: { item: PendingBroadcast }) {
           <span className="material-symbols-rounded text-[30px]">campaign</span>
         </div>
 
-        <p className="text-center text-xs font-semibold uppercase tracking-wide text-slate-400">
+        <p className="text-center text-xs font-semibold uppercase tracking-wide text-[#a8a29e]">
           {item.fromLabel}
         </p>
-        <h2 className="mt-1 text-center text-lg font-bold text-slate-900">
+        <h2 className="mt-1 text-center text-lg font-bold text-[#1c1917]">
           {item.title}
         </h2>
-        <p className="mt-0.5 text-center text-xs text-slate-400">
+        <p className="mt-0.5 text-center text-xs text-[#a8a29e]">
           {whenLabel(item.sentAt)}
         </p>
 
-        <div className="mt-4 max-h-72 overflow-y-auto whitespace-pre-wrap rounded-2xl bg-slate-50 p-4 text-sm leading-relaxed text-slate-800">
+        <div className="mt-4 max-h-72 overflow-y-auto whitespace-pre-wrap rounded-2xl bg-[#faf6ef] p-4 text-sm leading-relaxed text-[#292524]">
           {item.body}
         </div>
 
@@ -80,7 +80,7 @@ export function BroadcastGuard({ item }: { item: PendingBroadcast }) {
         >
           {pending ? "Saving…" : "I've read this"}
         </button>
-        <p className="mt-3 text-center text-xs text-slate-400">
+        <p className="mt-3 text-center text-xs text-[#a8a29e]">
           The office can see that you opened this, and when.
         </p>
       </div>

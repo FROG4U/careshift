@@ -53,7 +53,7 @@ export function Sheet({
       aria-modal="true"
       aria-labelledby={labelledBy}
       // Above the bottom nav (z-40) and the install/push banners (z-200).
-      className="fixed inset-0 z-[300] flex items-end justify-center bg-slate-900/50 sm:items-center sm:p-4"
+      className="fixed inset-0 z-[300] flex items-end justify-center bg-[#1c1917]/50 sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div

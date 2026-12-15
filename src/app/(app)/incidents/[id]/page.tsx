@@ -48,11 +48,11 @@ export default async function IncidentDetailPage({
     label: string;
     children: React.ReactNode;
   }) => (
-    <div className="border-b border-slate-100 py-3 last:border-0">
-      <div className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+    <div className="border-b border-[#f1ece3] py-3 last:border-0">
+      <div className="text-xs font-semibold uppercase tracking-wide text-[#a8a29e]">
         {label}
       </div>
-      <div className="mt-1 whitespace-pre-wrap text-sm text-slate-800">
+      <div className="mt-1 whitespace-pre-wrap text-sm text-[#292524]">
         {children}
       </div>
     </div>
@@ -62,7 +62,7 @@ export default async function IncidentDetailPage({
     <div className="mx-auto max-w-4xl p-6 lg:p-8">
       <Link
         href="/incidents"
-        className="mb-3 inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-800"
+        className="mb-3 inline-flex items-center gap-1 text-sm font-medium text-[#78716c] hover:text-[#292524]"
       >
         <span className="material-symbols-rounded text-[18px]">arrow_back</span>
         Incident records
@@ -70,7 +70,7 @@ export default async function IncidentDetailPage({
 
       <header className="mb-5">
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-semibold tracking-tight text-[#1c1917]">
             {incidentLabel(incident.type)}
           </h1>
           {incident.reportable && (
@@ -78,12 +78,12 @@ export default async function IncidentDetailPage({
               NDIS reportable
             </span>
           )}
-          <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600">
+          <span className="rounded-full bg-[#f1ece3] px-2.5 py-1 text-xs font-bold text-[#57534e]">
             {INCIDENT_STATUS_LABELS[incident.status as IncidentStatus] ??
               incident.status}
           </span>
         </div>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-[#78716c]">
           Reported by {incident.reportedBy.name} ·{" "}
           {fmtDateTime(incident.createdAt)}
         </p>
@@ -104,7 +104,7 @@ export default async function IncidentDetailPage({
       )}
 
       <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[#e8e2d9] bg-white p-5 shadow-sm">
           <Row label="What happened">{incident.description}</Row>
           <Row label="When">{fmtDateTime(incident.occurredAt)}</Row>
           {incident.location && <Row label="Where">{incident.location}</Row>}
@@ -137,14 +137,14 @@ export default async function IncidentDetailPage({
 
           {incident.photos.length > 0 && (
             <div className="pt-4">
-              <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+              <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#a8a29e]">
                 Photos
               </div>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {incident.photos.map((p, i) => (
                   <figure
                     key={p.id}
-                    className="overflow-hidden rounded-xl border border-slate-200"
+                    className="overflow-hidden rounded-xl border border-[#e8e2d9]"
                   >
                     <a href={p.url} target="_blank" rel="noreferrer" className="block">
                       <Image
@@ -158,9 +158,9 @@ export default async function IncidentDetailPage({
                     </a>
                     <figcaption className="space-y-1.5 px-2.5 py-2">
                       {p.caption ? (
-                        <p className="text-xs text-slate-700">{p.caption}</p>
+                        <p className="text-xs text-[#44403c]">{p.caption}</p>
                       ) : (
-                        <p className="text-xs italic text-slate-400">
+                        <p className="text-xs italic text-[#a8a29e]">
                           No comment added
                         </p>
                       )}
@@ -187,8 +187,8 @@ export default async function IncidentDetailPage({
         </div>
 
         <div className="space-y-5">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="mb-3 font-semibold text-slate-900">Who</h2>
+          <div className="rounded-2xl border border-[#e8e2d9] bg-white p-5 shadow-sm">
+            <h2 className="mb-3 font-semibold text-[#1c1917]">Who</h2>
             <Row label="Participant">
               {incident.client
                 ? `${incident.client.firstName} ${incident.client.lastName}`
@@ -209,18 +209,18 @@ export default async function IncidentDetailPage({
 
           <form
             action={updateIncident}
-            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+            className="rounded-2xl border border-[#e8e2d9] bg-white p-5 shadow-sm"
           >
             <input type="hidden" name="id" value={incident.id} />
-            <h2 className="mb-3 font-semibold text-slate-900">Office review</h2>
+            <h2 className="mb-3 font-semibold text-[#1c1917]">Office review</h2>
 
-            <label className="mb-1.5 block text-sm font-semibold text-slate-700">
+            <label className="mb-1.5 block text-sm font-semibold text-[#44403c]">
               Status
             </label>
             <select
               name="status"
               defaultValue={incident.status}
-              className="mb-3 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mb-3 w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm"
             >
               {INCIDENT_STATUSES.map((s) => (
                 <option key={s} value={s}>
@@ -229,7 +229,7 @@ export default async function IncidentDetailPage({
               ))}
             </select>
 
-            <label className="mb-1.5 block text-sm font-semibold text-slate-700">
+            <label className="mb-1.5 block text-sm font-semibold text-[#44403c]">
               Findings / follow-up
             </label>
             <textarea
@@ -237,7 +237,7 @@ export default async function IncidentDetailPage({
               rows={5}
               defaultValue={incident.reviewNotes ?? ""}
               placeholder="What was done, who was contacted, any changes made."
-              className="mb-3 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mb-3 w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm"
             />
 
             <button className="w-full rounded-lg bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white">
@@ -245,7 +245,7 @@ export default async function IncidentDetailPage({
             </button>
 
             {incident.reviewedAt && (
-              <p className="mt-2 text-center text-xs text-slate-400">
+              <p className="mt-2 text-center text-xs text-[#a8a29e]">
                 Last updated {fmtDateTime(incident.reviewedAt)}
               </p>
             )}

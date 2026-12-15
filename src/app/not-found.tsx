@@ -10,16 +10,16 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-[var(--background,#faf8f5)] p-6">
-      <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-7 text-center shadow-sm">
-        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100">
-          <span className="material-symbols-rounded text-[24px] text-slate-500">
+      <div className="w-full max-w-sm rounded-2xl border border-[#e8e2d9] bg-white p-7 text-center shadow-sm">
+        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f1ece3]">
+          <span className="material-symbols-rounded text-[24px] text-[#78716c]">
             help
           </span>
         </div>
-        <h1 className="text-lg font-bold text-slate-900">
+        <h1 className="text-lg font-bold text-[#1c1917]">
           We couldn&apos;t find that page
         </h1>
-        <p className="mt-1.5 text-sm text-slate-500">
+        <p className="mt-1.5 text-sm text-[#78716c]">
           It may have been removed, or the link was out of date.
         </p>
         <Link

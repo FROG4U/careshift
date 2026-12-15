@@ -28,14 +28,14 @@ export function ResetForm({ token }: { token: string }) {
   }
 
   const field =
-    "mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-3 text-base outline-none focus:border-[var(--brand,#003146)] focus:ring-2 focus:ring-[var(--brand,#003146)]/15";
+    "mt-1 w-full rounded-xl border border-[#d6cec2] px-3.5 py-3 text-base outline-none focus:border-[var(--brand,#003146)] focus:ring-2 focus:ring-[var(--brand,#003146)]/15";
 
   return (
     <form action={action} className="space-y-3">
       <input type="hidden" name="token" value={token} />
 
       <label className="block">
-        <span className="text-sm font-semibold text-slate-700">
+        <span className="text-sm font-semibold text-[#44403c]">
           New password
         </span>
         <input
@@ -49,7 +49,7 @@ export function ResetForm({ token }: { token: string }) {
       </label>
 
       <label className="block">
-        <span className="text-sm font-semibold text-slate-700">
+        <span className="text-sm font-semibold text-[#44403c]">
           Type it again
         </span>
         <input

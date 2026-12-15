@@ -108,7 +108,7 @@ export function HolidaysClient({
             href={`/settings/holidays?year=${activeYear}${val ? `&state=${val}` : ""}`}
             className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
               activeState === val
-                ? "bg-slate-800 text-white"
+                ? "bg-[#292524] text-white"
                 : "border border-[var(--border)] bg-white text-[var(--text-secondary)] hover:bg-[var(--background)]"
             }`}
           >
@@ -172,7 +172,7 @@ export function HolidaysClient({
       {/* Import from URL */}
       {showImport && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/40 p-4"
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#1c1917]/40 p-4"
           onClick={() => setShowImport(false)}
         >
           <div
@@ -280,7 +280,7 @@ export function HolidaysClient({
       {/* Add / edit holiday */}
       {editing && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/40 p-4"
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#1c1917]/40 p-4"
           onClick={() => setEditing(null)}
         >
           <div

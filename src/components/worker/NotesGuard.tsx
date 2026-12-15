@@ -49,11 +49,11 @@ export function NotesGuard({ dues }: { dues: NoteDue[] }) {
           </span>
         </div>
 
-        <h2 className="text-center text-lg font-bold text-slate-900">
+        <h2 className="text-center text-lg font-bold text-[#1c1917]">
           {overdue ? "Shift notes overdue" : "Time to fill your shift notes"}
         </h2>
 
-        <p className="mt-2 text-center text-sm text-slate-600">
+        <p className="mt-2 text-center text-sm text-[#57534e]">
           Add notes for your shift with <strong>{due.client}</strong>.{" "}
           {overdue ? (
             <>
@@ -70,7 +70,7 @@ export function NotesGuard({ dues }: { dues: NoteDue[] }) {
         </p>
 
         {more > 0 && (
-          <p className="mt-2 text-center text-xs text-slate-400">
+          <p className="mt-2 text-center text-xs text-[#a8a29e]">
             +{more} other shift{more === 1 ? "" : "s"} also need notes.
           </p>
         )}
@@ -89,7 +89,7 @@ export function NotesGuard({ dues }: { dues: NoteDue[] }) {
           {!overdue && (
             <button
               onClick={() => setDismissed(true)}
-              className="w-full rounded-xl px-4 py-3 text-sm font-semibold text-slate-500 transition hover:bg-slate-50"
+              className="w-full rounded-xl px-4 py-3 text-sm font-semibold text-[#78716c] transition hover:bg-[#faf6ef]"
             >
               Later
             </button>

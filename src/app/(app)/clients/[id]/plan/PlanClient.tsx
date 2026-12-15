@@ -81,7 +81,7 @@ export function PlanClient({
             <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
               {clientName}
             </h1>
-            <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${AGREEMENT_BADGE[at] ?? "bg-slate-100 text-slate-600"}`}>
+            <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${AGREEMENT_BADGE[at] ?? "bg-[#f1ece3] text-[#57534e]"}`}>
               {AGREEMENT_LABELS[at] ?? agreementType}
             </span>
           </div>
@@ -202,7 +202,7 @@ export function PlanClient({
       {/* Add / edit visit modal */}
       {editing && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/40 p-4"
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#1c1917]/40 p-4"
           onClick={() => setEditing(null)}
         >
           <div

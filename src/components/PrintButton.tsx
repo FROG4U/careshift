@@ -50,12 +50,12 @@ export function PrintButton({
       {backHref && (
         <a
           href={backHref}
-          className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-600"
+          className="rounded-lg border border-[#d6cec2] px-4 py-2 text-sm font-semibold text-[#57534e]"
         >
           Back
         </a>
       )}
-      <span className="text-xs text-slate-500">
+      <span className="text-xs text-[#78716c]">
         Download saves the file straight away. Print is there if you want paper.
       </span>
     </div>

@@ -504,7 +504,7 @@ export function Thread({
                 <div className="relative">
                   {/* Reply quote */}
                   {m.replyTo && (
-                    <div className={`mb-1 rounded-lg px-2.5 py-1 text-xs ${mine ? "bg-blue-100 text-blue-900" : "bg-slate-200 text-slate-600"}`}>
+                    <div className={`mb-1 rounded-lg px-2.5 py-1 text-xs ${mine ? "bg-blue-100 text-blue-900" : "bg-[#e8e2d9] text-[#57534e]"}`}>
                       <span className="font-semibold">{m.replyTo.senderName}</span>{" "}
                       <span className="opacity-80">{m.replyTo.body.slice(0, 60)}</span>
                     </div>
@@ -535,7 +535,7 @@ export function Thread({
                       />
                     )}
                     {m.body && <span>{renderBody(m.body)}</span>}
-                    <span className={`ml-2 align-bottom text-[10px] ${mine ? "text-white/70" : "text-slate-400"}`}>
+                    <span className={`ml-2 align-bottom text-[10px] ${mine ? "text-white/70" : "text-[#a8a29e]"}`}>
                       {time(m.createdAt)}
                     </span>
                   </div>
@@ -559,14 +559,14 @@ export function Thread({
                       fd.set("messageId", m.id);
                       toggleReaction(fd).then(() => router.refresh());
                     }}
-                    className={`flex h-7 w-7 items-center justify-center rounded-full hover:bg-slate-100 ${iLiked ? "grayscale-0" : "opacity-60"}`}
+                    className={`flex h-7 w-7 items-center justify-center rounded-full hover:bg-[#f1ece3] ${iLiked ? "grayscale-0" : "opacity-60"}`}
                     title="Like"
                   >
                     ❤️
                   </button>
                   <button
                     onClick={() => setReplyTo(m)}
-                    className="flex h-7 w-7 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"
+                    className="flex h-7 w-7 items-center justify-center rounded-full text-[#78716c] hover:bg-[#f1ece3]"
                     title="Reply"
                   >
                     <span className="material-symbols-rounded text-[16px]">reply</span>
@@ -580,7 +580,7 @@ export function Thread({
                         fd.set("id", m.id);
                         deleteMessage(fd).then(() => router.refresh());
                       }}
-                      className="flex h-7 w-7 items-center justify-center rounded-full text-slate-500 hover:bg-red-50 hover:text-red-600"
+                      className="flex h-7 w-7 items-center justify-center rounded-full text-[#78716c] hover:bg-red-50 hover:text-red-600"
                       title="Delete"
                     >
                       <span className="material-symbols-rounded text-[16px]">delete</span>
@@ -606,9 +606,9 @@ export function Thread({
           <div className="flex justify-start">
             <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md bg-white px-3 py-2 shadow-sm">
               <span className="flex gap-1">
-                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.3s]" />
-                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.15s]" />
-                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400" />
+                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#a8a29e] [animation-delay:-0.3s]" />
+                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#a8a29e] [animation-delay:-0.15s]" />
+                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#a8a29e]" />
               </span>
               <span className="text-xs text-[var(--text-secondary)]">
                 {typing.length === 1
@@ -691,7 +691,7 @@ export function Thread({
                 onClick={() => pickMention(mm.name)}
                 className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-[var(--background)]"
               >
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-100 text-[10px] font-semibold text-slate-600">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#f1ece3] text-[10px] font-semibold text-[#57534e]">
                   {initialsFromName(mm.name)}
                 </span>
                 {mm.name}

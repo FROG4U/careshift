@@ -15,13 +15,13 @@ export default async function ResetPasswordPage({
   return (
     <div className="flex min-h-screen items-center justify-center bg-[var(--background,#faf8f5)] p-6">
       <div className="w-full max-w-sm">
-        <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
+        <div className="rounded-2xl border border-[#e8e2d9] bg-white p-7 shadow-sm">
           {valid ? (
             <>
-              <h1 className="text-xl font-bold text-slate-900">
+              <h1 className="text-xl font-bold text-[#1c1917]">
                 Choose a new password
               </h1>
-              <p className="mt-1.5 text-sm text-slate-500">
+              <p className="mt-1.5 text-sm text-[#78716c]">
                 Pick something you&apos;ll remember — at least 8 characters.
               </p>
               <div className="mt-5">
@@ -30,10 +30,10 @@ export default async function ResetPasswordPage({
             </>
           ) : (
             <>
-              <h1 className="text-xl font-bold text-slate-900">
+              <h1 className="text-xl font-bold text-[#1c1917]">
                 This link has expired
               </h1>
-              <p className="mt-1.5 text-sm text-slate-500">
+              <p className="mt-1.5 text-sm text-[#78716c]">
                 Reset links work once and last an hour. Request a fresh one and
                 we&apos;ll email it straight over.
               </p>
@@ -47,7 +47,7 @@ export default async function ResetPasswordPage({
           )}
         </div>
 
-        <p className="mt-4 text-center text-sm text-slate-500">
+        <p className="mt-4 text-center text-sm text-[#78716c]">
           <Link href="/login" className="font-semibold text-[var(--brand,#003146)]">
             Back to sign in
           </Link>

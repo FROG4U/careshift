@@ -23,7 +23,7 @@ export function AddModal({
       </button>
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/40 p-4"
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#1c1917]/40 p-4"
           onClick={() => setOpen(false)}
         >
           <div
@@ -31,10 +31,10 @@ export function AddModal({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
+              <h2 className="text-lg font-semibold text-[#1c1917]">{title}</h2>
               <button
                 onClick={() => setOpen(false)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[#a8a29e] hover:text-[#57534e]"
               >
                 ✕
               </button>

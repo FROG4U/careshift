@@ -42,7 +42,7 @@ export function SubmittedNotes({
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+    <div className="rounded-xl border border-[#e8e2d9] bg-[#faf6ef] p-3">
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-semibold text-emerald-700">
           ✓ Notes submitted{edited ? " · edited" : ""}
@@ -68,7 +68,7 @@ export function SubmittedNotes({
             onChange={(e) => setDraft(e.target.value)}
             rows={4}
             autoFocus
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-blue-100"
+            className="w-full rounded-lg border border-[#d6cec2] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-blue-100"
           />
           <div className="flex gap-2">
             <button
@@ -83,18 +83,18 @@ export function SubmittedNotes({
                 setEditing(false);
                 setError(null);
               }}
-              className="rounded-lg px-4 py-2 text-sm font-semibold text-slate-500 hover:bg-white"
+              className="rounded-lg px-4 py-2 text-sm font-semibold text-[#78716c] hover:bg-white"
             >
               Cancel
             </button>
           </div>
         </div>
       ) : (
-        <p className="mt-1.5 whitespace-pre-wrap text-sm text-slate-700">{note}</p>
+        <p className="mt-1.5 whitespace-pre-wrap text-sm text-[#44403c]">{note}</p>
       )}
 
       {approved && (
-        <p className="mt-2 text-[11px] text-slate-500">
+        <p className="mt-2 text-[11px] text-[#78716c]">
           Approved by your coordinator, so these are locked. Ask them if
           something needs changing.
         </p>
