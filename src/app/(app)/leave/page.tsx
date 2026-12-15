@@ -7,14 +7,14 @@ import { approveAvailability, rejectAvailability } from "./actions";
 import { LeaveEditButton } from "./LeaveEditButton";
 
 const statusStyle: Record<string, string> = {
-  PENDING: "bg-amber-50 text-amber-700",
-  APPROVED: "bg-emerald-50 text-emerald-700",
-  REJECTED: "bg-red-50 text-red-700",
+  PENDING: "bg-amber-100 text-amber-700",
+  APPROVED: "bg-emerald-100 text-emerald-700",
+  REJECTED: "bg-rose-100 text-rose-700",
 };
 
 const leaveTypeStyle: Record<string, string> = {
-  ANNUAL: "bg-blue-50 text-blue-700",
-  SICK: "bg-purple-50 text-purple-700",
+  ANNUAL: "bg-blue-100 text-blue-700",
+  SICK: "bg-violet-100 text-violet-700",
   OTHER: "bg-[#f1ece3] text-[#57534e]",
 };
 
@@ -30,9 +30,9 @@ function label(a: {
 }) {
   const same = a.startDate.getTime() === a.endDate.getTime();
   if (!a.allDay && same)
-    return `${fmtDate(a.startDate)} · ${a.startTime}–${a.endTime}`;
+    return `${fmtDate(a.startDate)} · ${a.startTime}-${a.endTime}`;
   if (same) return `${fmtDate(a.startDate)} · all day`;
-  return `${fmtDate(a.startDate)} – ${fmtDate(a.endDate)}`;
+  return `${fmtDate(a.startDate)} - ${fmtDate(a.endDate)}`;
 }
 
 export default async function LeavePage() {
@@ -50,19 +50,27 @@ export default async function LeavePage() {
 
   return (
     <div className="mx-auto max-w-4xl p-6 lg:p-8">
-      <header className="mb-6">
-        <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-          Availability &amp; Time Off
-        </h1>
-        <p className="text-sm text-[var(--text-secondary)]">
-          Workers request time off here. Once approved, the schedule warns you if
-          you try to roster them during that window.
-        </p>
+      <header className="mb-6 flex items-center gap-3">
+        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#eaf2ff] text-blue-600">
+          <span className="material-symbols-rounded text-[24px]">event_available</span>
+        </span>
+        <div>
+          <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+            Availability &amp; Time Off
+          </h1>
+          <p className="text-sm text-[var(--text-secondary)]">
+            Workers request time off here. Once approved, the schedule warns you if
+            you try to roster them during that window.
+          </p>
+        </div>
       </header>
 
       {/* Pending */}
-      <section className="mb-6 overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-        <div className="border-b border-[var(--border)] px-5 py-3">
+      <section className="mb-6 overflow-hidden rounded-[22px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+        <div className="flex items-center gap-2.5 border-b border-[var(--border)] px-5 pt-5 pb-4">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#fff4e0] text-amber-600">
+            <span className="material-symbols-rounded text-[20px]">pending_actions</span>
+          </span>
           <h2 className="font-bold text-[var(--text-primary)]">
             Awaiting approval{" "}
             <span className="font-medium text-[var(--text-muted)]">
@@ -89,7 +97,7 @@ export default async function LeavePage() {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#f1ece3] text-[10px] font-semibold text-[#57534e]">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--brand)] text-xs font-bold text-white">
                         {initials(a.staff.firstName, a.staff.lastName)}
                       </span>
                       <span className="font-semibold text-[var(--text-primary)]">
@@ -139,8 +147,11 @@ export default async function LeavePage() {
 
       {/* History */}
       {decided.length > 0 && (
-        <section className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-          <div className="border-b border-[var(--border)] px-5 py-3">
+        <section className="overflow-hidden rounded-[22px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+          <div className="flex items-center gap-2.5 border-b border-[var(--border)] px-5 pt-5 pb-4">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f0edff] text-violet-600">
+              <span className="material-symbols-rounded text-[20px]">history</span>
+            </span>
             <h2 className="font-bold text-[var(--text-primary)]">Recent decisions</h2>
           </div>
           <ul className="divide-y divide-[var(--border)]">

@@ -105,21 +105,27 @@ export default async function WorkerChatPage() {
   return (
     <div className="p-4">
       <div className="mb-3 flex items-center justify-between">
-        <h1 className="text-lg font-bold text-[#1c1917]">Chat</h1>
+        <h1 className="font-display text-xl font-extrabold text-[var(--text-primary)]">Chat</h1>
         <NewChatButton contacts={contacts} />
       </div>
 
       {convos.length === 0 ? (
-        <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-8 text-center text-sm text-[#a8a29e]">
-          No conversations yet. Tap the pencil to message someone in your team.
+        <div className="rounded-[22px] border border-[var(--border)] bg-white p-10 text-center shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e9f9f0] text-emerald-600">
+            <span className="material-symbols-rounded text-[30px]">forum</span>
+          </span>
+          <p className="mt-3 font-bold text-[var(--text-primary)]">No conversations yet</p>
+          <p className="mt-1 text-sm text-[var(--text-muted)]">
+            Tap the pencil to message someone in your team.
+          </p>
         </div>
       ) : (
-        <div className="overflow-hidden rounded-[20px] border border-[#e8e2d9] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
+        <div className="overflow-hidden rounded-[22px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
           {convos.map((c) => (
             <Link
               key={c.id}
               href={`/my-shifts/chat/${c.id}`}
-              className="flex items-center gap-3 border-b border-[#f1ece3] px-4 py-3 transition last:border-0 hover:bg-[#faf6ef]"
+              className="flex items-center gap-3 border-b border-[var(--border)] px-4 py-3 transition last:border-0 hover:bg-[#faf6ef]"
             >
               <span className="relative shrink-0">
                 <span
@@ -141,16 +147,16 @@ export default async function WorkerChatPage() {
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="truncate font-semibold text-[#1c1917]">
+                  <span className="truncate font-bold text-[var(--text-primary)]">
                     {c.title}
                   </span>
-                  <span className="shrink-0 text-xs text-[#a8a29e]">
+                  <span className="shrink-0 text-xs text-[var(--text-muted)]">
                     {ago(c.lastAt)}
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`truncate text-sm ${c.unread > 0 ? "font-semibold text-[#44403c]" : "text-[#a8a29e]"}`}
+                    className={`truncate text-sm ${c.unread > 0 ? "font-semibold text-[var(--text-primary)]" : "text-[var(--text-muted)]"}`}
                   >
                     {c.lastBody}
                   </span>
@@ -169,7 +175,7 @@ export default async function WorkerChatPage() {
         </div>
       )}
 
-      <p className="mt-4 text-center text-xs text-[#a8a29e]">
+      <p className="mt-4 text-center text-xs text-[var(--text-muted)]">
         Tap a conversation to open it.
       </p>
     </div>

@@ -14,7 +14,7 @@ const KINDS: { key: Kind; label: string }[] = [
 type Ticks = Record<string, Record<Kind, boolean>>;
 
 const input =
-  "rounded-lg border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-[#003146] focus:ring-2 focus:ring-[#003146]/15";
+  "rounded-2xl border border-[#e8e2d9] px-3 py-2 text-sm outline-none focus:border-[#003146] focus:ring-2 focus:ring-[#003146]/15";
 
 /**
  * The invite form, with its refusals made visible.
@@ -88,7 +88,7 @@ export function InviteForm({ groups = [] }: { groups?: AccessGroup[] }) {
           </select>
         </label>
         {groups.length > 0 && (
-          <div className="basis-full overflow-x-auto rounded-2xl border border-[#e8e2d9] bg-[#faf6ef]/60">
+          <div className="basis-full overflow-x-auto rounded-[22px] border border-[#e8e2d9] bg-[#faf6ef]/60 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
             <table className="w-full min-w-[30rem] text-sm">
               <thead>
                 <tr className="text-left text-[11px] font-semibold uppercase tracking-wide text-[#a8a29e]">
@@ -132,7 +132,7 @@ export function InviteForm({ groups = [] }: { groups?: AccessGroup[] }) {
         <button
           type="submit"
           disabled={pending}
-          className="rounded-lg px-4 py-2 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] disabled:opacity-60"
+          className="rounded-2xl px-4 py-2.5 text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90 disabled:opacity-60"
           style={{ background: "var(--brand)" }}
         >
           {pending ? "Creating…" : "Create link"}
@@ -140,12 +140,12 @@ export function InviteForm({ groups = [] }: { groups?: AccessGroup[] }) {
       </form>
 
       {error && (
-        <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+        <p className="mt-3 rounded-xl bg-rose-100 px-3 py-2 text-sm font-medium text-rose-700">
           {error}
         </p>
       )}
       {done && (
-        <p className="mt-3 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+        <p className="mt-3 rounded-xl bg-green-100 px-3 py-2 text-sm font-medium text-green-700">
           Link created. Copy it below and send it to them.
         </p>
       )}

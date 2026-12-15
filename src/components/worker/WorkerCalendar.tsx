@@ -70,20 +70,20 @@ export function WorkerCalendar({ shifts }: { shifts: CalShift[] }) {
   return (
     <div className="space-y-4 p-4">
       {/* Month grid */}
-      <div className="rounded-3xl border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
+      <div className="rounded-[22px] border border-[var(--border,#e8e2d9)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
         <div className="mb-3 flex items-center justify-between">
           <button
             onClick={() => step(-1)}
-            className="flex h-8 w-8 items-center justify-center rounded-full text-[#78716c] transition hover:bg-[#f1ece3]"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f6f1e8] text-[#78716c] transition hover:bg-[var(--brand)] hover:text-white"
           >
             <span className="material-symbols-rounded text-[22px]">chevron_left</span>
           </button>
-          <div className="text-sm font-bold text-[#1c1917]">
+          <div className="text-base font-bold text-[#1c1917]">
             {MONTHS[view.month]} {view.year}
           </div>
           <button
             onClick={() => step(1)}
-            className="flex h-8 w-8 items-center justify-center rounded-full text-[#78716c] transition hover:bg-[#f1ece3]"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f6f1e8] text-[#78716c] transition hover:bg-[var(--brand)] hover:text-white"
           >
             <span className="material-symbols-rounded text-[22px]">chevron_right</span>
           </button>
@@ -113,14 +113,18 @@ export function WorkerCalendar({ shifts }: { shifts: CalShift[] }) {
                       ? "font-bold text-white"
                       : isToday
                         ? "font-bold text-[var(--brand)]"
-                        : "text-[#44403c]"
+                        : has
+                          ? "font-semibold text-[var(--brand)]"
+                          : "text-[#44403c]"
                   }`}
                   style={
                     isSel
                       ? { background: "var(--brand)" }
                       : isToday
                         ? { boxShadow: "inset 0 0 0 1.5px var(--brand)" }
-                        : undefined
+                        : has
+                          ? { background: "#eaf2f1" }
+                          : undefined
                   }
                 >
                   {d.getDate()}
@@ -139,7 +143,10 @@ export function WorkerCalendar({ shifts }: { shifts: CalShift[] }) {
 
       {/* Agenda for the selected day */}
       <div>
-        <h2 className="mb-2 px-1 text-sm font-semibold text-[#44403c]">
+        <h2 className="mb-3 flex items-center gap-2 px-1 text-sm font-bold text-[#1c1917]">
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#eaf2f1] text-[var(--brand)]">
+            <span className="material-symbols-rounded text-[18px]">calendar_today</span>
+          </span>
           {selected.toLocaleDateString("en-AU", {
             weekday: "long",
             day: "numeric",
@@ -147,7 +154,7 @@ export function WorkerCalendar({ shifts }: { shifts: CalShift[] }) {
           })}
         </h2>
         {selectedShifts.length === 0 ? (
-          <div className="rounded-[20px] border border-dashed border-[#e8e2d9] bg-white p-6 text-center text-sm text-[#a8a29e]">
+          <div className="rounded-[22px] border border-dashed border-[var(--border,#e8e2d9)] bg-white p-6 text-center text-sm text-[#a8a29e]">
             No shifts on this day.
           </div>
         ) : (
@@ -155,25 +162,28 @@ export function WorkerCalendar({ shifts }: { shifts: CalShift[] }) {
             {selectedShifts.map((s) => (
               <div
                 key={s.id}
-                className="flex gap-3 rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
+                className="flex gap-3 rounded-[22px] border border-[var(--border,#e8e2d9)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]"
               >
                 <div
-                  className="w-1 shrink-0 rounded-full"
+                  className="w-1.5 shrink-0 rounded-full"
                   style={{ background: "var(--brand)" }}
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-[#1c1917]">
-                      {fmtTime(s.startIso)} – {fmtTime(s.endIso)}
+                    <span className="text-sm font-bold text-[#1c1917]">
+                      {fmtTime(s.startIso)} - {fmtTime(s.endIso)}
                     </span>
                     <Badge publishState={s.publishState} status={s.status} />
                   </div>
-                  <div className="text-sm font-medium text-[#292524]">
+                  <div className="text-sm font-semibold text-[#292524]">
                     {s.client}
                   </div>
                   {s.address && (
-                    <div className="mt-0.5 truncate text-xs text-[#a8a29e]">
-                      📍 {s.address}
+                    <div className="mt-1 flex items-center gap-1 truncate text-xs text-[#a8a29e]">
+                      <span className="material-symbols-rounded text-[15px] text-[var(--brand)]">
+                        location_on
+                      </span>
+                      {s.address}
                     </div>
                   )}
                 </div>
@@ -194,12 +204,12 @@ function Badge({
   status: string;
 }) {
   if (status === "COMPLETED")
-    return <Pill className="bg-[#f1ece3] text-[#78716c]">Done</Pill>;
+    return <Pill className="bg-[#efe9df] text-[#78716c]">Done</Pill>;
   if (status === "IN_PROGRESS")
-    return <Pill className="bg-blue-50 text-blue-700">On shift</Pill>;
+    return <Pill className="bg-blue-100 text-blue-700">On shift</Pill>;
   if (publishState === "PUBLISHED")
-    return <Pill className="bg-amber-50 text-amber-700">Offer</Pill>;
-  return <Pill className="bg-emerald-50 text-emerald-700">Accepted</Pill>;
+    return <Pill className="bg-amber-100 text-amber-700">Offer</Pill>;
+  return <Pill className="bg-emerald-100 text-emerald-700">Accepted</Pill>;
 }
 
 function Pill({

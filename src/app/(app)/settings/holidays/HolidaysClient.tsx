@@ -88,10 +88,10 @@ export function HolidaysClient({
           <Link
             key={y}
             href={`/settings/holidays?year=${y}${activeState ? `&state=${activeState}` : ""}`}
-            className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
+            className={`rounded-full px-4 py-2 text-sm transition ${
               y === activeYear
-                ? "bg-[var(--brand)] text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
-                : "border border-[var(--border)] bg-white text-[var(--text-secondary)] hover:bg-[var(--background)]"
+                ? "bg-[#003146] text-white font-bold"
+                : "border border-[var(--border)] bg-white font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]"
             }`}
           >
             {y}
@@ -106,10 +106,10 @@ export function HolidaysClient({
           <Link
             key={val || "all"}
             href={`/settings/holidays?year=${activeYear}${val ? `&state=${val}` : ""}`}
-            className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+            className={`rounded-full px-4 py-2 text-xs transition ${
               activeState === val
-                ? "bg-[#292524] text-white"
-                : "border border-[var(--border)] bg-white text-[var(--text-secondary)] hover:bg-[var(--background)]"
+                ? "bg-[#003146] text-white font-bold"
+                : "border border-[var(--border)] bg-white font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]"
             }`}
           >
             {label}
@@ -117,9 +117,9 @@ export function HolidaysClient({
         ))}
       </div>
 
-      <section className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
+      <section className="overflow-hidden rounded-[22px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
         <table className="w-full text-sm">
-          <thead className="border-b border-[var(--border)] bg-[var(--background)] text-left text-xs uppercase tracking-wide text-[var(--text-secondary)]">
+          <thead className="border-b border-[var(--border)] bg-[var(--background)] text-left text-xs uppercase tracking-wide text-[var(--text-muted)]">
             <tr>
               <th className="px-5 py-3 font-medium">Date</th>
               <th className="px-5 py-3 font-medium">Holiday</th>
@@ -131,7 +131,7 @@ export function HolidaysClient({
             {rows.map((h) => (
               <tr
                 key={h.id}
-                className="cursor-pointer hover:bg-[var(--background)]"
+                className="cursor-pointer transition hover:bg-[var(--background)]"
                 onClick={() => setEditing(h)}
               >
                 <td className="px-5 py-3 font-medium text-[var(--text-primary)]">
@@ -140,10 +140,10 @@ export function HolidaysClient({
                 <td className="px-5 py-3 text-[var(--text-secondary)]">{h.name}</td>
                 <td className="px-5 py-3">
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                    className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
                       h.state
-                        ? "bg-[var(--pastel-blue)] text-blue-700"
-                        : "bg-[var(--pastel-green)] text-green-700"
+                        ? "bg-blue-100 text-blue-700"
+                        : "bg-green-100 text-green-700"
                     }`}
                   >
                     {h.state || "National"}
@@ -176,7 +176,7 @@ export function HolidaysClient({
           onClick={() => setShowImport(false)}
         >
           <div
-            className="mt-12 w-full max-w-lg rounded-[20px] bg-white p-6 shadow-xl"
+            className="mt-12 w-full max-w-lg rounded-[22px] bg-white p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
@@ -284,7 +284,7 @@ export function HolidaysClient({
           onClick={() => setEditing(null)}
         >
           <div
-            className="mt-12 w-full max-w-md rounded-[20px] bg-white p-6 shadow-xl"
+            className="mt-12 w-full max-w-md rounded-[22px] bg-white p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">

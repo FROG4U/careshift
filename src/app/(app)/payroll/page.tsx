@@ -235,10 +235,10 @@ export default async function PayrollPage({
               <Link
                 key={b.id}
                 href={tabHref(b.id)}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
+                className={`rounded-full px-4 py-2 text-sm transition ${
                   b.id === selected
-                    ? "bg-[var(--brand)] text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
-                    : "border border-[var(--border)] bg-white text-[var(--text-secondary)] hover:bg-[var(--background)]"
+                    ? "bg-[#003146] font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
+                    : "border border-[var(--border)] bg-white font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]"
                 }`}
               >
                 {b.name}
@@ -270,11 +270,11 @@ export default async function PayrollPage({
           ) : (
             <>
               {/* Current / Past sub-tabs */}
-              <div className="mb-5 inline-flex rounded-2xl border border-[var(--border)] bg-white p-1">
+              <div className="mb-5 inline-flex rounded-full border border-[var(--border)] bg-white p-1">
                 <Link
                   href={tabHref(selected)}
-                  className={`rounded-lg px-4 py-1.5 text-sm font-semibold transition ${
-                    view === "current" ? "bg-[var(--brand)] text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]" : "text-[var(--text-secondary)] hover:bg-[var(--background)]"
+                  className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${
+                    view === "current" ? "bg-[#003146] font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]" : "text-[var(--text-secondary)] hover:bg-[var(--background)]"
                   }`}
                 >
                   Current{" "}
@@ -284,8 +284,8 @@ export default async function PayrollPage({
                 </Link>
                 <Link
                   href={`${tabHref(selected)}&tab=past`}
-                  className={`rounded-lg px-4 py-1.5 text-sm font-semibold transition ${
-                    view === "past" ? "bg-[var(--brand)] text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]" : "text-[var(--text-secondary)] hover:bg-[var(--background)]"
+                  className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${
+                    view === "past" ? "bg-[#003146] font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]" : "text-[var(--text-secondary)] hover:bg-[var(--background)]"
                   }`}
                 >
                   Past Payrolls{" "}
@@ -331,8 +331,13 @@ export default async function PayrollPage({
             </>
           )}
 
-          <section className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-            <div className="border-b border-[var(--border)] px-5 py-3">
+          <section className="overflow-hidden rounded-[22px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+            <div className="flex items-center gap-2.5 border-b border-[var(--border)] px-5 pt-5 pb-4">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eaf2ff]">
+                <span className="material-symbols-rounded text-[20px] text-[#2563a8]">
+                  payments
+                </span>
+              </span>
               <h2 className="font-bold text-[var(--text-primary)]">
                 {selected === "none"
                   ? "Runs with no branch"
@@ -406,10 +411,10 @@ export default async function PayrollPage({
                             <Link
                               key={r.id}
                               href={`/payroll/${r.id}`}
-                              className={`rounded-full px-2.5 py-0.5 text-xs font-semibold transition hover:opacity-80 ${
+                              className={`rounded-full px-2.5 py-1 text-xs font-semibold transition hover:opacity-80 ${
                                 r.status === "APPROVED"
-                                  ? "bg-emerald-50 text-emerald-700"
-                                  : "bg-amber-50 text-amber-700"
+                                  ? "bg-green-100 text-green-700"
+                                  : "bg-amber-100 text-amber-700"
                               }`}
                             >
                               {r.branch?.name ?? "No branch"} ·{" "}

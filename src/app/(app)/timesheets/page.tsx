@@ -24,9 +24,9 @@ function grossHours(a: Date | null, b: Date | null) {
 const FT_PER_M = 3.28084;
 
 const approvalStyle: Record<string, string> = {
-  PENDING: "bg-amber-50 text-amber-700",
-  APPROVED: "bg-emerald-50 text-emerald-700",
-  REJECTED: "bg-red-50 text-red-700",
+  PENDING: "bg-amber-100 text-amber-700",
+  APPROVED: "bg-emerald-100 text-emerald-700",
+  REJECTED: "bg-rose-100 text-rose-700",
 };
 
 export default async function TimesheetsPage({
@@ -298,19 +298,23 @@ export default async function TimesheetsPage({
 
   return (
     <div className="p-6 lg:p-8">
-      <header className="mb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-[#1c1917]">
+      <header className="mb-6 flex items-center gap-3">
+        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#f0edff] text-violet-600">
+          <span className="material-symbols-rounded text-[24px]">receipt_long</span>
+        </span>
+        <div>
+        <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)]">
           Timesheets
         </h1>
-        <p className="text-sm text-[#78716c]">
-          Completed shifts with actual clocked hours, breaks and mileage —{" "}
-          <span className="font-medium text-amber-700">
+        <p className="text-sm text-[var(--text-secondary)]">
+          Completed shifts with actual clocked hours, breaks and mileage -{" "}
+          <span className="font-semibold text-amber-700">
             {pendingCount} awaiting approval
           </span>
           .
         </p>
         {defaultedToThisMonth && (
-          <p className="mt-1 text-sm text-[#78716c]">
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">
             Showing{" "}
             <span className="font-medium text-[#44403c]">
               {new Date().toLocaleDateString("en-AU", {
@@ -327,7 +331,27 @@ export default async function TimesheetsPage({
             </a>
           </p>
         )}
+        </div>
       </header>
+
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="rounded-[22px] border border-[#f6e4bd] bg-[#003146] p-4 text-white">
+          <p className="text-xs font-semibold uppercase tracking-wide text-white/70">
+            Awaiting approval
+          </p>
+          <p className="font-display text-4xl font-extrabold text-[#f0b429]">
+            {pendingCount}
+          </p>
+        </div>
+        <div className="rounded-[22px] border border-[#ddd5f7] bg-[#f0edff] p-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+            Shifts shown
+          </p>
+          <p className="font-display text-4xl font-extrabold text-[var(--text-primary)]">
+            {shifts.length}
+          </p>
+        </div>
+      </div>
 
       <DayShiftRepair
         items={dayShifted.map((d) => ({
@@ -362,7 +386,7 @@ export default async function TimesheetsPage({
             name="q"
             defaultValue={q ?? ""}
             placeholder="Worker or participant…"
-            className="mt-1 rounded-lg border border-[#e8e2d9] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
+            className="mt-1 rounded-xl border border-[var(--border)] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
           />
         </div>
         <div>
@@ -370,7 +394,7 @@ export default async function TimesheetsPage({
           <select
             name="month"
             defaultValue={month ?? ""}
-            className="mt-1 rounded-lg border border-[#e8e2d9] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
+            className="mt-1 rounded-xl border border-[var(--border)] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
           >
             <option value="">This month</option>
             <option value="all">Every month</option>
@@ -383,11 +407,11 @@ export default async function TimesheetsPage({
         </div>
         <div>
           <label className="block text-xs font-medium text-[#78716c]">From</label>
-          <input type="date" name="from" defaultValue={from ?? ""} className="mt-1 rounded-lg border border-[#e8e2d9] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]" />
+          <input type="date" name="from" defaultValue={from ?? ""} className="mt-1 rounded-xl border border-[var(--border)] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]" />
         </div>
         <div>
           <label className="block text-xs font-medium text-[#78716c]">To</label>
-          <input type="date" name="to" defaultValue={to ?? ""} className="mt-1 rounded-lg border border-[#e8e2d9] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]" />
+          <input type="date" name="to" defaultValue={to ?? ""} className="mt-1 rounded-xl border border-[var(--border)] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]" />
         </div>
         <div>
           <label className="block text-xs font-medium text-[#78716c]">
@@ -396,7 +420,7 @@ export default async function TimesheetsPage({
           <select
             name="client"
             defaultValue={client ?? ""}
-            className="mt-1 rounded-lg border border-[#e8e2d9] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
+            className="mt-1 rounded-xl border border-[var(--border)] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
           >
             <option value="">All participants</option>
             {clientOptions.map((c) => (
@@ -414,7 +438,7 @@ export default async function TimesheetsPage({
             <select
               name="branch"
               defaultValue={branch ?? ""}
-              className="mt-1 rounded-lg border border-[#e8e2d9] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
+              className="mt-1 rounded-xl border border-[var(--border)] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
             >
               <option value="">All branches</option>
               {branchOptions.map((b) => (
@@ -431,7 +455,7 @@ export default async function TimesheetsPage({
           <select
             name="staff"
             defaultValue={staff ?? ""}
-            className="mt-1 rounded-lg border border-[#e8e2d9] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
+            className="mt-1 rounded-xl border border-[var(--border)] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
           >
             <option value="">All workers</option>
             {staffOptions.map((w) => (
@@ -441,24 +465,24 @@ export default async function TimesheetsPage({
             ))}
           </select>
         </div>
-        <button className="rounded-lg bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90">
+        <button className="rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90">
           Filter
         </button>
         {hasFilter && (
-          <a href="/timesheets" className="rounded-lg border border-[#e8e2d9] px-4 py-2 text-sm font-semibold text-[#57534e] hover:bg-[#faf6ef]">
+          <a href="/timesheets" className="rounded-2xl border border-[var(--border)] bg-white px-4 py-2.5 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]">
             Clear
           </a>
         )}
         <a
           href={`/timesheets-doc/pdf${notesQs}`}
-          className="flex items-center gap-2 rounded-lg bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90"
+          className="flex items-center gap-2 rounded-2xl bg-[#003146] px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90"
         >
           <span className="material-symbols-rounded text-[18px]">download</span>
           Download shift notes PDF
         </a>
         <a
           href={`/timesheets-doc/pdf${notesQs}${notesQs ? "&" : "?"}mode=hours`}
-          className="flex items-center gap-2 rounded-lg border border-[var(--brand)] px-4 py-2 text-sm font-semibold text-[var(--brand)] transition hover:bg-blue-50"
+          className="flex items-center gap-2 rounded-2xl border border-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-[var(--brand)] transition hover:bg-[#eaf2ff]"
         >
           <span className="material-symbols-rounded text-[18px]">schedule</span>
           Download hours only PDF
@@ -467,28 +491,28 @@ export default async function TimesheetsPage({
           href={`/timesheets-doc${notesPrintQs}`}
           target="_blank"
           rel="noreferrer"
-          className="flex items-center gap-2 rounded-lg border border-[var(--border)] px-4 py-2 text-sm font-semibold text-[var(--text-secondary)] transition hover:bg-[#faf6ef]"
+          className="flex items-center gap-2 rounded-2xl border border-[var(--border)] bg-white px-4 py-2.5 text-sm font-semibold text-[var(--text-secondary)] transition hover:bg-[var(--background)]"
         >
           <span className="material-symbols-rounded text-[18px]">visibility</span>
           View on screen
         </a>
       </form>
 
-      <div className="overflow-x-auto rounded-[20px] border border-[#e8e2d9] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
+      <div className="overflow-x-auto rounded-[22px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
         <table className="w-full min-w-[820px] text-sm">
-          <thead className="border-b border-[#e8e2d9] bg-[#faf6ef] text-left text-xs uppercase tracking-wide text-[#78716c]">
+          <thead className="border-b border-[var(--border)] bg-[var(--background)] text-left text-xs uppercase tracking-wide text-[var(--text-muted)]">
             <tr>
-              <th className="px-5 py-3 font-medium">Worker</th>
-              <th className="px-5 py-3 font-medium">Participant</th>
-              <th className="px-5 py-3 font-medium">Date</th>
-              <th className="px-5 py-3 font-medium">Clocked</th>
-              <th className="px-5 py-3 font-medium">Worked</th>
-              <th className="px-5 py-3 font-medium">Mileage</th>
-              <th className="px-5 py-3 font-medium">Status</th>
-              <th className="px-5 py-3 font-medium"></th>
+              <th className="px-5 py-3 font-semibold">Worker</th>
+              <th className="px-5 py-3 font-semibold">Participant</th>
+              <th className="px-5 py-3 font-semibold">Date</th>
+              <th className="px-5 py-3 font-semibold">Clocked</th>
+              <th className="px-5 py-3 font-semibold">Worked</th>
+              <th className="px-5 py-3 font-semibold">Mileage</th>
+              <th className="px-5 py-3 font-semibold">Status</th>
+              <th className="px-5 py-3 font-semibold"></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#f1ece3]">
+          <tbody className="divide-y divide-[var(--border)]">
             {entries.map((entry) => {
               // A section heading, spanning the table. The queue gets the
               // amber treatment because it is the part with work in it.
@@ -608,21 +632,21 @@ export default async function TimesheetsPage({
                 id: s.id,
                 worker: s.staff
                   ? `${s.staff.firstName} ${s.staff.lastName}`
-                  : "—",
+                  : "-",
                 client: `${s.client.firstName} ${s.client.lastName}`,
                 dateLabel: fmtDate(s.start),
-                scheduledLabel: `${fmtTime(s.start)} – ${fmtTime(s.end)}`,
+                scheduledLabel: `${fmtTime(s.start)} - ${fmtTime(s.end)}`,
                 clockInTime: s.clockInAt ? hmInTz(s.clockInAt, tzForState(s.branch?.state ?? null)) : "",
                 clockOutTime: s.clockOutAt ? hmInTz(s.clockOutAt, tzForState(s.branch?.state ?? null)) : "",
-                clockInLabel: s.clockInAt ? fmtTime(s.clockInAt) : "—",
-                clockOutLabel: s.clockOutAt ? fmtTime(s.clockOutAt) : "—",
+                clockInLabel: s.clockInAt ? fmtTime(s.clockInAt) : "-",
+                clockOutLabel: s.clockOutAt ? fmtTime(s.clockOutAt) : "-",
                 netHours: net,
                 clockedHours: clockedNet,
                 breakHours: breakHrs,
                 breaks: s.pauses
                   .filter((p) => p.endAt)
                   .map(
-                    (p) => `${fmtTime(p.startAt)}–${fmtTime(p.endAt)}`,
+                    (p) => `${fmtTime(p.startAt)}-${fmtTime(p.endAt)}`,
                   ),
                 totalKm: km,
                 typedKm: s.mileageKm ?? null,
@@ -786,19 +810,19 @@ export default async function TimesheetsPage({
                   : null,
               };
               return (
-                <tr key={s.id} className="align-top hover:bg-[#faf6ef]">
+                <tr key={s.id} className="align-top hover:bg-[var(--background)]">
                   <td className="px-5 py-3">
                     {s.staff ? (
                       <div className="flex items-center gap-2">
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#f1ece3] text-xs font-semibold text-[#57534e]">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--brand)] text-xs font-bold text-white">
                           {initials(s.staff.firstName, s.staff.lastName)}
                         </span>
-                        <span className="whitespace-nowrap text-[#44403c]">
+                        <span className="whitespace-nowrap text-[var(--text-primary)]">
                           {s.staff.firstName} {s.staff.lastName}
                         </span>
                       </div>
                     ) : (
-                      "—"
+                      "-"
                     )}
                   </td>
                   <td className="px-5 py-3 text-[#57534e]">
@@ -828,11 +852,11 @@ export default async function TimesheetsPage({
                         >
                           schedule
                         </span>
-                        {fmtTime(s.clockInAt)}–
+                        {fmtTime(s.clockInAt)}-
                         {s.clockOutAt ? fmtTime(s.clockOutAt) : "…"}
                       </span>
                     ) : (
-                      <span className="text-[#a8a29e]">—</span>
+                      <span className="text-[var(--text-muted)]">-</span>
                     )}
                   </td>
                   <td className="px-5 py-3 font-medium text-[#44403c]">
@@ -881,12 +905,12 @@ export default async function TimesheetsPage({
                         {km.toFixed(1)} km
                       </span>
                     ) : (
-                      <span className="text-[#a8a29e]">—</span>
+                      <span className="text-[var(--text-muted)]">-</span>
                     )}
                   </td>
                   <td className="px-5 py-3">
                     {needsNotes ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-1 text-xs font-medium text-amber-700">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700">
                         <span
                           className="material-symbols-rounded text-[13px] leading-none"
                           style={{ fontVariationSettings: "'FILL' 1" }}
@@ -911,14 +935,14 @@ export default async function TimesheetsPage({
                           <form action={setApproval}>
                             <input type="hidden" name="shiftId" value={s.id} />
                             <input type="hidden" name="approval" value="APPROVED" />
-                            <button className="rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700">
+                            <button className="rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700">
                               Approve
                             </button>
                           </form>
                           <form action={setApproval}>
                             <input type="hidden" name="shiftId" value={s.id} />
                             <input type="hidden" name="approval" value="REJECTED" />
-                            <button className="rounded-md border border-[#d6cec2] px-2.5 py-1 text-xs font-semibold text-[#57534e] hover:bg-[#faf6ef]">
+                            <button className="rounded-xl border border-[var(--border)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]">
                               Reject
                             </button>
                           </form>
@@ -932,7 +956,7 @@ export default async function TimesheetsPage({
             })}
             {shifts.length === 0 && (
               <tr>
-                <td colSpan={8} className="px-5 py-10 text-center text-[#a8a29e]">
+                <td colSpan={8} className="px-5 py-10 text-center text-[var(--text-muted)]">
                   No completed shifts yet. Once a worker clocks out, timesheets
                   appear here.
                 </td>

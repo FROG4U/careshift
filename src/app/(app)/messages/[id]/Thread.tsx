@@ -504,7 +504,7 @@ export function Thread({
                 <div className="relative">
                   {/* Reply quote */}
                   {m.replyTo && (
-                    <div className={`mb-1 rounded-lg px-2.5 py-1 text-xs ${mine ? "bg-blue-100 text-blue-900" : "bg-[#e8e2d9] text-[#57534e]"}`}>
+                    <div className={`mb-1 rounded-xl px-2.5 py-1 text-xs ${mine ? "bg-blue-100 text-blue-900" : "bg-[var(--border)] text-[var(--text-secondary)]"}`}>
                       <span className="font-semibold">{m.replyTo.senderName}</span>{" "}
                       <span className="opacity-80">{m.replyTo.body.slice(0, 60)}</span>
                     </div>
@@ -691,7 +691,7 @@ export function Thread({
                 onClick={() => pickMention(mm.name)}
                 className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-[var(--background)]"
               >
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#f1ece3] text-[10px] font-semibold text-[#57534e]">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--brand)] text-[10px] font-semibold text-white">
                   {initialsFromName(mm.name)}
                 </span>
                 {mm.name}

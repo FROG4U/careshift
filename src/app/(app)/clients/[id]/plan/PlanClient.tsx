@@ -102,15 +102,16 @@ export function PlanClient({
 
       {/* Summary chips */}
       <div className="mb-5 flex flex-wrap gap-3">
-        <Chip label="Visits / week" value={String(slots.length)} icon="event_repeat" />
+        <Chip label="Visits / week" value={String(slots.length)} icon="event_repeat" tone="blue" />
         <Chip
           label="Hours / week"
           value={`${totalHours.toFixed(1)}h`}
           icon="schedule"
+          tone="dark"
           warn={weeklyHours != null && totalHours > weeklyHours}
           hint={weeklyHours != null ? `agreed ${weeklyHours}h` : undefined}
         />
-        <Chip label="Mileage / week" value={`${totalMileage.toFixed(0)} km`} icon="directions_car" />
+        <Chip label="Mileage / week" value={`${totalMileage.toFixed(0)} km`} icon="directions_car" tone="mint" />
       </div>
 
       {rates.length === 0 && (
@@ -127,7 +128,7 @@ export function PlanClient({
           return (
             <section
               key={day}
-              className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
+              className="overflow-hidden rounded-[22px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]"
             >
               <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3">
                 <h2 className="font-bold text-[var(--text-primary)]">{dayName}</h2>
@@ -206,7 +207,7 @@ export function PlanClient({
           onClick={() => setEditing(null)}
         >
           <div
-            className="mt-12 w-full max-w-md rounded-[20px] bg-white p-6 shadow-xl"
+            className="mt-12 w-full max-w-md rounded-[22px] bg-white p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
@@ -294,25 +295,43 @@ function Chip({
   icon,
   warn,
   hint,
+  tone = "blue",
 }: {
   label: string;
   value: string;
   icon: string;
   warn?: boolean;
   hint?: string;
+  tone?: "blue" | "mint" | "dark";
 }) {
+  const toneClass = warn
+    ? "border-[#f6e4bd] bg-[#fff4e0]"
+    : tone === "dark"
+      ? "border-[#003146] bg-[#003146]"
+      : tone === "mint"
+        ? "border-[#cceedd] bg-[#e9f9f0]"
+        : "border-[#d4e5ff] bg-[#eaf2ff]";
+  const isDark = tone === "dark" && !warn;
   return (
     <div
-      className={`flex items-center gap-3 rounded-[20px] border px-4 py-3 ${
-        warn ? "border-amber-200 bg-amber-50" : "border-[var(--border)] bg-white"
-      }`}
+      className={`flex items-center gap-3 rounded-[22px] border px-5 py-4 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)] ${toneClass}`}
     >
-      <span className={`material-symbols-rounded text-[22px] ${warn ? "text-amber-500" : "text-[var(--brand)]"}`}>
+      <span
+        className={`material-symbols-rounded text-[24px] ${
+          warn ? "text-amber-600" : isDark ? "text-[#f0b429]" : "text-[var(--brand)]"
+        }`}
+      >
         {icon}
       </span>
       <div>
-        <div className="text-lg font-bold text-[var(--text-primary)]">{value}</div>
-        <div className="text-xs text-[var(--text-secondary)]">
+        <div
+          className={`text-2xl font-extrabold ${
+            isDark ? "text-[#f0b429]" : "text-[var(--text-primary)]"
+          }`}
+        >
+          {value}
+        </div>
+        <div className={`text-xs ${isDark ? "text-white/70" : "text-[var(--text-secondary)]"}`}>
           {label}
           {hint ? ` · ${hint}` : ""}
         </div>

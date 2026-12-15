@@ -90,16 +90,24 @@ export default async function ClientProfilePage({
     sub?: string;
     tone?: "default" | "good" | "warn";
   }) => (
-    <div className="rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
+    <div
+      className={`rounded-[20px] border p-4 ${
+        tone === "good"
+          ? "bg-[#e9f9f0] border-[#cceedd]"
+          : tone === "warn"
+            ? "bg-[#ffeef0] border-[#f8d6db]"
+            : "bg-[#eaf2ff] border-[#d4e5ff]"
+      }`}
+    >
       <div className="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
         {label}
       </div>
       <div
-        className={`mt-1 text-2xl font-bold ${
+        className={`mt-1 text-3xl font-extrabold font-display ${
           tone === "good"
             ? "text-emerald-600"
             : tone === "warn"
-              ? "text-red-600"
+              ? "text-rose-600"
               : "text-[var(--text-primary)]"
         }`}
       >
@@ -120,25 +128,25 @@ export default async function ClientProfilePage({
       </Link>
 
       {/* Header */}
-      <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
+      <header className="mb-6 flex flex-wrap items-start justify-between gap-4 rounded-[22px] border border-[var(--border)] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
         <div className="flex items-center gap-4">
           <div className="flex h-14 w-14 items-center justify-center rounded-[20px] bg-[var(--brand)] text-lg font-bold text-white">
             {client.firstName[0]}
             {client.lastName[0]}
           </div>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+            <h1 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)] font-display">
               {client.firstName} {client.lastName}
             </h1>
             <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-[var(--text-secondary)]">
-              <span className="rounded-full bg-[var(--background)] px-2 py-0.5 text-xs font-semibold">
+              <span className="rounded-full bg-blue-100 px-2.5 py-1 text-xs font-semibold text-blue-700">
                 {AGREEMENT_LABELS[client.agreementType as AgreementType] ??
                   client.agreementType}
               </span>
               {client.ndisNumber && <span>{client.ndisNumber}</span>}
               {client.branch?.name && <span>· {client.branch.name}</span>}
               {!client.active && (
-                <span className="rounded-full bg-[#f1ece3] px-2 py-0.5 text-xs font-semibold text-[#78716c]">
+                <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700">
                   Archived
                 </span>
               )}
@@ -149,25 +157,25 @@ export default async function ClientProfilePage({
         <div className="flex flex-wrap gap-2">
           <Link
             href={`/clients/${client.id}/plan`}
-            className="rounded-2xl border border-[var(--border)] bg-white px-3.5 py-2 text-sm font-semibold text-[var(--text-primary)]"
+            className="rounded-full border border-[var(--border)] bg-white px-4 py-2 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]"
           >
             Weekly plan
           </Link>
           <Link
             href={`/clients/${client.id}/care-plan`}
-            className="rounded-2xl border border-[var(--border)] bg-white px-3.5 py-2 text-sm font-semibold text-[var(--text-primary)]"
+            className="rounded-full border border-[var(--border)] bg-white px-4 py-2 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]"
           >
             Care plan
           </Link>
           <Link
             href={`/clients/${client.id}/tasks`}
-            className="rounded-2xl border border-[var(--border)] bg-white px-3.5 py-2 text-sm font-semibold text-[var(--text-primary)]"
+            className="rounded-full border border-[var(--border)] bg-white px-4 py-2 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]"
           >
             Shift tasks
           </Link>
           <Link
             href={`/clients/${client.id}/team`}
-            className="rounded-2xl border border-[var(--border)] bg-white px-3.5 py-2 text-sm font-semibold text-[var(--text-primary)]"
+            className="rounded-full border border-[var(--border)] bg-white px-4 py-2 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]"
           >
             Team
           </Link>
@@ -176,7 +184,7 @@ export default async function ClientProfilePage({
           {isAdmin(session.role) && (
             <Link
               href={`/clients/${client.id}/qr`}
-              className="flex items-center gap-1.5 rounded-2xl border border-[var(--border)] bg-white px-3.5 py-2 text-sm font-semibold text-[var(--text-primary)]"
+              className="flex items-center gap-1.5 rounded-full bg-[#003146] px-4 py-2 text-sm font-bold text-white hover:opacity-90"
             >
               <span className="material-symbols-rounded text-[18px]">qr_code_2</span>
               Clock-in card
@@ -186,24 +194,31 @@ export default async function ClientProfilePage({
       </header>
 
       {/* ── Budget ── */}
-      <section className="mb-6 rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="font-semibold text-[var(--text-primary)]">
-              Plan budget
-            </h2>
-            <p className="text-sm text-[var(--text-secondary)]">
-              {budget.planStart && budget.planEnd
-                ? `${fmtDate(budget.planStart)} – ${fmtDate(budget.planEnd)}`
-                : "No plan dates set"}
-            </p>
+      <section className="mb-6 rounded-[22px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#e9f9f0] text-emerald-600">
+              <span className="material-symbols-rounded text-[20px]">
+                account_balance_wallet
+              </span>
+            </span>
+            <div>
+              <h2 className="font-bold text-[var(--text-primary)]">
+                Plan budget
+              </h2>
+              <p className="text-sm text-[var(--text-secondary)]">
+                {budget.planStart && budget.planEnd
+                  ? `${fmtDate(budget.planStart)} - ${fmtDate(budget.planEnd)}`
+                  : "No plan dates set"}
+              </p>
+            </div>
           </div>
           {used != null && (
-            <div className="text-right">
-              <div className="text-3xl font-bold text-[var(--text-primary)]">
+            <div className="rounded-2xl bg-[#003146] px-5 py-3 text-center">
+              <div className="text-3xl font-extrabold font-display text-[#f0b429]">
                 {used.toFixed(1)}%
               </div>
-              <div className="text-xs text-[var(--text-secondary)]">used</div>
+              <div className="text-xs font-semibold text-white/70">used</div>
             </div>
           )}
         </div>
@@ -243,7 +258,7 @@ export default async function ClientProfilePage({
             )}
             {used != null && used >= 90 && budget.remaining >= 0 && (
               <p className="mt-3 rounded-2xl bg-amber-50 px-3 py-2 text-sm font-medium text-amber-800">
-                Nearly exhausted — {aud(budget.remaining)} left.
+                Nearly exhausted - {aud(budget.remaining)} left.
               </p>
             )}
           </>
@@ -257,7 +272,7 @@ export default async function ClientProfilePage({
         {noRates && (
           <p className="mt-3 rounded-2xl bg-amber-50 px-3 py-2 text-sm text-amber-800">
             No charge rate set for{" "}
-            {AGREEMENT_LABELS[client.agreementType as AgreementType]} — delivered
+            {AGREEMENT_LABELS[client.agreementType as AgreementType]} - delivered
             support is counting as $0. Set rates in{" "}
             <Link href="/settings" className="font-semibold underline">
               Settings
@@ -269,8 +284,11 @@ export default async function ClientProfilePage({
 
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         {/* ── Recent activity ── */}
-        <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-          <h2 className="mb-4 font-semibold text-[var(--text-primary)]">
+        <section className="rounded-[22px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+          <h2 className="mb-4 flex items-center gap-2 font-bold text-[var(--text-primary)]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#eaf2ff] text-blue-600">
+              <span className="material-symbols-rounded text-[18px]">history</span>
+            </span>
             Recent support (90 days)
           </h2>
 
@@ -287,7 +305,7 @@ export default async function ClientProfilePage({
                 .map((s) => (
                   <div
                     key={s.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border)] px-3.5 py-2.5"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border)] px-3.5 py-2.5 hover:bg-[var(--background)]"
                   >
                     <div className="min-w-0">
                       <div className="text-sm font-semibold text-[var(--text-primary)]">
@@ -326,11 +344,14 @@ export default async function ClientProfilePage({
 
         {/* ── Side column ── */}
         <div className="space-y-6">
-          <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-            <h2 className="mb-3 font-semibold text-[var(--text-primary)]">
+          <section className="rounded-[22px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+            <h2 className="mb-3 flex items-center gap-2 font-bold text-[var(--text-primary)]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#fff4e0] text-amber-600">
+                <span className="material-symbols-rounded text-[18px]">payments</span>
+              </span>
               Charge rates
               {overridden && (
-                <span className="ml-2 rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-blue-700">
+                <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-bold text-blue-700">
                   custom
                 </span>
               )}
@@ -355,8 +376,11 @@ export default async function ClientProfilePage({
             </ul>
           </section>
 
-          <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-            <h2 className="mb-3 font-semibold text-[var(--text-primary)]">
+          <section className="rounded-[22px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+            <h2 className="mb-3 flex items-center gap-2 font-bold text-[var(--text-primary)]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#e9f9f0] text-emerald-600">
+                <span className="material-symbols-rounded text-[18px]">diversity_3</span>
+              </span>
               Support team
             </h2>
             {client.workers.length === 0 ? (
@@ -367,7 +391,7 @@ export default async function ClientProfilePage({
               <ul className="space-y-2">
                 {client.workers.map((w) => (
                   <li key={w.id} className="flex items-center gap-2 text-sm">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--background)] text-[11px] font-bold text-[var(--text-secondary)]">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--brand)] text-[11px] font-bold text-white">
                       {w.staff.firstName[0]}
                       {w.staff.lastName[0]}
                     </span>
@@ -378,8 +402,11 @@ export default async function ClientProfilePage({
             )}
           </section>
 
-          <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-            <h2 className="mb-3 font-semibold text-[var(--text-primary)]">
+          <section className="rounded-[22px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+            <h2 className="mb-3 flex items-center gap-2 font-bold text-[var(--text-primary)]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f0edff] text-violet-600">
+                <span className="material-symbols-rounded text-[18px]">event_upcoming</span>
+              </span>
               Coming up
             </h2>
             {upcoming.length === 0 ? (
@@ -409,8 +436,11 @@ export default async function ClientProfilePage({
             )}
           </section>
 
-          <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-            <h2 className="mb-3 font-semibold text-[var(--text-primary)]">
+          <section className="rounded-[22px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+            <h2 className="mb-3 flex items-center gap-2 font-bold text-[var(--text-primary)]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#ffeef0] text-rose-600">
+                <span className="material-symbols-rounded text-[18px]">badge</span>
+              </span>
               Details
             </h2>
             <dl className="space-y-2 text-sm">

@@ -59,16 +59,16 @@ export function GroupPanel({
       </button>
 
       <Sheet open={open} onClose={() => setOpen(false)} labelledBy="group-panel-title">
-        <h2 id="group-panel-title" className="text-lg font-bold text-[#1c1917]">
+        <h2 id="group-panel-title" className="text-lg font-bold text-[var(--text-primary)]">
           {title}
         </h2>
-        <p className="mt-0.5 text-sm text-[#78716c]">
+        <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
           {isGroup ? `${members.length} people` : "Direct message"}
         </p>
 
         {/* Members */}
         <div className="mt-4">
-          <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#78716c]">
+          <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
             People
           </div>
           <ul className="space-y-1">
@@ -77,22 +77,22 @@ export function GroupPanel({
                 key={m.id}
                 className="flex items-center gap-3 rounded-2xl px-2 py-2"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f1ece3] text-xs font-bold text-[#57534e]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--brand)] text-xs font-bold text-white">
                   {initialsFromName(m.name)}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-semibold text-[#1c1917]">
+                  <span className="block truncate text-sm font-semibold text-[var(--text-primary)]">
                     {m.name}
                     {m.id === meId && " (you)"}
                   </span>
-                  <span className="block text-xs text-[#78716c]">{m.role}</span>
+                  <span className="block text-xs text-[var(--text-secondary)]">{m.role}</span>
                 </span>
 
                 {isGroup && (m.id === meId || isOwner) && (
                   <form action={removeGroupMember}>
                     <input type="hidden" name="conversationId" value={conversationId} />
                     <input type="hidden" name="userId" value={m.id} />
-                    <button className="text-xs font-semibold text-[#a8a29e] hover:text-red-600">
+                    <button className="text-xs font-semibold text-[var(--text-muted)] hover:text-red-600">
                       {m.id === meId ? "Leave" : "Remove"}
                     </button>
                   </form>
@@ -114,11 +114,11 @@ export function GroupPanel({
                 }}
               >
                 <input type="hidden" name="conversationId" value={conversationId} />
-                <div className="mb-2 max-h-44 space-y-1 overflow-y-auto rounded-2xl border border-[#e8e2d9] p-1">
+                <div className="mb-2 max-h-44 space-y-1 overflow-y-auto rounded-2xl border border-[var(--border)] p-1">
                   {addable.map((d) => (
                     <label
                       key={d.id}
-                      className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-[#faf6ef]"
+                      className="flex cursor-pointer items-center gap-2 rounded-xl px-2 py-1.5 text-sm hover:bg-[var(--background)]"
                     >
                       <input
                         type="checkbox"
@@ -134,7 +134,7 @@ export function GroupPanel({
                         }
                       />
                       <span className="flex-1 truncate">{d.name}</span>
-                      <span className="text-xs text-[#a8a29e]">{d.role}</span>
+                      <span className="text-xs text-[var(--text-muted)]">{d.role}</span>
                     </label>
                   ))}
                 </div>
@@ -151,7 +151,7 @@ export function GroupPanel({
                       setAdding(false);
                       setPicked([]);
                     }}
-                    className="rounded-2xl px-4 py-2.5 text-sm font-semibold text-[#78716c]"
+                    className="rounded-2xl px-4 py-2.5 text-sm font-semibold text-[var(--text-secondary)]"
                   >
                     Cancel
                   </button>
@@ -160,7 +160,7 @@ export function GroupPanel({
             ) : (
               <button
                 onClick={() => setAdding(true)}
-                className="w-full rounded-2xl border border-[#d6cec2] px-4 py-2.5 text-sm font-semibold text-[#44403c]"
+                className="w-full rounded-2xl border border-[var(--border)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)]"
               >
                 + Add people
               </button>
@@ -169,14 +169,14 @@ export function GroupPanel({
         )}
 
         {/* Archive / delete */}
-        <div className="mt-5 space-y-2 border-t border-[#f1ece3] pt-4">
+        <div className="mt-5 space-y-2 border-t border-[var(--border)] pt-4">
           <form action={toggleArchive}>
             <input type="hidden" name="conversationId" value={conversationId} />
-            <button className="w-full rounded-2xl border border-[#d6cec2] px-4 py-2.5 text-sm font-semibold text-[#44403c]">
+            <button className="w-full rounded-2xl border border-[var(--border)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)]">
               {archived ? "Unarchive" : "Archive"} this conversation
             </button>
           </form>
-          <p className="text-center text-[11px] text-[#a8a29e]">
+          <p className="text-center text-[11px] text-[var(--text-muted)]">
             Archiving only hides it for you.
           </p>
 
@@ -201,8 +201,8 @@ export function GroupPanel({
           )}
 
           {!isGroup && (
-            <p className="text-center text-[11px] text-[#a8a29e]">
-              Direct messages can&apos;t be deleted — both people keep the record.
+            <p className="text-center text-[11px] text-[var(--text-muted)]">
+              Direct messages can&apos;t be deleted - both people keep the record.
             </p>
           )}
         </div>

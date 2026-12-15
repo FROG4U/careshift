@@ -46,18 +46,23 @@ export default async function NewIncidentPage() {
     <div className="space-y-4 p-4">
       <Link
         href="/my-shifts/incidents"
-        className="inline-flex items-center gap-1 text-sm font-medium text-[#78716c]"
+        className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--text-secondary)]"
       >
         <span className="material-symbols-rounded text-[18px]">arrow_back</span>
         My reports
       </Link>
 
-      <div className="rounded-[20px] bg-[var(--brand)]/5 p-4">
-        <h1 className="text-lg font-bold text-[#1c1917]">Report an incident</h1>
-        <p className="mt-1 text-sm text-[#57534e]">
-          Fill this in as soon as you safely can. If someone is in danger,
-          call <strong>000</strong> first.
-        </p>
+      <div className="flex items-start gap-3 rounded-[22px] border border-[#f8d6db] bg-[#ffeef0] p-4">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-rose-100 text-rose-600">
+          <span className="material-symbols-rounded text-[22px]">report</span>
+        </span>
+        <div>
+          <h1 className="font-display text-lg font-extrabold text-[var(--text-primary)]">Report an incident</h1>
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">
+            Fill this in as soon as you safely can. If someone is in danger,
+            call <strong>000</strong> first.
+          </p>
+        </div>
       </div>
 
       <IncidentForm participants={participants} shifts={shifts} />

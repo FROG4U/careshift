@@ -30,10 +30,10 @@ const STYLE: Record<
   LiveStatus,
   { label: string; chip: string; dot: string }
 > = {
-  UPCOMING: { label: "Upcoming", chip: "bg-blue-50 text-blue-700", dot: "bg-blue-400" },
-  AWAITING: { label: "Awaiting clock-in", chip: "bg-amber-50 text-amber-700", dot: "bg-amber-400" },
-  LATE: { label: "Late — not clocked in", chip: "bg-red-100 text-red-700", dot: "bg-red-500" },
-  ON_SHIFT: { label: "On shift", chip: "bg-emerald-50 text-emerald-700", dot: "bg-emerald-500" },
+  UPCOMING: { label: "Upcoming", chip: "bg-blue-100 text-blue-700", dot: "bg-blue-400" },
+  AWAITING: { label: "Awaiting clock-in", chip: "bg-amber-100 text-amber-700", dot: "bg-amber-400" },
+  LATE: { label: "Late - not clocked in", chip: "bg-rose-100 text-rose-700", dot: "bg-rose-500" },
+  ON_SHIFT: { label: "On shift", chip: "bg-green-100 text-green-700", dot: "bg-emerald-500" },
   OVERRUN: { label: "Overrunning", chip: "bg-orange-100 text-orange-700", dot: "bg-orange-500" },
 };
 
@@ -87,7 +87,7 @@ export function LiveShiftsView({ shifts }: { shifts: LiveShift[] }) {
             </span>
           </h1>
           <p className="text-sm text-[var(--text-secondary)]">
-            Shifts from 10 min before start to 30 min after — auto-refreshing. Late
+            Shifts from 10 min before start to 30 min after - auto-refreshing. Late
             or overrunning workers are reminded automatically.
           </p>
         </div>
@@ -99,7 +99,7 @@ export function LiveShiftsView({ shifts }: { shifts: LiveShift[] }) {
       </header>
 
       {sorted.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-[20px] border border-[var(--border)] bg-white py-16 text-center shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
+        <div className="flex flex-col items-center justify-center rounded-[22px] border border-[var(--border)] bg-white py-16 text-center shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
           <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-[20px] bg-[var(--pastel-green)]">
             <span className="material-symbols-rounded text-[28px] text-green-600">check_circle</span>
           </div>
@@ -121,8 +121,8 @@ export function LiveShiftsView({ shifts }: { shifts: LiveShift[] }) {
             return (
               <div
                 key={s.id}
-                className={`overflow-hidden rounded-[20px] border bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] ${
-                  attention ? "border-red-200" : "border-[var(--border)]"
+                className={`overflow-hidden rounded-[22px] border bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)] ${
+                  attention ? "border-rose-200" : "border-[var(--border)]"
                 }`}
               >
                 <button
@@ -133,7 +133,7 @@ export function LiveShiftsView({ shifts }: { shifts: LiveShift[] }) {
                   <div className="min-w-0 flex-1">
                     <div className="font-semibold text-[var(--text-primary)]">{s.worker}</div>
                     <div className="truncate text-sm text-[var(--text-secondary)]">
-                      {s.client} · {time(s.startIso, s.timeZone)}–{time(s.endIso, s.timeZone)}
+                      {s.client} · {time(s.startIso, s.timeZone)}-{time(s.endIso, s.timeZone)}
                     </div>
                   </div>
                   <div className="text-right">
@@ -209,9 +209,9 @@ export function LiveShiftsView({ shifts }: { shifts: LiveShift[] }) {
                         />
                         {hasWorkerLoc ? (
                           <div className="mt-3 grid grid-cols-3 gap-3">
-                            <Metric icon="my_location" label="Worker seen" value={s.workerSeenIso ? ago(s.workerSeenIso) : "—"} />
-                            <Metric icon="straighten" label="Distance" value={`${km!.toFixed(1)} km`} />
-                            <Metric icon="directions_car" label="~ Drive time" value={`${eta} min`} />
+                            <Metric icon="my_location" label="Worker seen" value={s.workerSeenIso ? ago(s.workerSeenIso) : "-"} tone="blue" />
+                            <Metric icon="straighten" label="Distance" value={`${km!.toFixed(1)} km`} tone="violet" />
+                            <Metric icon="directions_car" label="~ Drive time" value={`${eta} min`} tone="mint" />
                           </div>
                         ) : (
                           <p className="mt-3 rounded-2xl bg-amber-50 px-3 py-2.5 text-sm text-amber-800">
@@ -232,20 +232,29 @@ export function LiveShiftsView({ shifts }: { shifts: LiveShift[] }) {
   );
 }
 
+const METRIC_TONE: Record<string, { box: string; icon: string }> = {
+  blue: { box: "bg-[#eaf2ff] border-[#d4e5ff]", icon: "text-blue-600" },
+  violet: { box: "bg-[#f0edff] border-[#ddd5f7]", icon: "text-violet-600" },
+  mint: { box: "bg-[#e9f9f0] border-[#cceedd]", icon: "text-emerald-600" },
+};
+
 function Metric({
   icon,
   label,
   value,
+  tone = "blue",
 }: {
   icon: string;
   label: string;
   value: string;
+  tone?: "blue" | "violet" | "mint";
 }) {
+  const t = METRIC_TONE[tone];
   return (
-    <div className="rounded-2xl border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-center">
-      <span className="material-symbols-rounded text-[18px] text-[var(--brand)]">{icon}</span>
+    <div className={`rounded-2xl border px-3 py-2.5 text-center ${t.box}`}>
+      <span className={`material-symbols-rounded text-[18px] ${t.icon}`}>{icon}</span>
       <div className="text-sm font-bold text-[var(--text-primary)]">{value}</div>
-      <div className="text-[10px] uppercase tracking-wide text-[var(--text-muted)]">{label}</div>
+      <div className="text-[10px] uppercase tracking-wide text-[var(--text-secondary)]">{label}</div>
     </div>
   );
 }

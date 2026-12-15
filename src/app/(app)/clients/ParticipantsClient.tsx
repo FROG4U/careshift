@@ -464,7 +464,7 @@ export function ParticipantsClient({
       </div>
 
       {/* Active / Archived tabs */}
-      <div className="mb-4 inline-flex rounded-2xl border border-[var(--border)] bg-white p-1">
+      <div className="mb-4 inline-flex gap-2">
         {(
           [
             ["ACTIVE", "Active", activeCount],
@@ -474,10 +474,10 @@ export function ParticipantsClient({
           <button
             key={key}
             onClick={() => setStatus(key)}
-            className={`rounded-lg px-4 py-1.5 text-sm font-semibold transition ${
+            className={`rounded-full px-4 py-2 text-sm transition ${
               status === key
-                ? "bg-[var(--brand)] text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
-                : "text-[var(--text-secondary)] hover:bg-[var(--background)]"
+                ? "bg-[#003146] text-white font-bold"
+                : "border border-[var(--border)] bg-white font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]"
             }`}
           >
             {label}{" "}
@@ -497,10 +497,10 @@ export function ParticipantsClient({
             <button
               key={t}
               onClick={() => setFilter(t)}
-              className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
+              className={`rounded-full px-4 py-2 text-sm transition ${
                 active
-                  ? "bg-[var(--brand)] text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
-                  : "bg-white border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--background)]"
+                  ? "bg-[#003146] text-white font-bold"
+                  : "bg-white border border-[var(--border)] font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]"
               }`}
             >
               {label}{" "}
@@ -512,9 +512,9 @@ export function ParticipantsClient({
         })}
       </div>
 
-      <div className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
+      <div className="overflow-hidden rounded-[22px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
         <table className="w-full text-sm">
-          <thead className="border-b border-[var(--border)] bg-[var(--background)] text-left text-xs uppercase tracking-wide text-[var(--text-secondary)]">
+          <thead className="border-b border-[var(--border)] bg-[var(--background)] text-left text-xs uppercase tracking-wide text-[var(--text-muted)]">
             <tr>
               <th className="px-5 py-3 font-medium">Participant</th>
               <th className="px-5 py-3 font-medium">Agreement</th>
@@ -528,10 +528,10 @@ export function ParticipantsClient({
             {visible.map((c) => {
               const at = c.agreementType as AgreementType;
               return (
-                <tr key={c.id} className="hover:bg-[var(--background)]">
+                <tr key={c.id} className="transition hover:bg-[var(--background)]">
                   <td className="px-5 py-3">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-50 text-xs font-semibold text-blue-700">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--brand)] text-xs font-bold text-white">
                         {initials(c.firstName, c.lastName)}
                       </span>
                       <div>
@@ -560,7 +560,7 @@ export function ParticipantsClient({
                   </td>
                   <td className="px-5 py-3">
                     {c.weeklyHours != null ? (
-                      <span className="rounded-full bg-[var(--pastel-green)] px-2.5 py-0.5 text-xs font-semibold text-green-700">
+                      <span className="rounded-full bg-green-100 px-2.5 py-1 text-xs font-semibold text-green-700">
                         {c.weeklyHours}h / week
                       </span>
                     ) : (
@@ -647,7 +647,7 @@ export function ParticipantsClient({
       {/* Add / edit modal */}
       {editing && (
         <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#1c1917]/40 p-4">
-          <div className="mt-12 w-full max-w-lg rounded-[20px] bg-white p-6 shadow-xl">
+          <div className="mt-12 w-full max-w-lg rounded-[22px] bg-white p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-bold text-[var(--text-primary)]">
                 {isNew ? "New participant" : "Edit participant"}

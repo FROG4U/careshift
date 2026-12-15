@@ -125,43 +125,50 @@ export default async function SalesPage({
     value: string;
     sub?: string;
     tone?: "revenue" | "cost" | "profit";
-  }) => (
-    <div
-      className={`rounded-[20px] p-5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] ${
-        tone === "profit"
-          ? "bg-[var(--brand)] text-white"
-          : "border border-[var(--border)] bg-white"
-      }`}
-    >
+  }) => {
+    const dark = tone === "profit";
+    const tile =
+      tone === "profit"
+        ? "border-[#003146] bg-[#003146] text-white"
+        : tone === "revenue"
+          ? "bg-[#eaf2ff] border-[#d4e5ff]"
+          : tone === "cost"
+            ? "bg-[#fff4e0] border-[#f6e4bd]"
+            : "bg-[#f0edff] border-[#ddd5f7]";
+    return (
       <div
-        className={`text-xs font-semibold uppercase tracking-wide ${
-          tone === "profit" ? "text-white/70" : "text-[var(--text-muted)]"
-        }`}
+        className={`rounded-[22px] border p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)] ${tile}`}
       >
-        {label}
-      </div>
-      <div
-        className={`mt-1 text-3xl font-bold ${
-          tone === "profit"
-            ? "text-white"
-            : tone === "cost"
-              ? "text-orange-600"
-              : "text-[var(--text-primary)]"
-        }`}
-      >
-        {value}
-      </div>
-      {sub && (
         <div
-          className={`mt-1 text-xs ${
-            tone === "profit" ? "text-white/70" : "text-[var(--text-secondary)]"
+          className={`text-xs font-semibold uppercase tracking-wide ${
+            dark ? "text-white/70" : "text-[var(--text-muted)]"
           }`}
         >
-          {sub}
+          {label}
         </div>
-      )}
-    </div>
-  );
+        <div
+          className={`mt-1 font-display text-4xl font-extrabold tabular-nums leading-tight ${
+            dark
+              ? "text-[#f0b429]"
+              : tone === "cost"
+                ? "text-orange-600"
+                : "text-[var(--text-primary)]"
+          }`}
+        >
+          {value}
+        </div>
+        {sub && (
+          <div
+            className={`mt-1 text-xs ${
+              dark ? "text-white/70" : "text-[var(--text-secondary)]"
+            }`}
+          >
+            {sub}
+          </div>
+        )}
+      </div>
+    );
+  };
 
   return (
     <div className="mx-auto max-w-6xl p-6 lg:p-8">
@@ -194,10 +201,10 @@ export default async function SalesPage({
             <Link
               key={p}
               href={qs({ period: p, offset: 0 })}
-              className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
+              className={`rounded-full px-4 py-2 text-sm transition ${
                 !custom && period === p
-                  ? "bg-[var(--brand)] text-white"
-                  : "bg-white text-[var(--text-secondary)] hover:bg-[var(--background)]"
+                  ? "bg-[#003146] font-bold text-white"
+                  : "border border-[var(--border)] bg-white font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]"
               }`}
             >
               {p === "week" ? "Weekly" : p === "month" ? "Monthly" : "Yearly"}
@@ -209,14 +216,14 @@ export default async function SalesPage({
               <span className="mx-1 h-5 w-px bg-[var(--border)]" />
               <Link
                 href={qs({ offset: offset + 1 })}
-                className="rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-[var(--text-secondary)]"
+                className="rounded-full border border-[var(--border)] bg-white px-4 py-2 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]"
               >
                 ← Previous
               </Link>
               {offset > 0 && (
                 <Link
                   href={qs({ offset: offset - 1 })}
-                  className="rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-[var(--text-secondary)]"
+                  className="rounded-full border border-[var(--border)] bg-white px-4 py-2 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]"
                 >
                   Next →
                 </Link>
@@ -226,12 +233,12 @@ export default async function SalesPage({
 
           {custom && (
             <>
-              <span className="rounded-full bg-[var(--brand)] px-3.5 py-1.5 text-sm font-semibold text-white">
+              <span className="rounded-full bg-[#003146] px-4 py-2 text-sm font-bold text-white">
                 {rangeLabel(from, to)}
               </span>
               <Link
                 href={qs({ period: "month", offset: 0 })}
-                className="rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-[var(--text-secondary)]"
+                className="rounded-full border border-[var(--border)] bg-white px-4 py-2 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]"
               >
                 Clear dates
               </Link>
@@ -242,7 +249,7 @@ export default async function SalesPage({
         {/* Custom range + participant + branch */}
         <form
           method="get"
-          className="flex flex-wrap items-end gap-2 rounded-[20px] border border-[var(--border)] bg-white p-3"
+          className="flex flex-wrap items-end gap-2 rounded-[22px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]"
         >
           <label className="text-xs font-semibold text-[var(--text-secondary)]">
             From
@@ -361,9 +368,14 @@ export default async function SalesPage({
       )}
 
       {/* Trend */}
-      <section className="mb-6 rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
+      <section className="mb-6 rounded-[22px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="font-semibold text-[var(--text-primary)]">
+          <h2 className="flex items-center gap-2.5 font-bold text-[var(--text-primary)]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e9f9f0]">
+              <span className="material-symbols-rounded text-[20px] text-[#16a34a]">
+                trending_up
+              </span>
+            </span>
             Income vs cost
           </h2>
           <div className="flex items-center gap-3 text-xs">
@@ -406,6 +418,8 @@ export default async function SalesPage({
       <div className="grid gap-6 lg:grid-cols-2">
         <Breakdown
           title="Profit by participant"
+          icon="groups"
+          iconChip="bg-[#f0edff] text-[#7c3aed]"
           rows={byClient}
           metric={(t) => t.profit}
           format={(t) => aud(t.profit)}
@@ -415,6 +429,8 @@ export default async function SalesPage({
         />
         <Breakdown
           title="Cost by worker"
+          icon="badge"
+          iconChip="bg-[#fff4e0] text-orange-600"
           rows={byWorker}
           metric={(t) => t.cost}
           format={(t) => aud(t.cost)}
@@ -434,6 +450,8 @@ export default async function SalesPage({
 
 function Breakdown({
   title,
+  icon,
+  iconChip = "bg-[#eaf2ff] text-[#2563a8]",
   rows,
   metric,
   format,
@@ -441,6 +459,8 @@ function Breakdown({
   bar = "bg-[var(--brand)]",
 }: {
   title: string;
+  icon?: string;
+  iconChip?: string;
   rows: [string, MarginTotals][];
   metric: (t: MarginTotals) => number;
   format: (t: MarginTotals) => string;
@@ -450,8 +470,15 @@ function Breakdown({
   const peak = Math.max(1, ...rows.map(([, t]) => Math.abs(metric(t))));
 
   return (
-    <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-      <h2 className="mb-4 font-semibold text-[var(--text-primary)]">{title}</h2>
+    <section className="rounded-[22px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+      <h2 className="mb-4 flex items-center gap-2.5 font-bold text-[var(--text-primary)]">
+        {icon && (
+          <span className={`flex h-9 w-9 items-center justify-center rounded-full ${iconChip}`}>
+            <span className="material-symbols-rounded text-[20px]">{icon}</span>
+          </span>
+        )}
+        {title}
+      </h2>
       {rows.length === 0 ? (
         <p className="text-sm text-[var(--text-secondary)]">Nothing yet.</p>
       ) : (

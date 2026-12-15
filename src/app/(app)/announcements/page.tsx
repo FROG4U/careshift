@@ -43,15 +43,20 @@ export default async function AnnouncementsPage() {
 
   return (
     <div className="mx-auto max-w-4xl p-6 lg:p-8">
-      <header className="mb-5">
-        <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-          Send Message
-        </h1>
-        <p className="text-sm text-[var(--text-secondary)]">
-          An announcement reaches people as a notification, then as a
-          full-screen message they have to open and close. You can see exactly
-          who has read it.
-        </p>
+      <header className="mb-5 flex items-center gap-3">
+        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#ffeef0] text-rose-500">
+          <span className="material-symbols-rounded text-[24px]">campaign</span>
+        </span>
+        <div>
+          <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+            Send Message
+          </h1>
+          <p className="text-sm text-[var(--text-secondary)]">
+            An announcement reaches people as a notification, then as a
+            full-screen message they have to open and close. You can see exactly
+            who has read it.
+          </p>
+        </div>
       </header>
 
       <SendForm
@@ -68,7 +73,7 @@ export default async function AnnouncementsPage() {
         </h2>
 
         {sent.length === 0 ? (
-          <p className="rounded-[20px] border border-dashed border-[var(--border)] p-8 text-center text-sm text-[var(--text-muted)]">
+          <p className="rounded-[22px] border border-dashed border-[var(--border)] p-8 text-center text-sm text-[var(--text-muted)]">
             Nothing sent yet.
           </p>
         ) : (
@@ -82,7 +87,7 @@ export default async function AnnouncementsPage() {
               return (
                 <li
                   key={b.id}
-                  className="rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
+                  className="rounded-[22px] border border-[var(--border)] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
@@ -102,8 +107,8 @@ export default async function AnnouncementsPage() {
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
                           pct === 100
-                            ? "bg-emerald-50 text-emerald-700"
-                            : "bg-amber-50 text-amber-700"
+                            ? "bg-emerald-100 text-emerald-700"
+                            : "bg-amber-100 text-amber-700"
                         }`}
                       >
                         {read.length}/{b.recipients.length} read

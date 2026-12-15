@@ -69,7 +69,7 @@ export default async function CommsReportPage({
 
       <form
         method="GET"
-        className="mb-5 rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
+        className="mb-5 rounded-[22px] border border-[var(--border)] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]"
       >
         <input type="hidden" name="run" value="1" />
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -143,8 +143,13 @@ export default async function CommsReportPage({
 
       {report && (
         <>
-          <section className="mb-4 rounded-[20px] border border-[var(--border)] bg-[var(--background)] p-4">
-            <h2 className="text-sm font-bold text-[var(--text-primary)]">
+          <section className="mb-4 rounded-[22px] border border-[#d4e5ff] bg-[#eaf2ff] p-5">
+            <h2 className="flex items-center gap-2.5 text-sm font-bold text-[var(--text-primary)]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/70">
+                <span className="material-symbols-rounded text-[20px] text-[#2563a8]">
+                  summarize
+                </span>
+              </span>
               Summary · {report.rangeLabel}
             </h2>
             <ul className="mt-1 space-y-0.5 text-sm text-[var(--text-secondary)]">
@@ -168,8 +173,15 @@ export default async function CommsReportPage({
           </section>
 
           {report.keyPoints.length > 0 && (
-            <section className="mb-4 rounded-[20px] border border-amber-200 bg-amber-50 p-4">
-              <h2 className="text-sm font-bold text-amber-900">Key points</h2>
+            <section className="mb-4 rounded-[22px] border border-[#f6e4bd] bg-[#fff4e0] p-5">
+              <h2 className="flex items-center gap-2.5 text-sm font-bold text-amber-900">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/70">
+                  <span className="material-symbols-rounded text-[20px] text-amber-600">
+                    push_pin
+                  </span>
+                </span>
+                Key points
+              </h2>
               <ul className="mt-2 space-y-2">
                 {report.keyPoints.map((m) => (
                   <li key={m.id} className="border-l-2 border-amber-500 pl-3">
@@ -187,8 +199,13 @@ export default async function CommsReportPage({
             </section>
           )}
 
-          <section className="rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-            <h2 className="mb-2 text-sm font-bold text-[var(--text-primary)]">
+          <section className="rounded-[22px] border border-[var(--border)] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+            <h2 className="mb-3 flex items-center gap-2.5 text-sm font-bold text-[var(--text-primary)]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f0edff]">
+                <span className="material-symbols-rounded text-[20px] text-[#7c3aed]">
+                  forum
+                </span>
+              </span>
               Full record
             </h2>
             {report.messages.length === 0 ? (

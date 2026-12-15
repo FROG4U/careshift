@@ -34,13 +34,10 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-[20px] border border-[var(--border,#e5e7eb)] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-      <h2 className="mb-3 flex items-center gap-2 text-base font-bold text-[#1c1917]">
-        <span
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white"
-          style={{ background: "var(--brand)" }}
-        >
-          <span className="material-symbols-rounded text-[18px]">{icon}</span>
+    <section className="rounded-[22px] border border-[var(--border,#e8e2d9)] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+      <h2 className="mb-3 flex items-center gap-2.5 font-display text-base font-bold text-[#1c1917]">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-[#eaf2f1] text-[var(--brand)]">
+          <span className="material-symbols-rounded text-[20px]">{icon}</span>
         </span>
         {title}
       </h2>
@@ -66,9 +63,12 @@ function Never({ children }: { children: React.ReactNode }) {
 
 function Key({ children }: { children: React.ReactNode }) {
   return (
-    <p className="rounded-2xl bg-[#faf6ef] px-3 py-2 text-sm font-medium text-[#292524]">
-      {children}
-    </p>
+    <div className="flex gap-2 rounded-2xl bg-[#eef6f1] px-3.5 py-2.5 text-sm font-medium text-[#1f3d33] ring-1 ring-[#d6e8de]">
+      <span className="material-symbols-rounded mt-0.5 shrink-0 text-[18px] text-[var(--brand)]">
+        check_circle
+      </span>
+      <span>{children}</span>
+    </div>
   );
 }
 
@@ -79,8 +79,8 @@ function Key({ children }: { children: React.ReactNode }) {
  */
 function Example({ label, children }: { label?: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border-l-4 border-[var(--brand)] bg-[#faf6ef] px-3.5 py-2.5">
-      <p className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#78716c]">
+    <div className="rounded-2xl border border-amber-200 bg-amber-50 px-3.5 py-2.5">
+      <p className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-amber-700">
         <span className="material-symbols-rounded text-[15px]">lightbulb</span>
         {label ?? "For example"}
       </p>

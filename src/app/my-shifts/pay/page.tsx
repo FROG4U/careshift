@@ -122,57 +122,59 @@ export default async function MyPayPage() {
 
   const unpaidCount = lines.filter((l) => l.needsNotes).length;
   const approved = period?.status === "APPROVED";
-  const dateRange = `${fmtInTz(start, tz, { day: "numeric", month: "short" })} – ${fmtInTz(end, tz, { day: "numeric", month: "short" })}`;
+  const dateRange = `${fmtInTz(start, tz, { day: "numeric", month: "short" })} - ${fmtInTz(end, tz, { day: "numeric", month: "short" })}`;
 
   return (
     <div className="space-y-4 p-4">
       {/* Headline */}
-      <div className="rounded-[20px] bg-[var(--brand)] p-5 text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-        <div className="text-xs font-semibold uppercase tracking-wide opacity-70">
+      <div className="rounded-[22px] bg-[#003146] p-5 text-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+        <div className="text-xs font-semibold uppercase tracking-wide text-white/70">
           {approved ? "Approved pay" : "Pay so far this period"}
         </div>
-        <div className="mt-1 text-4xl font-bold">{money(totals.total)}</div>
-        <div className="mt-1 text-sm opacity-80">{dateRange}</div>
+        <div className="mt-1 font-display text-4xl font-extrabold text-[#f0b429]">{money(totals.total)}</div>
+        <div className="mt-1 text-sm text-white/80">{dateRange}</div>
 
         <div className="mt-4 grid grid-cols-3 gap-2 border-t border-white/20 pt-3 text-center">
           <div>
             <div className="text-lg font-bold">{totals.hours.toFixed(1)}</div>
-            <div className="text-[11px] uppercase opacity-70">Hours</div>
+            <div className="text-[11px] uppercase text-white/70">Hours</div>
           </div>
           <div>
             <div className="text-lg font-bold">{shifts.length}</div>
-            <div className="text-[11px] uppercase opacity-70">Shifts</div>
+            <div className="text-[11px] uppercase text-white/70">Shifts</div>
           </div>
           <div>
             <div className="text-lg font-bold">{totals.km.toFixed(0)}</div>
-            <div className="text-[11px] uppercase opacity-70">km</div>
+            <div className="text-[11px] uppercase text-white/70">km</div>
           </div>
         </div>
       </div>
 
       {/* Breakdown of the total */}
-      <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
+      <div className="rounded-[22px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
         <div className="flex justify-between py-1.5 text-sm">
-          <span className="text-[#78716c]">Shift pay</span>
-          <span className="font-semibold text-[#1c1917]">
+          <span className="text-[var(--text-secondary)]">Shift pay</span>
+          <span className="font-semibold text-[var(--text-primary)]">
             {money(totals.wages)}
           </span>
         </div>
         <div className="flex justify-between py-1.5 text-sm">
-          <span className="text-[#78716c]">Mileage</span>
-          <span className="font-semibold text-[#1c1917]">
+          <span className="text-[var(--text-secondary)]">Mileage</span>
+          <span className="font-semibold text-[var(--text-primary)]">
             {money(totals.mileage)}
           </span>
         </div>
-        <div className="mt-1 flex justify-between border-t border-[#f1ece3] pt-2.5 text-base">
-          <span className="font-semibold text-[#44403c]">Total</span>
-          <span className="font-bold text-[#1c1917]">{money(totals.total)}</span>
+        <div className="mt-1 flex justify-between border-t border-[var(--border)] pt-2.5 text-base">
+          <span className="font-semibold text-[var(--text-primary)]">Total</span>
+          <span className="font-bold text-[var(--text-primary)]">{money(totals.total)}</span>
         </div>
       </div>
 
       {unpaidCount > 0 && (
-        <div className="flex items-start gap-2 rounded-[20px] border border-amber-200 bg-amber-50 p-4">
-          <span className="material-symbols-rounded text-amber-600">warning</span>
+        <div className="flex items-start gap-2.5 rounded-[22px] border border-[#f6e4bd] bg-[#fff4e0] p-4">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700">
+            <span className="material-symbols-rounded text-[20px]">warning</span>
+          </span>
           <p className="text-sm text-amber-800">
             <strong>
               {unpaidCount} shift{unpaidCount === 1 ? "" : "s"} still need shift
@@ -186,27 +188,31 @@ export default async function MyPayPage() {
 
       {/* Every shift that counts towards it */}
       <section>
-        <h2 className="mb-2 px-1 text-sm font-bold uppercase tracking-wide text-[#78716c]">
+        <h2 className="mb-2 px-1 text-xs font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
           Shifts in this period
         </h2>
 
         {lines.length === 0 ? (
-          <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-8 text-center text-sm text-[#a8a29e]">
-            No completed shifts in this period yet.
+          <div className="rounded-[22px] border border-[var(--border)] bg-white p-10 text-center shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eaf2ff] text-[#2a6f8a]">
+              <span className="material-symbols-rounded text-[30px]">payments</span>
+            </span>
+            <p className="mt-3 font-bold text-[var(--text-primary)]">Nothing to show yet</p>
+            <p className="mt-1 text-sm text-[var(--text-muted)]">No completed shifts in this period yet.</p>
           </div>
         ) : (
           <div className="space-y-2.5">
             {lines.map(({ shift: s, line, needsNotes }) => (
               <div
                 key={s.id}
-                className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
+                className="rounded-[22px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="font-semibold text-[#1c1917]">
+                    <div className="font-bold text-[var(--text-primary)]">
                       {s.client.firstName} {s.client.lastName}
                     </div>
-                    <div className="text-xs text-[#78716c]">
+                    <div className="text-xs text-[var(--text-secondary)]">
                       {fmtInTz(s.start, tz, {
                         weekday: "short",
                         day: "numeric",
@@ -217,7 +223,7 @@ export default async function MyPayPage() {
                         hour: "numeric",
                         minute: "2-digit",
                       })}{" "}
-                      –{" "}
+                      -{" "}
                       {fmtInTz(s.end, tz, {
                         hour: "numeric",
                         minute: "2-digit",
@@ -225,7 +231,7 @@ export default async function MyPayPage() {
                     </div>
                   </div>
                   <div className="shrink-0 text-right">
-                    <div className="font-bold text-[#1c1917]">
+                    <div className="font-display text-lg font-extrabold text-[var(--text-primary)]">
                       {money(line.pay)}
                     </div>
                     {needsNotes && (
@@ -237,14 +243,14 @@ export default async function MyPayPage() {
                 </div>
 
                 <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
-                  <span className="rounded-md bg-[#f1ece3] px-2 py-1 font-medium text-[#57534e]">
+                  <span className="rounded-full bg-[#eaf2ff] px-2.5 py-1 font-semibold text-[#2a6f8a]">
                     {line.hours.toFixed(2)} h × {money(line.rate)}
                   </span>
-                  <span className="rounded-md bg-[#f1ece3] px-2 py-1 font-medium text-[#57534e]">
+                  <span className="rounded-full bg-[#e9f9f0] px-2.5 py-1 font-semibold text-emerald-700">
                     {DAY_TYPE_LABELS[line.dayType as DayType]}
                   </span>
                   {line.km > 0 && (
-                    <span className="rounded-md bg-violet-50 px-2 py-1 font-medium text-violet-700">
+                    <span className="rounded-full bg-violet-100 px-2.5 py-1 font-semibold text-violet-700">
                       {line.km.toFixed(1)} km
                     </span>
                   )}
@@ -255,7 +261,7 @@ export default async function MyPayPage() {
         )}
       </section>
 
-      <p className="px-1 pb-2 text-center text-xs text-[#a8a29e]">
+      <p className="px-1 pb-2 text-center text-xs text-[var(--text-muted)]">
         {approved
           ? "This pay run has been approved by the office."
           : "This is an estimate based on your completed shifts. The office checks and approves every pay run before it's paid."}

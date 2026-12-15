@@ -5,9 +5,9 @@ import { fmtDateTime, initials } from "@/lib/format";
 import { approveSwap, rejectSwap } from "./actions";
 
 const statusStyle: Record<string, string> = {
-  PENDING: "bg-amber-50 text-amber-700",
-  APPROVED: "bg-emerald-50 text-emerald-700",
-  REJECTED: "bg-red-50 text-red-700",
+  PENDING: "bg-amber-100 text-amber-700",
+  APPROVED: "bg-emerald-100 text-emerald-700",
+  REJECTED: "bg-rose-100 text-rose-700",
   CANCELLED: "bg-[#f1ece3] text-[#78716c]",
 };
 
@@ -45,14 +45,19 @@ export default async function SwapsPage({
 
   return (
     <div className="p-6 lg:p-8 max-w-4xl mx-auto">
-      <header className="mb-6">
-        <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-          Shift Swaps
-        </h1>
-        <p className="text-sm text-[var(--text-secondary)]">
-          Workers can hand a shift to another worker allocated to the same
-          participant. Swaps only take effect once you approve them.
-        </p>
+      <header className="mb-6 flex items-center gap-3">
+        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#eaf2ff] text-blue-600">
+          <span className="material-symbols-rounded text-[24px]">swap_horiz</span>
+        </span>
+        <div>
+          <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+            Shift Swaps
+          </h1>
+          <p className="text-sm text-[var(--text-secondary)]">
+            Workers can hand a shift to another worker allocated to the same
+            participant. Swaps only take effect once you approve them.
+          </p>
+        </div>
       </header>
 
       {/* Search */}
@@ -66,8 +71,11 @@ export default async function SwapsPage({
       </form>
 
       {/* Pending */}
-      <section className="mb-6 overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-        <div className="border-b border-[var(--border)] px-5 py-3">
+      <section className="mb-6 overflow-hidden rounded-[22px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+        <div className="flex items-center gap-2.5 border-b border-[var(--border)] px-5 pt-5 pb-4">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#fff4e0] text-amber-600">
+            <span className="material-symbols-rounded text-[20px]">pending_actions</span>
+          </span>
           <h2 className="font-bold text-[var(--text-primary)]">
             Awaiting approval{" "}
             <span className="font-medium text-[var(--text-muted)]">
@@ -149,8 +157,11 @@ export default async function SwapsPage({
 
       {/* History */}
       {decided.length > 0 && (
-        <section className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-          <div className="border-b border-[var(--border)] px-5 py-3">
+        <section className="overflow-hidden rounded-[22px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+          <div className="flex items-center gap-2.5 border-b border-[var(--border)] px-5 pt-5 pb-4">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f0edff] text-violet-600">
+              <span className="material-symbols-rounded text-[20px]">history</span>
+            </span>
             <h2 className="font-bold text-[var(--text-primary)]">Recent decisions</h2>
           </div>
           <ul className="divide-y divide-[var(--border)]">

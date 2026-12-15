@@ -74,7 +74,7 @@ export default async function IncidentDetailPage({
             {incidentLabel(incident.type)}
           </h1>
           {incident.reportable && (
-            <span className="rounded-full bg-red-50 px-2.5 py-1 text-xs font-bold text-red-700">
+            <span className="rounded-full bg-red-100 px-2.5 py-1 text-xs font-bold text-red-700">
               NDIS reportable
             </span>
           )}
@@ -104,7 +104,15 @@ export default async function IncidentDetailPage({
       )}
 
       <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
-        <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
+        <div className="rounded-[22px] border border-[#e8e2d9] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+          <h2 className="mb-1 flex items-center gap-2.5 font-bold text-[#1c1917]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eaf2ff]">
+              <span className="material-symbols-rounded text-[20px] text-[#2563a8]">
+                description
+              </span>
+            </span>
+            Report details
+          </h2>
           <Row label="What happened">{incident.description}</Row>
           <Row label="When">{fmtDateTime(incident.occurredAt)}</Row>
           {incident.location && <Row label="Where">{incident.location}</Row>}
@@ -187,8 +195,15 @@ export default async function IncidentDetailPage({
         </div>
 
         <div className="space-y-5">
-          <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-            <h2 className="mb-3 font-semibold text-[#1c1917]">Who</h2>
+          <div className="rounded-[22px] border border-[#e8e2d9] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+            <h2 className="mb-3 flex items-center gap-2.5 font-bold text-[#1c1917]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e9f9f0]">
+                <span className="material-symbols-rounded text-[20px] text-[#16a34a]">
+                  group
+                </span>
+              </span>
+              Who
+            </h2>
             <Row label="Participant">
               {incident.client
                 ? `${incident.client.firstName} ${incident.client.lastName}`
@@ -209,10 +224,17 @@ export default async function IncidentDetailPage({
 
           <form
             action={updateIncident}
-            className="rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
+            className="rounded-[22px] border border-[#e8e2d9] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]"
           >
             <input type="hidden" name="id" value={incident.id} />
-            <h2 className="mb-3 font-semibold text-[#1c1917]">Office review</h2>
+            <h2 className="mb-3 flex items-center gap-2.5 font-bold text-[#1c1917]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f0edff]">
+                <span className="material-symbols-rounded text-[20px] text-[#7c3aed]">
+                  rate_review
+                </span>
+              </span>
+              Office review
+            </h2>
 
             <label className="mb-1.5 block text-sm font-semibold text-[#44403c]">
               Status
@@ -240,7 +262,7 @@ export default async function IncidentDetailPage({
               className="mb-3 w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm"
             />
 
-            <button className="w-full rounded-lg bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white">
+            <button className="w-full rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90">
               Save review
             </button>
 

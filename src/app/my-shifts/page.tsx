@@ -112,34 +112,41 @@ export default async function MyShiftsPage() {
     return (
       <Link
         href={`/my-shifts/shift/${s.id}`}
-        className={`flex items-center gap-3 rounded-[22px] border bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_10px_26px_-16px_rgba(28,25,23,0.18)] transition active:scale-[0.99] ${
+        className={`flex items-center gap-4 rounded-[22px] border bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)] transition active:scale-[0.99] ${
           onShift
             ? "border-emerald-300 ring-2 ring-emerald-100"
             : isActive
               ? "border-[var(--brand)]/30 ring-2 ring-[var(--brand)]/10"
-              : "border-[#e8e2d9]"
+              : "border-[var(--border)]"
         }`}
       >
         {/* Day + start time, in the branch's local clock */}
-        <div className="w-[52px] shrink-0 rounded-[20px] border border-[#efe8dc] bg-[#faf6ef] py-1.5 text-center">
-          <div className="text-[10px] font-extrabold uppercase tracking-wide text-[#a8a29e]">
+        <div
+          className={`w-[54px] shrink-0 rounded-[18px] border py-2 text-center ${
+            onShift
+              ? "border-[#cceedd] bg-[#e9f9f0]"
+              : "border-[#d4e5ff] bg-[#eaf2ff]"
+          }`}
+        >
+          <div className="text-[10px] font-extrabold uppercase tracking-wide text-[#78716c]">
             {fmtInTz(s.start, tz, { weekday: "short" })}
           </div>
-          <div className="font-display text-[19px] font-extrabold leading-none text-[#1c1917]">
+          <div className="font-display text-[20px] font-extrabold leading-none text-[var(--text-primary)]">
             {fmtInTz(s.start, tz, { day: "numeric" })}
           </div>
         </div>
 
         <div className="min-w-0 flex-1">
-          <div className="truncate text-[15px] font-bold text-[#1c1917]">
+          <div className="truncate text-[15px] font-bold text-[var(--text-primary)]">
             {s.client.firstName} {s.client.lastName}
           </div>
-          <div className="mt-0.5 truncate text-[13.5px] font-semibold text-[#78716c]">
+          <div className="mt-0.5 flex items-center gap-1 truncate text-[13.5px] font-semibold text-[var(--text-secondary)]">
+            <span className="material-symbols-rounded text-[15px] text-[var(--text-muted)]">schedule</span>
             {fmtInTz(s.start, tz, { hour: "numeric", minute: "2-digit" })} -{" "}
             {fmtInTz(s.end, tz, { hour: "numeric", minute: "2-digit" })}
           </div>
           {s.client.address && (
-            <div className="mt-1 flex items-center gap-1 truncate text-xs text-[#a8a29e]">
+            <div className="mt-1 flex items-center gap-1 truncate text-xs text-[var(--text-muted)]">
               <span className="material-symbols-rounded text-[14px]">place</span>
               <span className="truncate">{s.client.address}</span>
             </div>
@@ -147,15 +154,15 @@ export default async function MyShiftsPage() {
         </div>
 
         {onShift ? (
-          <span className="shrink-0 rounded-full bg-emerald-500 px-2.5 py-1 text-[11px] font-bold text-white">
+          <span className="shrink-0 rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-700">
             ON SHIFT
           </span>
         ) : done ? (
-          <span className="material-symbols-rounded shrink-0 text-[20px] text-emerald-500">
+          <span className="material-symbols-rounded shrink-0 text-[22px] text-emerald-500">
             task_alt
           </span>
         ) : (
-          <span className="material-symbols-rounded shrink-0 text-[#cfc7ba]">
+          <span className="material-symbols-rounded shrink-0 text-[var(--text-muted)]">
             chevron_right
           </span>
         )}
@@ -176,10 +183,10 @@ export default async function MyShiftsPage() {
     return (
       <section>
         <div className="mb-2.5 flex items-baseline justify-between px-1">
-          <h2 className="font-display text-[13px] font-extrabold uppercase tracking-wider text-[#a8a29e]">
+          <h2 className="font-display text-[13px] font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
             {title}
           </h2>
-          <span className="text-xs font-semibold text-[#a8a29e]">
+          <span className="text-xs font-semibold text-[var(--text-muted)]">
             {subtitle ? `${subtitle} · ` : ""}
             {rows.length} shift{rows.length === 1 ? "" : "s"}
           </span>
@@ -224,11 +231,13 @@ export default async function MyShiftsPage() {
       {offers.length > 0 && (
         <Link
           href="/my-shifts/pending"
-          className="flex items-center justify-between rounded-[22px] border border-[#f1d9a8] bg-[#fdf6e9] px-4 py-3.5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]"
+          className="flex items-center justify-between rounded-[22px] border border-[#f6e4bd] bg-[#fff4e0] px-4 py-3.5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]"
         >
-          <span className="flex items-center gap-2 text-sm font-bold text-[#92610e]">
-            <span className="material-symbols-rounded text-[20px]">
-              pending_actions
+          <span className="flex items-center gap-2.5 text-sm font-bold text-[#92610e]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-100 text-amber-700">
+              <span className="material-symbols-rounded text-[20px]">
+                pending_actions
+              </span>
             </span>
             {offers.length} new shift offer{offers.length === 1 ? "" : "s"} to
             review
@@ -241,22 +250,22 @@ export default async function MyShiftsPage() {
 
       {myDuties.length > 0 && (
         <section>
-          <h2 className="mb-2 px-1 font-display text-sm font-extrabold text-[#1c1917]">
+          <h2 className="mb-2 px-1 font-display text-sm font-extrabold text-[var(--text-primary)]">
             Meetings &amp; training
           </h2>
-          <ul className="space-y-2">
+          <ul className="space-y-2.5">
             {myDuties.map((d) => (
               <li
                 key={d.id}
-                className="rounded-[22px] border border-[#cfe0e6] bg-[#f0f6f8] p-4"
+                className="rounded-[22px] border border-[#ddd5f7] bg-[#f0edff] p-4"
               >
-                <div className="text-[11px] font-extrabold uppercase tracking-wide text-[#2a6f8a]">
+                <div className="text-[11px] font-extrabold uppercase tracking-wide text-violet-700">
                   {DUTY_LABELS[d.duty.kind as DutyKind] ?? d.duty.kind}
                 </div>
-                <div className="text-base font-bold text-[#1c1917]">
+                <div className="text-base font-bold text-[var(--text-primary)]">
                   {d.duty.title}
                 </div>
-                <div className="text-sm font-medium text-[#78716c]">
+                <div className="text-sm font-medium text-[var(--text-secondary)]">
                   {fmtInTz(d.duty.start, tz, {
                     weekday: "short",
                     day: "numeric",
@@ -267,12 +276,12 @@ export default async function MyShiftsPage() {
                   {fmtInTz(d.duty.end, tz, { hour: "numeric", minute: "2-digit" })}
                 </div>
                 {d.duty.location && (
-                  <div className="mt-1 text-sm text-[#57534e]">
+                  <div className="mt-1 text-sm text-[var(--text-secondary)]">
                     📍 <Linkify text={d.duty.location} />
                   </div>
                 )}
                 {d.duty.notes && (
-                  <div className="mt-1 text-sm italic text-[#78716c]">
+                  <div className="mt-1 text-sm italic text-[var(--text-secondary)]">
                     <Linkify text={d.duty.notes} />
                   </div>
                 )}
@@ -296,14 +305,19 @@ export default async function MyShiftsPage() {
       <Group title="Later" rows={later} />
 
       {mine.length === 0 && (
-        <div className="rounded-[22px] border border-[#e8e2d9] bg-white p-8 text-center text-sm text-[#a8a29e]">
-          No shifts booked in. New shifts appear here once the office sends
-          them to you.
+        <div className="rounded-[22px] border border-[var(--border)] bg-white p-10 text-center shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eaf2ff] text-[#2a6f8a]">
+            <span className="material-symbols-rounded text-[30px]">event_available</span>
+          </span>
+          <p className="mt-3 font-bold text-[var(--text-primary)]">No shifts booked in</p>
+          <p className="mt-1 text-sm text-[var(--text-muted)]">
+            New shifts appear here once the office sends them to you.
+          </p>
         </div>
       )}
 
       {today.length === 0 && mine.length > 0 && (
-        <p className="px-1 text-center text-xs text-[#a8a29e]">
+        <p className="px-1 text-center text-xs text-[var(--text-muted)]">
           Nothing on today - your next shift is further down.
         </p>
       )}

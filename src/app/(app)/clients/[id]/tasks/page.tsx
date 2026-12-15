@@ -48,15 +48,20 @@ export default async function ClientTasksPage({
         {client.firstName} {client.lastName}
       </Link>
 
-      <header className="mb-5">
-        <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-          Shift tasks
-        </h1>
-        <p className="text-sm text-[var(--text-secondary)]">
-          What workers need to do on {client.firstName}&apos;s shifts. They tick
-          each one off as they go, and it&apos;s recorded on the completed shift
-          and in the shift notes.
-        </p>
+      <header className="mb-5 flex items-center gap-3">
+        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#e9f9f0] text-emerald-600">
+          <span className="material-symbols-rounded text-[24px]">checklist</span>
+        </span>
+        <div>
+          <h1 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)] font-display">
+            Shift tasks
+          </h1>
+          <p className="text-sm text-[var(--text-secondary)]">
+            What workers need to do on {client.firstName}&apos;s shifts. They tick
+            each one off as they go, and it&apos;s recorded on the completed shift
+            and in the shift notes.
+          </p>
+        </div>
       </header>
 
       <TaskTemplates

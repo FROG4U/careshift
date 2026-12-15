@@ -274,10 +274,10 @@ function NewChat({
                 key={u.id}
                 onClick={() => (mode === "DIRECT" ? setPicked([u.id]) : toggle(u.id))}
                 className={`flex w-full items-center gap-3 rounded-2xl px-2 py-2 text-left transition ${
-                  on ? "bg-blue-50" : "hover:bg-[var(--background)]"
+                  on ? "bg-[#eaf2ff]" : "hover:bg-[var(--background)]"
                 }`}
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f1ece3] text-xs font-semibold text-[#57534e]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--brand)] text-xs font-semibold text-white">
                   {initialsFromName(u.name)}
                 </span>
                 <span className="flex-1">
@@ -314,7 +314,7 @@ function NewChat({
 
         {mode === "DIRECT" && (
           <p className="mt-2 text-center text-[11px] text-[var(--text-muted)]">
-            You get one direct chat per person — if you already have one with
+            You get one direct chat per person - if you already have one with
             them, this opens it rather than starting a second.
           </p>
         )}

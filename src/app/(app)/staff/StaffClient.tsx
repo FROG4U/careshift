@@ -75,9 +75,9 @@ const EMPTY: StaffRow = {
 function ClearanceBadge({ expiry }: { expiry: string }) {
   const days = daysUntil(expiry || null);
   if (days === null) return <span className="text-xs text-[var(--text-muted)]">No clearance</span>;
-  if (days < 0) return <span className="rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700">Expired</span>;
-  if (days <= 30) return <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">{days}d left</span>;
-  return <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">Current</span>;
+  if (days < 0) return <span className="rounded-full bg-rose-100 px-2.5 py-1 text-xs font-semibold text-rose-700">Expired</span>;
+  if (days <= 30) return <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700">{days}d left</span>;
+  return <span className="rounded-full bg-green-100 px-2.5 py-1 text-xs font-semibold text-green-700">Current</span>;
 }
 
 const money = (n: number | null | undefined) => (n != null && n > 0 ? `$${n.toFixed(2)}` : "—");
@@ -165,7 +165,7 @@ export function StaffClient({
 
       {/* Active / Archived tabs + branch filter */}
       <div className="mb-4 flex flex-wrap items-center gap-3">
-      <div className="inline-flex rounded-2xl border border-[var(--border)] bg-white p-1">
+      <div className="inline-flex gap-2">
         {(
           [
             ["ACTIVE", "Active", activeCount],
@@ -175,10 +175,10 @@ export function StaffClient({
           <button
             key={key}
             onClick={() => setStatus(key)}
-            className={`rounded-lg px-4 py-1.5 text-sm font-semibold transition ${
+            className={`rounded-full px-4 py-2 text-sm transition ${
               status === key
-                ? "bg-[var(--brand)] text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
-                : "text-[var(--text-secondary)] hover:bg-[var(--background)]"
+                ? "bg-[#003146] text-white font-bold"
+                : "border border-[var(--border)] bg-white font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]"
             }`}
           >
             {label}{" "}
@@ -217,9 +217,9 @@ export function StaffClient({
         )}
       </div>
 
-      <div className="overflow-x-auto rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
+      <div className="overflow-x-auto rounded-[22px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
         <table className="w-full text-sm">
-          <thead className="border-b border-[var(--border)] bg-[var(--background)] text-left text-xs uppercase tracking-wide text-[var(--text-secondary)]">
+          <thead className="border-b border-[var(--border)] bg-[var(--background)] text-left text-xs uppercase tracking-wide text-[var(--text-muted)]">
             <tr>
               <th className="px-5 py-3 font-medium">Name</th>
               <th className="px-5 py-3 font-medium">Level</th>
@@ -233,10 +233,10 @@ export function StaffClient({
           </thead>
           <tbody className="divide-y divide-[var(--border)]">
             {visible.map((s) => (
-              <tr key={s.id} className="cursor-pointer hover:bg-[var(--background)]" onClick={() => open(s)}>
+              <tr key={s.id} className="cursor-pointer transition hover:bg-[var(--background)]" onClick={() => open(s)}>
                 <td className="px-5 py-3">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f1ece3] text-xs font-semibold text-[#57534e]">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--brand)] text-xs font-bold text-white">
                       {initials(s.firstName, s.lastName)}
                     </span>
                     <div>
@@ -254,15 +254,15 @@ export function StaffClient({
                 <td className="px-5 py-3">
                   <div className="flex flex-col items-start gap-1">
                     {s.payLevelName ? (
-                      <span className="rounded-full bg-[var(--pastel-blue)] px-2.5 py-0.5 text-xs font-semibold text-blue-700">{s.payLevelName}</span>
+                      <span className="rounded-full bg-blue-100 px-2.5 py-1 text-xs font-semibold text-blue-700">{s.payLevelName}</span>
                     ) : (
                       <span className="text-xs text-amber-600">Not set</span>
                     )}
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
+                      className={`rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide ${
                         s.employmentType === "CASUAL"
-                          ? "bg-orange-50 text-orange-700"
-                          : "bg-[#f1ece3] text-[#57534e]"
+                          ? "bg-amber-100 text-amber-700"
+                          : "bg-violet-100 text-violet-700"
                       }`}
                     >
                       {s.employmentType === "CASUAL" ? "Casual +25%" : "Permanent"}
@@ -332,7 +332,7 @@ export function StaffClient({
 
       {editing && (
         <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#1c1917]/40 p-4">
-          <div className="mt-12 w-full max-w-2xl rounded-[20px] bg-white p-6 shadow-xl">
+          <div className="mt-12 w-full max-w-2xl rounded-[22px] bg-white p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-bold text-[var(--text-primary)]">{isNew ? "New staff member" : "Edit staff member"}</h2>
               <button onClick={() => setEditing(null)} className="text-[var(--text-muted)] hover:text-[var(--text-primary)]">✕</button>

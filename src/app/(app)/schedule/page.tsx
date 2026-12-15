@@ -150,7 +150,7 @@ export default async function SchedulePage({
   const rangeLabel = `${start.toLocaleDateString("en-AU", {
     day: "numeric",
     month: "short",
-  })} – ${addDays(start, dayCount - 1).toLocaleDateString("en-AU", {
+  })} - ${addDays(start, dayCount - 1).toLocaleDateString("en-AU", {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -327,33 +327,38 @@ export default async function SchedulePage({
   return (
     <div className="p-6 lg:p-8">
       <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#1c1917]">
-            Schedule
-          </h1>
-          <p className="text-sm text-[#78716c]">
-            {selectedBranch
-              ? `${selectedBranch.name} · ${customRange ? "" : "week of "}${rangeLabel}`
-              : "Create a branch schedule to start rostering"}
-          </p>
+        <div className="flex items-center gap-3">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#eaf2ff] text-[#2563a8]">
+            <span className="material-symbols-rounded text-[24px]">calendar_month</span>
+          </span>
+          <div>
+            <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+              Schedule
+            </h1>
+            <p className="text-sm text-[var(--text-secondary)]">
+              {selectedBranch
+                ? `${selectedBranch.name} · ${customRange ? "" : "week of "}${rangeLabel}`
+                : "Create a branch schedule to start rostering"}
+            </p>
+          </div>
         </div>
         {selected && (
           <div className="flex items-center gap-2">
             <Link
               href={nav(prevWeek)}
-              className="rounded-lg border border-[#d6cec2] px-3 py-2 text-sm font-medium text-[#57534e] hover:bg-[#faf6ef]"
+              className="rounded-full border border-[var(--border)] bg-white px-3 py-2 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]"
             >
               ←
             </Link>
             <Link
               href={nav()}
-              className="rounded-lg border border-[#d6cec2] px-3 py-2 text-sm font-medium text-[#57534e] hover:bg-[#faf6ef]"
+              className="rounded-full border border-[var(--border)] bg-white px-4 py-2 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]"
             >
               Today
             </Link>
             <Link
               href={nav(nextWeek)}
-              className="rounded-lg border border-[#d6cec2] px-3 py-2 text-sm font-medium text-[#57534e] hover:bg-[#faf6ef]"
+              className="rounded-full border border-[var(--border)] bg-white px-3 py-2 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]"
             >
               →
             </Link>
@@ -373,7 +378,7 @@ export default async function SchedulePage({
         <form
           method="get"
           action="/schedule"
-          className="mb-4 flex flex-wrap items-end gap-3 rounded-[20px] border border-[#e8e2d9] bg-white p-3 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
+          className="mb-4 flex flex-wrap items-end gap-3 rounded-[22px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]"
         >
           <input type="hidden" name="branch" value={selected} />
 
@@ -383,7 +388,7 @@ export default async function SchedulePage({
               type="date"
               name="from"
               defaultValue={from ?? ""}
-              className="mt-1 block rounded-lg border border-[#d6cec2] px-2.5 py-1.5 text-sm text-[#44403c] outline-none focus:border-[var(--brand)]"
+              className="mt-1 block rounded-xl border border-[var(--border)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand)]"
             />
           </label>
           <label className="text-xs font-medium text-[#78716c]">
@@ -392,7 +397,7 @@ export default async function SchedulePage({
               type="date"
               name="to"
               defaultValue={to ?? ""}
-              className="mt-1 block rounded-lg border border-[#d6cec2] px-2.5 py-1.5 text-sm text-[#44403c] outline-none focus:border-[var(--brand)]"
+              className="mt-1 block rounded-xl border border-[var(--border)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand)]"
             />
           </label>
 
@@ -401,7 +406,7 @@ export default async function SchedulePage({
             <select
               name="staff"
               defaultValue={staffFilter ?? ""}
-              className="mt-1 block min-w-40 rounded-lg border border-[#d6cec2] px-2.5 py-1.5 text-sm text-[#44403c] outline-none focus:border-[var(--brand)]"
+              className="mt-1 block min-w-40 rounded-xl border border-[var(--border)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand)]"
             >
               <option value="">All workers</option>
               {allStaff.map((s) => (
@@ -417,7 +422,7 @@ export default async function SchedulePage({
             <select
               name="client"
               defaultValue={clientFilter ?? ""}
-              className="mt-1 block min-w-40 rounded-lg border border-[#d6cec2] px-2.5 py-1.5 text-sm text-[#44403c] outline-none focus:border-[var(--brand)]"
+              className="mt-1 block min-w-40 rounded-xl border border-[var(--border)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand)]"
             >
               <option value="">All participants</option>
               {allClients.map((c) => (
@@ -428,13 +433,13 @@ export default async function SchedulePage({
             </select>
           </label>
 
-          <button className="rounded-lg bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90">
+          <button className="rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90">
             Apply
           </button>
           {filtersOn && (
             <Link
               href={`/schedule?branch=${selected}`}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-[#78716c] hover:bg-[#faf6ef]"
+              className="rounded-2xl px-3 py-2 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]"
             >
               Clear
             </Link>
@@ -485,11 +490,11 @@ export default async function SchedulePage({
           </p>
         </>
       ) : (
-        <div className="rounded-[20px] border border-dashed border-[#d6cec2] bg-white p-12 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-[20px] bg-teal-50 text-2xl">
+        <div className="rounded-[22px] border border-dashed border-[var(--border)] bg-white p-12 text-center">
+          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eaf2ff] text-2xl">
             🗓️
           </div>
-          <h2 className="text-lg font-semibold text-[#1c1917]">
+          <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
             No schedules yet
           </h2>
           <p className="mx-auto mt-1 max-w-sm text-sm text-[#78716c]">

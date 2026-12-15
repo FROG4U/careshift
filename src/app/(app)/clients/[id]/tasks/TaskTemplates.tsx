@@ -233,7 +233,7 @@ export function TaskTemplates({
           ) : (
             <li
               key={t.id}
-              className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
+              className="flex flex-wrap items-start justify-between gap-3 rounded-[22px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]"
             >
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
@@ -241,7 +241,7 @@ export function TaskTemplates({
                     {t.title}
                   </span>
                   {t.reminder && (
-                    <span className="flex items-center gap-1 rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-blue-700">
+                    <span className="flex items-center gap-1 rounded-full bg-blue-100 px-2.5 py-1 text-[11px] font-semibold text-blue-700">
                       <span className="material-symbols-rounded text-[13px]">
                         notifications_active
                       </span>
@@ -281,7 +281,7 @@ export function TaskTemplates({
       </ul>
 
       {templates.length === 0 && !adding && (
-        <div className="rounded-2xl border border-[var(--border)] bg-white p-8 text-center text-sm text-[var(--text-secondary)]">
+        <div className="rounded-[22px] border border-[var(--border)] bg-white p-8 text-center text-sm text-[var(--text-secondary)] shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
           No tasks set yet. Add one and it appears on this participant&apos;s
           shifts for workers to tick off.
         </div>

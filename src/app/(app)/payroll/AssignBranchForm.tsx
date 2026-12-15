@@ -22,7 +22,7 @@ export function AssignBranchForm({
       <select
         value={branchId}
         onChange={(e) => setBranchId(e.target.value)}
-        className="rounded-lg border border-red-200 bg-white px-2 py-1 text-xs outline-none"
+        className="rounded-2xl border border-[var(--border)] bg-white px-3 py-2 text-xs outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/15"
       >
         <option value="">Choose a branch</option>
         {branches.map((b) => (
@@ -44,7 +44,7 @@ export function AssignBranchForm({
             router.refresh();
           });
         }}
-        className="rounded-lg bg-red-600 px-3 py-1 text-xs font-semibold text-white disabled:opacity-50"
+        className="rounded-2xl bg-[var(--brand)] px-4 py-2 text-xs font-bold text-white transition hover:opacity-90 disabled:opacity-50"
       >
         {pending ? "Assigning…" : `Assign ${ids.length} to this branch`}
       </button>

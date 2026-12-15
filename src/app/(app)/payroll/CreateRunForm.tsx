@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { createPayrollPeriod } from "./actions";
 
 const input =
-  "mt-1 block rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-sm outline-none focus:border-[var(--brand)]";
+  "mt-1 block rounded-2xl border border-[var(--border)] px-3 py-2 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/15";
 
 /**
  * Create a pay run, or one per branch from the All branches view.
@@ -44,7 +44,7 @@ export function CreateRunForm({
   }
 
   return (
-    <div className="mb-5 rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
+    <div className="mb-5 rounded-[22px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
       <form ref={formRef} action={submit} className="flex flex-wrap items-end gap-3">
         <label className="block text-xs font-medium text-[var(--text-secondary)]">
           Pay period from
@@ -56,7 +56,7 @@ export function CreateRunForm({
         </label>
         <button
           disabled={pending}
-          className="rounded-2xl bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90 disabled:opacity-60"
+          className="rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)] transition hover:opacity-90 disabled:opacity-60"
         >
           {pending ? "Creating…" : scope === "all" ? "+ Create for every branch" : "+ Create pay run"}
         </button>
@@ -65,10 +65,10 @@ export function CreateRunForm({
         </span>
       </form>
       {error && (
-        <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>
+        <p className="mt-3 rounded-2xl bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>
       )}
       {notes.length > 0 && (
-        <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">
+        <p className="mt-3 rounded-2xl bg-amber-50 px-3 py-2 text-sm text-amber-800">
           Created the rest. Skipped: {notes.join("; ")}.
         </p>
       )}

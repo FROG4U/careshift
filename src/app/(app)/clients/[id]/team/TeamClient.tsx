@@ -51,7 +51,7 @@ export function TeamClient({
         </button>
       </header>
 
-      <section className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
+      <section className="overflow-hidden rounded-[22px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
         <div className="border-b border-[var(--border)] px-5 py-3">
           <h2 className="font-bold text-[var(--text-primary)]">
             Allocated workers{" "}
@@ -63,7 +63,7 @@ export function TeamClient({
 
         {allocated.length === 0 ? (
           <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-            <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-[20px] bg-amber-50">
+            <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-[20px] bg-[#fff4e0] border border-[#f6e4bd]">
               <span className="material-symbols-rounded text-[28px] text-amber-500">
                 group_off
               </span>
@@ -78,8 +78,8 @@ export function TeamClient({
         ) : (
           <ul className="divide-y divide-[var(--border)]">
             {allocated.map((m) => (
-              <li key={m.id} className="flex items-center gap-3 px-5 py-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f1ece3] text-xs font-semibold text-[#57534e]">
+              <li key={m.id} className="flex items-center gap-3 px-5 py-3 transition hover:bg-[var(--background)]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--brand)] text-xs font-bold text-white">
                   {initialsFromName(m.name)}
                 </span>
                 <div className="flex-1 min-w-0">
@@ -115,7 +115,7 @@ export function TeamClient({
           onClick={() => setPicking(false)}
         >
           <div
-            className="mt-12 w-full max-w-md rounded-[20px] bg-white p-6 shadow-xl"
+            className="mt-12 w-full max-w-md rounded-[22px] bg-white p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
@@ -146,8 +146,8 @@ export function TeamClient({
                     >
                       <input type="hidden" name="clientId" value={clientId} />
                       <input type="hidden" name="staffId" value={s.id} />
-                      <button className="flex w-full items-center gap-3 px-1 py-3 text-left hover:bg-[var(--background)]">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f1ece3] text-xs font-semibold text-[#57534e]">
+                      <button className="flex w-full items-center gap-3 px-1 py-3 text-left transition hover:bg-[var(--background)]">
+                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--brand)] text-xs font-bold text-white">
                           {initialsFromName(s.name)}
                         </span>
                         <span className="flex-1">

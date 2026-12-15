@@ -21,18 +21,26 @@ export default async function AdminGuidePage() {
 
   return (
     <div className="mx-auto max-w-3xl p-6 lg:p-8">
-      <header className="mb-5">
-        <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-          Worker Guide
-        </h1>
-        <p className="text-sm text-[var(--text-secondary)]">
-          Exactly what your support workers see in their app, under Menu → How
-          this app works.
-        </p>
+      <header className="mb-5 flex items-center gap-3">
+        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#eaf2ff] text-[#2f6df6]">
+          <span className="material-symbols-rounded text-[24px]">menu_book</span>
+        </span>
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+            Worker Guide
+          </h1>
+          <p className="text-sm text-[var(--text-secondary)]">
+            Exactly what your support workers see in their app, under Menu -&gt; How
+            this app works.
+          </p>
+        </div>
       </header>
 
-      <div className="mb-5 rounded-[20px] border border-sky-200 bg-sky-50 p-4 text-sm text-[#44403c]">
-        <p className="font-semibold text-[#1c1917]">Why this page exists</p>
+      <div className="mb-5 rounded-[22px] border border-[#d4e5ff] bg-[#eaf2ff] p-4 text-sm text-[#44403c]">
+        <p className="flex items-center gap-2 font-bold text-[#1c1917]">
+          <span className="material-symbols-rounded text-[20px] text-[#2f6df6]">info</span>
+          Why this page exists
+        </p>
         <p className="mt-1">
           The numbers below come from your own Settings - the clock-in radius,
           the lateness grace periods, the rating thresholds. Change them in

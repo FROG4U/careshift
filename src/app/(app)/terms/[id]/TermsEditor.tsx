@@ -60,7 +60,7 @@ export function TermsEditor({
 
   return (
     <div className="space-y-4">
-      <div className="rounded-[20px] border border-[var(--border)] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
+      <div className="rounded-[22px] border border-[var(--border)] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
         <label className="block text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
           Title
         </label>
@@ -85,7 +85,7 @@ export function TermsEditor({
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
+      <div className="overflow-hidden rounded-[22px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
         <div className="flex items-center gap-1 border-b border-[var(--border)] px-3 py-2">
           {(["edit", "preview"] as const).map((t) => (
             <button
@@ -110,7 +110,7 @@ export function TermsEditor({
             <button
               onClick={save}
               disabled={pending || !dirty}
-              className="rounded-2xl px-4 py-2 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90 disabled:opacity-50"
+              className="rounded-2xl px-4 py-2.5 text-sm font-bold text-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)] transition hover:opacity-90 disabled:opacity-50"
               style={{ background: "var(--brand)" }}
             >
               {pending ? "Saving…" : "Save draft"}

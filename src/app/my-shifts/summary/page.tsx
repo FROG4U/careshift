@@ -101,15 +101,15 @@ export default async function SummaryPage({
   return (
     <div className="space-y-4 p-4">
         {/* Period toggle */}
-        <div className="flex gap-1 rounded-2xl bg-[#e8e2d9]/70 p-1">
+        <div className="flex gap-2">
           {periods.map((p) => (
             <Link
               key={p.key}
               href={`/my-shifts/summary?period=${p.key}`}
-              className={`flex-1 rounded-lg py-2 text-center text-sm font-semibold transition ${
+              className={`flex-1 rounded-full py-2 text-center text-sm transition ${
                 period === p.key
-                  ? "bg-white text-[var(--brand)] shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
-                  : "text-[#78716c]"
+                  ? "bg-[#003146] font-bold text-white"
+                  : "border border-[var(--border)] bg-white font-semibold text-[var(--text-secondary)]"
               }`}
             >
               {p.label}
@@ -119,53 +119,56 @@ export default async function SummaryPage({
 
         {/* Totals */}
         <div className="grid grid-cols-3 gap-3">
-          <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 text-center shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-            <div className="text-2xl font-bold text-[#1c1917]">
+          <div className="rounded-[22px] border border-[#d4e5ff] bg-[#eaf2ff] p-4 text-center">
+            <div className="font-display text-3xl font-extrabold text-[var(--text-primary)]">
               {totalHours.toFixed(1)}
             </div>
-            <div className="text-xs text-[#78716c]">hours worked</div>
+            <div className="text-xs font-semibold text-[var(--text-secondary)]">hours worked</div>
           </div>
-          <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 text-center shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-            <div className="text-2xl font-bold text-[#1c1917]">
+          <div className="rounded-[22px] border border-[#ddd5f7] bg-[#f0edff] p-4 text-center">
+            <div className="font-display text-3xl font-extrabold text-[var(--text-primary)]">
               {totalKm.toFixed(1)}
             </div>
-            <div className="text-xs text-[#78716c]">km travelled</div>
+            <div className="text-xs font-semibold text-[var(--text-secondary)]">km travelled</div>
           </div>
-          <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 text-center shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-            <div className="text-2xl font-bold text-[#1c1917]">
+          <div className="rounded-[22px] border border-[#cceedd] bg-[#e9f9f0] p-4 text-center">
+            <div className="font-display text-3xl font-extrabold text-[var(--text-primary)]">
               {shifts.length}
             </div>
-            <div className="text-xs text-[#78716c]">shifts</div>
+            <div className="text-xs font-semibold text-[var(--text-secondary)]">shifts</div>
           </div>
         </div>
 
         {/* Per-client breakdown */}
-        <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-          <h2 className="mb-3 text-sm font-semibold text-[#44403c]">
-            By participant
-          </h2>
+        <div className="overflow-hidden rounded-[22px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+          <div className="flex items-center gap-2.5 border-b border-[var(--border)] px-5 pt-5 pb-4">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#eaf2ff] text-[#2a6f8a]">
+              <span className="material-symbols-rounded text-[18px]">groups</span>
+            </span>
+            <h2 className="font-bold text-[var(--text-primary)]">By participant</h2>
+          </div>
           {clients.length === 0 ? (
-            <p className="py-6 text-center text-sm text-[#a8a29e]">
+            <p className="py-8 text-center text-sm text-[var(--text-muted)]">
               No completed shifts in this period.
             </p>
           ) : (
-            <ul className="divide-y divide-[#f1ece3]">
+            <ul className="divide-y divide-[var(--border)]">
               {clients.map((c) => (
-                <li key={c.name} className="flex items-center justify-between py-2.5">
+                <li key={c.name} className="flex items-center justify-between px-5 py-3.5">
                   <div>
-                    <div className="text-sm font-medium text-[#292524]">
+                    <div className="text-sm font-semibold text-[var(--text-primary)]">
                       {c.name}
                     </div>
-                    <div className="text-xs text-[#a8a29e]">
+                    <div className="text-xs text-[var(--text-muted)]">
                       {c.shifts} shift{c.shifts === 1 ? "" : "s"}
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="text-sm font-semibold text-[#292524]">
+                    <div className="text-sm font-bold text-[var(--text-primary)]">
                       {c.hours.toFixed(1)} h
                     </div>
                     {c.km > 0 && (
-                      <div className="text-xs text-violet-600">
+                      <div className="text-xs font-semibold text-violet-600">
                         {c.km.toFixed(1)} km
                       </div>
                     )}

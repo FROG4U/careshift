@@ -41,22 +41,27 @@ export default async function TermsPage() {
   return (
     <div className="mx-auto max-w-4xl p-6 lg:p-8">
       <header className="mb-6 flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-            Terms &amp; Conditions
-          </h1>
-          <p className="text-sm text-[var(--text-secondary)]">
-            The terms your support workers agree to. Every change creates a new
-            version, and everyone has to agree again before their next shift.
-          </p>
+        <div className="flex items-center gap-3">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#f0edff] text-[#6d5bd0]">
+            <span className="material-symbols-rounded text-[24px]">contract</span>
+          </span>
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+              Terms &amp; Conditions
+            </h1>
+            <p className="text-sm text-[var(--text-secondary)]">
+              The terms your support workers agree to. Every change creates a new
+              version, and everyone has to agree again before their next shift.
+            </p>
+          </div>
         </div>
         {versions.length > 0 && !draft ? <NewVersionButton /> : null}
       </header>
 
       {versions.length === 0 && (
-        <div className="rounded-[20px] border border-dashed border-[var(--border)] bg-white p-8 text-center">
-          <span className="material-symbols-rounded text-[40px] text-[var(--brand)]">
-            contract
+        <div className="rounded-[22px] border border-dashed border-[var(--border)] bg-white p-8 text-center">
+          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#f0edff] text-[#6d5bd0]">
+            <span className="material-symbols-rounded text-[34px]">contract</span>
           </span>
           <h2 className="mt-2 text-lg font-bold text-[var(--text-primary)]">
             No terms yet
@@ -74,20 +79,25 @@ export default async function TermsPage() {
       )}
 
       {live && (
-        <div className="mb-5 rounded-[20px] border border-emerald-200 bg-emerald-50 p-4">
+        <div className="mb-5 rounded-[22px] border border-[#cceedd] bg-[#e9f9f0] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">
-                Live now
-              </p>
-              <p className="text-sm font-bold text-emerald-900">
-                Version {live.version} · {live._count.acceptances} of{" "}
-                {workerCount} worker{workerCount === 1 ? "" : "s"} agreed
-              </p>
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-[#15934f]">
+                <span className="material-symbols-rounded text-[22px]">check_circle</span>
+              </span>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">
+                  Live now
+                </p>
+                <p className="text-sm font-bold text-emerald-900">
+                  Version {live.version} · {live._count.acceptances} of{" "}
+                  {workerCount} worker{workerCount === 1 ? "" : "s"} agreed
+                </p>
+              </div>
             </div>
             <Link
               href={`/terms/${live.id}`}
-              className="rounded-2xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
+              className="rounded-2xl bg-emerald-700 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-800"
             >
               Who has agreed
             </Link>
@@ -96,7 +106,7 @@ export default async function TermsPage() {
       )}
 
       {versions.length > 0 && (
-      <div className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
+      <div className="overflow-hidden rounded-[22px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
         <table className="w-full text-sm">
           <thead className="border-b border-[var(--border)] bg-[var(--background)] text-left text-xs uppercase tracking-wide text-[var(--text-secondary)]">
             <tr>
@@ -122,11 +132,11 @@ export default async function TermsPage() {
                 </td>
                 <td className="px-4 py-3">
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                    className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
                       v.status === "PUBLISHED"
-                        ? "bg-emerald-50 text-emerald-700"
+                        ? "bg-green-100 text-green-700"
                         : v.status === "DRAFT"
-                          ? "bg-amber-50 text-amber-700"
+                          ? "bg-amber-100 text-amber-700"
                           : "bg-[#f1ece3] text-[#78716c]"
                     }`}
                   >

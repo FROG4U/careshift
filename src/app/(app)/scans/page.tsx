@@ -86,10 +86,10 @@ export default async function ScansPage({
   const tab = (label: string, href: string, active: boolean) => (
     <Link
       href={href}
-      className={`rounded-2xl px-3.5 py-2 text-sm font-semibold ${
+      className={`rounded-full px-4 py-2 text-sm ${
         active
-          ? "bg-[var(--brand)] text-white"
-          : "border border-[var(--border)] bg-white text-[var(--text-primary)]"
+          ? "bg-[#003146] font-bold text-white"
+          : "border border-[var(--border)] bg-white font-semibold text-[var(--text-secondary)]"
       }`}
     >
       {label}
@@ -107,17 +107,22 @@ export default async function ScansPage({
 
   return (
     <div className="p-6 lg:p-8">
-      <header className="mb-5">
-        <h1 className="text-2xl font-semibold tracking-tight text-[#1c1917]">
+      <header className="mb-5 flex items-start gap-3">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#eaf2ff] text-blue-600">
+          <span className="material-symbols-rounded text-[24px]">qr_code_scanner</span>
+        </span>
+        <div>
+        <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)]">
           Card scans
         </h1>
-        <p className="mt-1 max-w-2xl text-sm text-[#78716c]">
+        <p className="mt-1 max-w-2xl text-sm text-[var(--text-secondary)]">
           Every scan of a clock-in card in the last {windowDays}{" "}
           days. A scan
           records the time and, where the phone can get one, the position and
           how far that is from the participant&apos;s home. The ones without a
           position are the ones that could have been taken anywhere.
         </p>
+        </div>
       </header>
 
       <div className="mb-5 flex flex-wrap gap-2">
@@ -143,7 +148,7 @@ export default async function ScansPage({
       </div>
 
       {repeat.length > 0 && (
-        <div className="mb-5 rounded-[20px] border border-amber-200 bg-amber-50 p-4">
+        <div className="mb-5 rounded-[22px] border border-[#f6e4bd] bg-[#fff4e0] p-4">
           <p className="flex items-center gap-2 font-semibold text-amber-900">
             <span className="material-symbols-rounded text-[20px]">person_alert</span>
             Keeps happening
@@ -163,40 +168,40 @@ export default async function ScansPage({
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-[20px] border border-[#e8e2d9] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
+      <div className="overflow-x-auto rounded-[22px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
         <table className="w-full min-w-[760px] text-sm">
-          <thead className="border-b border-[#e8e2d9] bg-[#faf6ef] text-left text-xs uppercase tracking-wide text-[#78716c]">
+          <thead className="border-b border-[var(--border)] bg-[var(--background)] text-left text-xs uppercase tracking-wide text-[var(--text-muted)]">
             <tr>
-              <th className="px-5 py-3 font-medium">Scanned</th>
-              <th className="px-5 py-3 font-medium">Worker</th>
-              <th className="px-5 py-3 font-medium">Participant</th>
-              <th className="px-5 py-3 font-medium">In / out</th>
-              <th className="px-5 py-3 font-medium">Where</th>
-              <th className="px-5 py-3 font-medium">Sent</th>
+              <th className="px-5 py-3 font-semibold">Scanned</th>
+              <th className="px-5 py-3 font-semibold">Worker</th>
+              <th className="px-5 py-3 font-semibold">Participant</th>
+              <th className="px-5 py-3 font-semibold">In / out</th>
+              <th className="px-5 py-3 font-semibold">Where</th>
+              <th className="px-5 py-3 font-semibold">Sent</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#f1ece3]">
+          <tbody className="divide-y divide-[var(--border)]">
             {shown.map((s) => (
               <tr
                 key={s.id}
-                className={s.noLocation || s.farAway ? "bg-amber-50/60" : ""}
+                className={s.noLocation || s.farAway ? "bg-amber-50/60" : "hover:bg-[var(--background)]"}
               >
-                <td className="whitespace-nowrap px-5 py-3 font-medium text-[#292524]">
+                <td className="whitespace-nowrap px-5 py-3 font-medium text-[var(--text-primary)]">
                   {fmtDate(s.scannedAt)} {fmtTime(s.scannedAt)}
                 </td>
-                <td className="whitespace-nowrap px-5 py-3 text-[#44403c]">
+                <td className="whitespace-nowrap px-5 py-3 text-[var(--text-primary)]">
                   {s.staff.firstName} {s.staff.lastName}
                 </td>
-                <td className="whitespace-nowrap px-5 py-3 text-[#44403c]">
+                <td className="whitespace-nowrap px-5 py-3 text-[var(--text-primary)]">
                   {s.client.firstName} {s.client.lastName}
                 </td>
                 <td className="whitespace-nowrap px-5 py-3">
                   {s.outcome === "CLOCKED_IN" ? (
-                    <span className="font-medium text-emerald-700">in</span>
+                    <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-700">in</span>
                   ) : s.outcome === "CLOCKED_OUT" ? (
-                    <span className="font-medium text-blue-700">out</span>
+                    <span className="rounded-full bg-blue-100 px-2.5 py-1 text-xs font-semibold text-blue-700">out</span>
                   ) : (
-                    <span className="font-medium text-[#78716c]">
+                    <span className="rounded-full bg-[#f1ece3] px-2.5 py-1 text-xs font-semibold text-[var(--text-secondary)]">
                       no shift matched
                     </span>
                   )}
@@ -241,7 +246,7 @@ export default async function ScansPage({
             ))}
             {shown.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-5 py-10 text-center text-[#a8a29e]">
+                <td colSpan={6} className="px-5 py-10 text-center text-[var(--text-muted)]">
                   {problemsOnly
                     ? "Nothing worth a look in this period. Every scan had a position and was at the home."
                     : "No card scans in this period."}

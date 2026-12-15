@@ -20,8 +20,8 @@ export type ChargeDefaultRow = {
 };
 
 const BANDS = [
-  ["weekdayDay", "Weekday day", "6am – 8pm"],
-  ["weekdayEvening", "Weekday evening", "8pm – midnight"],
+  ["weekdayDay", "Weekday day", "6am - 8pm"],
+  ["weekdayEvening", "Weekday evening", "8pm - midnight"],
   ["weekdayNight", "Weekday night", "past midnight / before 6am"],
   ["saturday", "Saturday", "all day"],
   ["sunday", "Sunday", "all day"],
@@ -29,7 +29,7 @@ const BANDS = [
 ] as const;
 
 const field =
-  "w-full rounded-lg border border-[var(--border)] bg-white py-2 pl-6 pr-2 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/15";
+  "w-full rounded-2xl border border-[var(--border)] bg-white py-2 pl-6 pr-2 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/15";
 
 function RateInput({
   name,
@@ -65,7 +65,7 @@ function RateInput({
 
 /**
  * What the provider CHARGES, per funding agreement. Separate from pay levels
- * (what the worker earns) — the gap between the two is the margin shown on
+ * (what the worker earns) - the gap between the two is the margin shown on
  * the Sales screens.
  */
 export function ChargeRatesManager({
@@ -94,13 +94,13 @@ export function ChargeRatesManager({
   );
 
   return (
-    <div className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
+    <div className="rounded-[22px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
       <h2 className="mb-1 font-semibold text-[var(--text-primary)]">
         Charge rates
       </h2>
       <p className="mb-4 text-sm text-[var(--text-secondary)]">
         What you bill per hour, by funding agreement. These fill in
-        automatically for every participant on that agreement — you can still
+        automatically for every participant on that agreement - you can still
         override any of them on an individual participant.
       </p>
 
@@ -116,7 +116,7 @@ export function ChargeRatesManager({
               className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
                 tab === t
                   ? "bg-[var(--brand)] text-white"
-                  : "bg-[var(--background)] text-[var(--text-secondary)]"
+                  : "border border-[var(--border)] bg-[var(--background)] text-[var(--text-secondary)] hover:border-[var(--brand)]"
               }`}
             >
               {AGREEMENT_LABELS[t]}
@@ -162,18 +162,18 @@ export function ChargeRatesManager({
         </label>
 
         <div className="flex items-center gap-3 pt-1">
-          <button className="rounded-lg bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white">
+          <button className="rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90">
             Save {AGREEMENT_LABELS[tab]} rates
           </button>
           {!isSet && (
             <span className="text-xs text-amber-600">
-              No rates set — shifts for these participants will show $0 income.
+              No rates set - shifts for these participants will show $0 income.
             </span>
           )}
         </div>
       </form>
 
-      {/* Super — a real cost, so it belongs in the profit maths */}
+      {/* Super - a real cost, so it belongs in the profit maths */}
       <form
         action={updateSuperRate}
         className="mt-6 flex flex-wrap items-end gap-3 border-t border-[var(--border)] pt-5"
@@ -193,14 +193,14 @@ export function ChargeRatesManager({
               min="0"
               max="50"
               defaultValue={Math.round(superPct * 100)}
-              className="w-full rounded-lg border border-[var(--border)] bg-white py-2 pl-3 pr-7 text-sm outline-none focus:border-[var(--brand)]"
+              className="w-full rounded-2xl border border-[var(--border)] bg-white py-2 pl-3 pr-7 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/15"
             />
             <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-sm text-[var(--text-muted)]">
               %
             </span>
           </div>
         </label>
-        <button className="rounded-lg border border-[var(--border)] px-4 py-2 text-sm font-semibold text-[var(--text-primary)]">
+        <button className="rounded-2xl border border-[var(--border)] px-4 py-2.5 text-sm font-bold text-[var(--text-primary)] transition hover:bg-[var(--background)]">
           Save
         </button>
       </form>

@@ -37,7 +37,7 @@ export function RemovedAdmins({
   }
 
   return (
-    <section className="mt-6 rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
+    <section className="mt-6 rounded-[22px] border border-[#e8e2d9] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
       <h2 className="text-sm font-bold text-[#1c1917]">Removed admins</h2>
       <p className="mt-0.5 text-xs text-[#78716c]">
         They can&apos;t log in. Their messages and incident reports are still on
@@ -46,25 +46,30 @@ export function RemovedAdmins({
       </p>
 
       {error && (
-        <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+        <p className="mt-3 rounded-xl bg-rose-100 px-3 py-2 text-sm font-medium text-rose-700">
           {error}
         </p>
       )}
 
-      <div className="mt-3 divide-y divide-[#f1ece3]">
+      <div className="mt-3 divide-y divide-[#e8e2d9]">
         {admins.map((u) => (
           <div
             key={u.id}
             className="flex flex-wrap items-center justify-between gap-3 py-3"
           >
-            <div>
-              <p className="text-sm font-semibold text-[#78716c]">{u.name}</p>
-              <p className="text-xs text-[#a8a29e]">{u.email}</p>
+            <div className="flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#d6cec2] text-xs font-bold text-white">
+                {(u.name || u.email).slice(0, 2).toUpperCase()}
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-[#78716c]">{u.name}</p>
+                <p className="text-xs text-[#a8a29e]">{u.email}</p>
+              </div>
             </div>
             <button
               onClick={() => restore(u.id)}
               disabled={pending}
-              className="rounded-lg border border-[#d6cec2] px-3 py-1.5 text-xs font-semibold text-[#44403c] transition hover:bg-[#faf6ef] disabled:opacity-60"
+              className="rounded-2xl border border-[#d6cec2] px-4 py-2 text-xs font-semibold text-[#44403c] transition hover:bg-[#faf6ef] disabled:opacity-60"
             >
               {pending ? "Working…" : "Restore access"}
             </button>

@@ -42,7 +42,7 @@ const STAFF_COL_PX = 176;
 const DAY_COL_PX = 150;
 
 const pubBadge: Record<string, { label: string; cls: string }> = {
-  DRAFT: { label: "Draft", cls: "bg-[#f1ece3] text-[#78716c]" },
+  DRAFT: { label: "Draft", cls: "bg-[var(--background)] text-[var(--text-secondary)]" },
   PUBLISHED: { label: "Sent", cls: "bg-amber-100 text-amber-700" },
   ACCEPTED: { label: "Accepted", cls: "bg-emerald-100 text-emerald-700" },
   REJECTED: { label: "Declined", cls: "bg-rose-100 text-rose-700" },
@@ -92,7 +92,7 @@ function clientColor(id: string) {
 }
 
 const field =
-  "mt-1 w-full rounded-lg border border-[#d6cec2] px-3 py-2 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100";
+  "mt-1 w-full rounded-2xl border border-[var(--border)] px-3 py-2 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/15";
 
 export function ScheduleGrid({
   days,
@@ -226,7 +226,7 @@ export function ScheduleGrid({
         }}
         onDragEnd={() => setDragId(null)}
         onClick={() => setEditShift(s)}
-        className={`group/shift relative cursor-pointer rounded-lg border-l-4 ${c.border} ${c.bg} px-2 py-1.5 text-left shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] active:cursor-grabbing`}
+        className={`group/shift relative cursor-pointer rounded-xl border-l-4 ${c.border} ${c.bg} px-2 py-1.5 text-left shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] active:cursor-grabbing`}
       >
         <div className="flex items-center gap-1.5">
           <span className={`h-2 w-2 shrink-0 rounded-full ${statusDot[s.status] ?? "bg-[#a8a29e]"}`} />
@@ -383,11 +383,11 @@ export function ScheduleGrid({
   }
 
   return (
-    <div className="overflow-hidden rounded-[20px] border border-[#e8e2d9] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
+    <div className="overflow-hidden rounded-[22px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f1ece3] px-3 py-2">
         <div className="flex items-center gap-3">
           {/* Group rows by staff or by participant */}
-          <div className="inline-flex rounded-lg bg-[#f1ece3] p-0.5">
+          <div className="inline-flex rounded-full bg-[var(--background)] p-0.5">
             {(
               [
                 ["STAFF", "By staff"],
@@ -397,17 +397,17 @@ export function ScheduleGrid({
               <button
                 key={val}
                 onClick={() => setGroupBy(val)}
-                className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
+                className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
                   groupBy === val
-                    ? "bg-white text-[#292524] shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
-                    : "text-[#78716c] hover:text-[#44403c]"
+                    ? "bg-[#003146] text-white"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
               >
                 {label}
               </button>
             ))}
           </div>
-          <div className="text-xs text-[#a8a29e]">
+          <div className="text-xs text-[var(--text-muted)]">
             {byClient
               ? "Rows are participants; tiles show the worker."
               : "Click a shift to edit / publish; drag it to reassign."}
@@ -416,7 +416,7 @@ export function ScheduleGrid({
         <div className="flex items-center gap-2">
           <button
             onClick={() => setCopyOpen(true)}
-            className="flex items-center gap-1 rounded-lg border border-[#d6cec2] px-3 py-1.5 text-xs font-semibold text-[#57534e] transition hover:bg-[#faf6ef]"
+            className="flex items-center gap-1 rounded-xl border border-[var(--border)] px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)] transition hover:bg-[var(--background)]"
           >
             <span className="material-symbols-rounded text-[16px]">content_copy</span>
             Copy previous week
@@ -425,7 +425,7 @@ export function ScheduleGrid({
             <button
               onClick={publishAll}
               disabled={pending}
-              className="rounded-lg bg-[var(--brand)] px-3 py-1.5 text-xs font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90 disabled:opacity-60"
+              className="rounded-xl bg-[var(--brand)] px-3 py-1.5 text-xs font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:opacity-90 disabled:opacity-60"
             >
               {pending
                 ? "Publishing…"
@@ -613,7 +613,7 @@ export function ScheduleGrid({
       {/* Add-shift modal */}
       {modal && (
         <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#1c1917]/40 p-4">
-          <div className="mt-12 w-full max-w-md rounded-[20px] bg-white p-6 shadow-xl">
+          <div className="mt-12 w-full max-w-md rounded-[22px] bg-white p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-semibold text-[#1c1917]">
                 New shift
@@ -750,11 +750,11 @@ export function ScheduleGrid({
               <p className="text-xs text-[#a8a29e]">
                 {modal.staffId
                   ? "Assigned to the selected staff member."
-                  : "Left unassigned — appears as an open shift."}
+                  : "Left unassigned - appears as an open shift."}
               </p>
               <button
                 disabled={needsAuth && (!canAuthorise || !authorise)}
-                className="mt-2 w-full rounded-lg bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+                className="mt-2 w-full rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
               >
                 {needsAuth ? "Authorise & create shift" : "Create shift"}
               </button>
@@ -770,7 +770,7 @@ export function ScheduleGrid({
           onClick={() => setEditShift(null)}
         >
           <div
-            className="mt-16 w-full max-w-sm rounded-[20px] bg-white p-6 shadow-xl"
+            className="mt-16 w-full max-w-sm rounded-[22px] bg-white p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-1 flex items-center justify-between">
@@ -952,7 +952,7 @@ export function ScheduleGrid({
                 </div>
               </form>
               <p className="mt-1.5 text-[11px] text-[#a8a29e]">
-                A task the worker has already ticked can&apos;t be removed — it&apos;s
+                A task the worker has already ticked can&apos;t be removed - it&apos;s
                 a record of what was done.
               </p>
             </div>
@@ -1017,7 +1017,7 @@ export function ScheduleGrid({
           onClick={() => setCopyOpen(false)}
         >
           <div
-            className="mt-16 w-full max-w-sm rounded-[20px] bg-white p-6 shadow-xl"
+            className="mt-16 w-full max-w-sm rounded-[22px] bg-white p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-1 flex items-center justify-between">
@@ -1062,7 +1062,7 @@ export function ScheduleGrid({
                   ))}
                 </select>
               </label>
-              <button className="w-full rounded-lg bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white">
+              <button className="w-full rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white">
                 Copy into this week
               </button>
             </form>

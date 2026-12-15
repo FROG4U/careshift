@@ -95,10 +95,15 @@ export default async function ClientQrPage({
         {name}
       </Link>
 
-      <h1 className="text-2xl font-bold text-[var(--text-primary)]">
-        Clock-in card
-      </h1>
-      <p className="mt-1 max-w-2xl text-sm text-[var(--text-secondary)]">
+      <div className="flex items-center gap-3">
+        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#f0edff] text-[var(--brand)]">
+          <span className="material-symbols-rounded text-[24px]">qr_code_2</span>
+        </span>
+        <h1 className="text-2xl font-extrabold text-[var(--text-primary)] font-display">
+          Clock-in card
+        </h1>
+      </div>
+      <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)]">
         A code printed and left at {client.firstName}&apos;s home. Workers scan it
         in the app to start the shift and scan it again to finish. It works with
         no signal at all: the scan is kept on the phone with its time and
@@ -106,7 +111,7 @@ export default async function ClientQrPage({
       </p>
 
       <section className="mt-6 grid gap-6 md:grid-cols-[260px_1fr]">
-        <div className="rounded-[20px] border border-[var(--border)] bg-white p-5 text-center shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
+        <div className="rounded-[22px] border border-[var(--border)] bg-white p-5 text-center shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
           {svg ? (
             <>
               <div
@@ -138,7 +143,7 @@ export default async function ClientQrPage({
             {client.qrToken && (
               <a
                 href={`/clients/${client.id}/qr/pdf`}
-                className="flex items-center gap-2 rounded-2xl bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
+                className="flex items-center gap-2 rounded-2xl bg-[var(--brand)] px-4 py-2.5 text-sm font-bold text-white hover:opacity-90"
               >
                 <span className="material-symbols-rounded text-[18px]">
                   download
@@ -174,8 +179,11 @@ export default async function ClientQrPage({
       </section>
 
       {/* ── The evidence trail ── */}
-      <section className="mt-8 rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-        <h2 className="mb-1 font-semibold text-[var(--text-primary)]">
+      <section className="mt-8 rounded-[22px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+        <h2 className="mb-1 flex items-center gap-2 font-bold text-[var(--text-primary)]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#eaf2ff] text-blue-600">
+            <span className="material-symbols-rounded text-[18px]">fact_check</span>
+          </span>
           Card scans
         </h2>
         <p className="mb-4 text-sm text-[var(--text-secondary)]">
@@ -201,7 +209,10 @@ export default async function ClientQrPage({
               </thead>
               <tbody>
                 {scans.map((s) => (
-                  <tr key={s.id} className="border-b border-[var(--border)]/60">
+                  <tr
+                    key={s.id}
+                    className="border-b border-[var(--border)]/60 hover:bg-[var(--background)]"
+                  >
                     <td className="py-2 pr-3 whitespace-nowrap font-medium text-[var(--text-primary)]">
                       {when(s.scannedAt)}
                     </td>
@@ -210,15 +221,15 @@ export default async function ClientQrPage({
                     </td>
                     <td className="py-2 pr-3">
                       {s.outcome === "CLOCKED_IN" ? (
-                        <span className="font-semibold text-emerald-700">
+                        <span className="rounded-full bg-green-100 px-2.5 py-1 text-xs font-semibold text-green-700">
                           Clocked in
                         </span>
                       ) : s.outcome === "CLOCKED_OUT" ? (
-                        <span className="font-semibold text-blue-700">
+                        <span className="rounded-full bg-blue-100 px-2.5 py-1 text-xs font-semibold text-blue-700">
                           Clocked out
                         </span>
                       ) : (
-                        <span className="font-semibold text-amber-700">
+                        <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700">
                           No shift to match
                         </span>
                       )}

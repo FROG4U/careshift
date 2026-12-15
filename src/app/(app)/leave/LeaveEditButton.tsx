@@ -33,7 +33,7 @@ export function LeaveEditButton({
           onClick={() => setOpen(false)}
         >
           <div
-            className="w-full max-w-sm rounded-[20px] bg-white p-5 shadow-2xl"
+            className="w-full max-w-sm rounded-[22px] bg-white p-5 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="mb-4 text-lg font-bold text-[var(--text-primary)]">
@@ -52,7 +52,7 @@ export function LeaveEditButton({
                 <select
                   name="leaveType"
                   defaultValue={leaveType}
-                  className="mt-1 w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
+                  className="mt-1 w-full rounded-2xl border border-[var(--border)] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
                 >
                   <option value="ANNUAL">Annual leave</option>
                   <option value="SICK">Sick leave</option>
@@ -67,7 +67,7 @@ export function LeaveEditButton({
                     name="startDate"
                     defaultValue={startDate}
                     required
-                    className="mt-1 w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
+                    className="mt-1 w-full rounded-2xl border border-[var(--border)] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
                   />
                 </label>
                 <label className="block text-sm font-medium text-[var(--text-secondary)]">
@@ -76,7 +76,7 @@ export function LeaveEditButton({
                     type="date"
                     name="endDate"
                     defaultValue={endDate}
-                    className="mt-1 w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
+                    className="mt-1 w-full rounded-2xl border border-[var(--border)] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
                   />
                 </label>
               </div>
@@ -86,7 +86,7 @@ export function LeaveEditButton({
                   name="reason"
                   defaultValue={reason}
                   placeholder="Optional"
-                  className="mt-1 w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
+                  className="mt-1 w-full rounded-2xl border border-[var(--border)] px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
                 />
               </label>
               <div className="flex gap-2 pt-1">

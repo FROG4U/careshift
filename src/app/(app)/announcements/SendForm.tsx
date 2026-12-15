@@ -32,7 +32,7 @@ export function SendForm({
   const [error, setError] = useState<string | null>(null);
 
   const field =
-    "mt-1 w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--brand)]";
+    "mt-1 w-full rounded-2xl border border-[var(--border)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--brand)]";
 
   function submit(formData: FormData) {
     setError(null);
@@ -127,12 +127,12 @@ export function SendForm({
       </label>
 
       {error && (
-        <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+        <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">
           {error}
         </p>
       )}
       {result && (
-        <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+        <p className="rounded-xl bg-green-50 px-3 py-2 text-sm text-green-700">
           {result}
         </p>
       )}

@@ -101,7 +101,7 @@ export function TrendChart({ bars }: { bars: TrendBar[] }) {
               onMouseEnter={() => setActive(b.key)}
               onFocus={() => setActive(b.key)}
               onClick={() => setActive(on ? null : b.key)}
-              className={`flex min-w-[38px] flex-1 cursor-default flex-col items-center gap-1 rounded-lg px-0.5 pt-1 transition-colors ${
+              className={`flex min-w-[38px] flex-1 cursor-default flex-col items-center gap-1 rounded-xl px-0.5 pt-1 transition-colors ${
                 on ? "bg-[var(--background)]" : ""
               }`}
               aria-label={`${b.fullLabel}: income ${aud(b.revenue)}, cost ${aud(
@@ -110,11 +110,11 @@ export function TrendChart({ bars }: { bars: TrendBar[] }) {
             >
               <div className="flex h-[150px] w-full items-end justify-center gap-1">
                 <div
-                  className="w-1/2 rounded-t bg-[var(--brand)] transition-all"
+                  className="w-1/2 rounded-t-lg bg-[var(--brand)] transition-all"
                   style={{ height: `${rH}px`, opacity: active && !on ? 0.45 : 1 }}
                 />
                 <div
-                  className="w-1/2 rounded-t bg-orange-400 transition-all"
+                  className="w-1/2 rounded-t-lg bg-orange-400 transition-all"
                   style={{ height: `${cH}px`, opacity: active && !on ? 0.45 : 1 }}
                 />
               </div>

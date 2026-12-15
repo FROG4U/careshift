@@ -107,10 +107,10 @@ export default async function PayrollReportPage({
               {fmtDate(period.startDate)} - {fmtDate(period.endDate)}
             </h1>
             <span
-              className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+              className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
                 approved
-                  ? "bg-emerald-50 text-emerald-700"
-                  : "bg-amber-50 text-amber-700"
+                  ? "bg-green-100 text-green-700"
+                  : "bg-amber-100 text-amber-700"
               }`}
             >
               {approved ? "completed" : "draft"}
@@ -185,26 +185,52 @@ export default async function PayrollReportPage({
 
       {/* Summary */}
       <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
-        {[
-          ["Total hours", `${totals.hours.toFixed(2)} h`],
-          ["Total mileage", `${totals.km.toFixed(1)} km`],
-          ["Wages", money(totals.wagePay)],
-          ["Total pay", money(totals.total)],
+        {([
+          ["Total hours", `${totals.hours.toFixed(2)} h`, "schedule", "bg-[#eaf2ff] border-[#d4e5ff]"],
+          ["Total mileage", `${totals.km.toFixed(1)} km`, "directions_car", "bg-[#e9f9f0] border-[#cceedd]"],
+          ["Wages", money(totals.wagePay), "payments", "bg-[#fff4e0] border-[#f6e4bd]"],
+          ["Total pay", money(totals.total), "account_balance_wallet", "dark"],
           [
             `Super ${(tenant.superRate * 100).toFixed(1)}%`,
             money(totals.wagePay * tenant.superRate),
+            "savings",
+            "bg-[#f0edff] border-[#ddd5f7]",
           ],
-        ].map(([label, value]) => (
-          <div
-            key={label}
-            className="rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
-          >
-            <div className="text-xl font-bold text-[var(--text-primary)]">
-              {value}
+        ] as const).map(([label, value, icon, tone]) => {
+          const dark = tone === "dark";
+          return (
+            <div
+              key={label}
+              className={`rounded-[22px] border p-4 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)] ${
+                dark ? "border-[#003146] bg-[#003146] text-white" : tone
+              }`}
+            >
+              <div className="flex items-center gap-1.5">
+                <span
+                  className={`material-symbols-rounded text-[18px] ${
+                    dark ? "text-white/70" : "text-[var(--text-muted)]"
+                  }`}
+                >
+                  {icon}
+                </span>
+                <div
+                  className={`text-xs font-semibold ${
+                    dark ? "text-white/70" : "text-[var(--text-secondary)]"
+                  }`}
+                >
+                  {label}
+                </div>
+              </div>
+              <div
+                className={`mt-1.5 font-display text-4xl font-extrabold tabular-nums leading-tight ${
+                  dark ? "text-[#f0b429]" : "text-[var(--text-primary)]"
+                }`}
+              >
+                {value}
+              </div>
             </div>
-            <div className="text-xs text-[var(--text-secondary)]">{label}</div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {anyUnrated && (

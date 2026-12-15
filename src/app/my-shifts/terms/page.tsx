@@ -35,18 +35,22 @@ export default async function WorkerTermsPage() {
   return (
     <div className="mx-auto max-w-2xl p-5 pb-24">
       <header className="mb-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[#a8a29e]">
+        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
           Version {terms.version}
           {terms.publishedAt ? ` · ${fmtDateTime(terms.publishedAt)}` : ""}
         </p>
-        <h1 className="text-xl font-bold text-[var(--text-primary)]">
+        <h1 className="font-display text-xl font-extrabold text-[var(--text-primary)]">
           {terms.title}
         </h1>
       </header>
 
       {mine ? (
-        <div className="mb-5 rounded-[20px] border border-emerald-200 bg-emerald-50 p-4">
-          <p className="text-sm font-semibold text-emerald-900">
+        <div className="mb-5 flex items-start gap-3 rounded-[22px] border border-[#cceedd] bg-[#e9f9f0] p-4">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+            <span className="material-symbols-rounded text-[20px]">verified</span>
+          </span>
+          <div>
+          <p className="text-sm font-bold text-emerald-900">
             You agreed to this version
           </p>
           <p className="mt-0.5 text-xs text-emerald-800">
@@ -67,16 +71,17 @@ export default async function WorkerTermsPage() {
               {mine.signature}
             </p>
           )}
+          </div>
         </div>
       ) : (
-        <div className="mb-5 rounded-[20px] border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+        <div className="mb-5 rounded-[22px] border border-[#f6e4bd] bg-[#fff4e0] p-4 text-sm text-amber-900">
           You have not agreed to this version yet. The pop-up appears next time
           you open the app.
         </div>
       )}
 
       <div
-        className="tc-body rounded-[20px] border border-[var(--border)] bg-white p-5 text-sm shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
+        className="tc-body rounded-[22px] border border-[var(--border)] bg-white p-5 text-sm shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]"
         dangerouslySetInnerHTML={{ __html: renderTerms(terms.content) }}
       />
     </div>

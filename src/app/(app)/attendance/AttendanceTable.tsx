@@ -44,7 +44,7 @@ export function AttendanceTable({ rows }: { rows: WorkerRow[] }) {
     branch === "ALL" ? rows : rows.filter((r) => r.branch === branch);
 
   return (
-    <section className="overflow-x-auto rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
+    <section className="overflow-x-auto rounded-[22px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
       <div className="border-b border-[var(--border)] px-5 py-3">
         <h2 className="font-bold text-[var(--text-primary)]">
           Worker reliability
@@ -65,10 +65,10 @@ export function AttendanceTable({ rows }: { rows: WorkerRow[] }) {
               <button
                 key={b}
                 onClick={() => setBranch(b)}
-                className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
+                className={`rounded-full px-4 py-2 text-sm transition ${
                   active
-                    ? "bg-[var(--brand)] text-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
-                    : "bg-white border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--background)]"
+                    ? "bg-[#003146] text-white font-bold"
+                    : "bg-white border border-[var(--border)] font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]"
                 }`}
               >
                 {b === "ALL" ? "All staff" : b}{" "}
@@ -79,7 +79,7 @@ export function AttendanceTable({ rows }: { rows: WorkerRow[] }) {
         </div>
       )}
       <table className="w-full text-sm">
-        <thead className="border-b border-[var(--border)] bg-[var(--background)] text-left text-xs uppercase tracking-wide text-[var(--text-secondary)]">
+        <thead className="border-b border-[var(--border)] bg-[var(--background)] text-left text-xs uppercase tracking-wide text-[var(--text-muted)]">
           <tr>
             <th className="px-5 py-3 font-medium">Worker</th>
             <th className="px-5 py-3 font-medium">Rating</th>
@@ -108,7 +108,7 @@ export function AttendanceTable({ rows }: { rows: WorkerRow[] }) {
                       >
                         chevron_right
                       </span>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f1ece3] text-xs font-semibold text-[#57534e]">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--brand)] text-xs font-bold text-white">
                         {initialsFromName(r.name)}
                       </span>
                       <div>
@@ -205,22 +205,22 @@ export function AttendanceTable({ rows }: { rows: WorkerRow[] }) {
                                 <td className="px-3 py-2">
                                   <div className="flex flex-wrap gap-1">
                                     {l.lateStart && (
-                                      <span className="rounded-full bg-red-50 px-2 py-0.5 text-[11px] font-semibold text-red-700">
+                                      <span className="rounded-full bg-rose-100 px-2.5 py-1 text-[11px] font-semibold text-rose-700">
                                         Late start
                                       </span>
                                     )}
                                     {l.earlyFinish && (
-                                      <span className="rounded-full bg-red-50 px-2 py-0.5 text-[11px] font-semibold text-red-700">
+                                      <span className="rounded-full bg-rose-100 px-2.5 py-1 text-[11px] font-semibold text-rose-700">
                                         Early finish
                                       </span>
                                     )}
                                     {l.stayedLate && (
-                                      <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                                      <span className="rounded-full bg-green-100 px-2.5 py-1 text-[11px] font-semibold text-green-700">
                                         Stayed late 👍
                                       </span>
                                     )}
                                     {!l.lateStart && !l.earlyFinish && !l.stayedLate && (
-                                      <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                                      <span className="rounded-full bg-green-100 px-2.5 py-1 text-[11px] font-semibold text-green-700">
                                         On time
                                       </span>
                                     )}

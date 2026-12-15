@@ -32,11 +32,11 @@ const bandLabel = (band: string) => DAY_TYPE_LABELS[band as DayType] ?? band;
 const BAND_STYLE: Record<string, string> = {
   WEEKDAY: "bg-[#f1ece3] text-[#57534e]",
   WEEKDAY_DAY: "bg-[#f1ece3] text-[#57534e]",
-  AFTERNOON_SHIFT: "bg-sky-50 text-sky-700",
-  NIGHT_SHIFT: "bg-indigo-50 text-indigo-700",
-  SATURDAY: "bg-amber-50 text-amber-700",
-  SUNDAY: "bg-orange-50 text-orange-700",
-  PUBLIC_HOLIDAY: "bg-rose-50 text-rose-700",
+  AFTERNOON_SHIFT: "bg-sky-100 text-sky-700",
+  NIGHT_SHIFT: "bg-indigo-100 text-indigo-700",
+  SATURDAY: "bg-amber-100 text-amber-700",
+  SUNDAY: "bg-orange-100 text-orange-700",
+  PUBLIC_HOLIDAY: "bg-rose-100 text-rose-700",
 };
 
 const money = (n: number) =>
@@ -81,21 +81,21 @@ export default async function MyPayrollPage() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-5">
-      <h1 className="mb-1 text-xl font-bold text-[#1c1917]">My payroll</h1>
-      <p className="mb-4 text-sm text-[#78716c]">
+      <h1 className="mb-1 font-display text-xl font-extrabold text-[var(--text-primary)]">My payroll</h1>
+      <p className="mb-4 text-sm text-[var(--text-secondary)]">
         Pay runs the office has completed. These are the figures you were paid,
         fixed at the time each run was completed.
       </p>
 
       {lines.length === 0 ? (
-        <div className="rounded-[20px] border border-dashed border-[#d6cec2] bg-white p-8 text-center">
-          <span className="material-symbols-rounded text-[32px] text-[#d6cec2]">
-            payments
+        <div className="rounded-[22px] border border-[var(--border)] bg-white p-10 text-center shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e9f9f0] text-emerald-600">
+            <span className="material-symbols-rounded text-[30px]">payments</span>
           </span>
-          <p className="mt-2 text-sm font-medium text-[#44403c]">
+          <p className="mt-3 font-bold text-[var(--text-primary)]">
             No completed pay runs yet
           </p>
-          <p className="mt-1 text-xs text-[#78716c]">
+          <p className="mt-1 text-sm text-[var(--text-muted)]">
             When the office completes a pay run you worked in, it appears here
             and you get a notification.
           </p>
@@ -105,21 +105,21 @@ export default async function MyPayrollPage() {
           {lines.map((l) => (
             <section
               key={l.id}
-              className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
+              className="rounded-[22px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <div className="text-xs font-medium uppercase tracking-wide text-[#a8a29e]">
+                  <div className="text-xs font-medium uppercase tracking-wide text-[var(--text-muted)]">
                     Pay period
                   </div>
-                  <div className="text-base font-semibold text-[#1c1917]">
+                  <div className="text-base font-bold text-[var(--text-primary)]">
                     {fmtDate(l.period.startDate)} - {fmtDate(l.period.endDate)}
                   </div>
                   {l.period.branch && (
-                    <div className="text-xs text-[#78716c]">{l.period.branch.name}</div>
+                    <div className="text-xs text-[var(--text-secondary)]">{l.period.branch.name}</div>
                   )}
                 </div>
-                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+                <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-700">
                   Paid
                 </span>
               </div>
@@ -199,8 +199,8 @@ export default async function MyPayrollPage() {
                       hours,
                     }));
                 return (
-                  <div className="mt-3 rounded-2xl border border-[#e8e2d9] p-3">
-                    <div className="mb-2 text-[11px] font-bold uppercase tracking-wide text-[#78716c]">
+                  <div className="mt-3 rounded-2xl border border-[var(--border)] bg-[#faf8f5] p-3">
+                    <div className="mb-2 text-[11px] font-bold uppercase tracking-wide text-[var(--text-secondary)]">
                       Payroll - exact figures
                     </div>
                     <table className="w-full text-xs">
@@ -252,7 +252,7 @@ export default async function MyPayrollPage() {
                             </td>
                           </tr>
                         )}
-                        <tr className="border-t-2 border-[#e8e2d9] font-bold text-[#1c1917]">
+                        <tr className="border-t-2 border-[var(--border)] font-bold text-[var(--text-primary)]">
                           <td className="py-1.5" colSpan={3}>
                             Total before tax
                           </td>
@@ -286,17 +286,17 @@ export default async function MyPayrollPage() {
                     </summary>
                     <ul className="mt-2 space-y-2">
                       {detail.map((d, i) => (
-                        <li key={i} className="rounded-2xl bg-[#faf6ef] p-2.5">
+                        <li key={i} className="rounded-2xl border border-[var(--border)] bg-[#faf8f5] p-2.5">
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
-                              <div className="text-sm font-semibold text-[#1c1917]">{d.date}</div>
-                              <div className="truncate text-xs text-[#78716c]">
+                              <div className="text-sm font-bold text-[var(--text-primary)]">{d.date}</div>
+                              <div className="truncate text-xs text-[var(--text-secondary)]">
                                 {d.time} · {d.client}
                               </div>
                             </div>
                             <div className="shrink-0 text-right">
-                              <div className="text-sm font-bold text-[#1c1917]">{money(d.pay)}</div>
-                              <div className="text-[11px] text-[#78716c]">
+                              <div className="text-sm font-bold text-[var(--text-primary)]">{money(d.pay)}</div>
+                              <div className="text-[11px] text-[var(--text-secondary)]">
                                 {d.hours.toFixed(2)}h{d.rate > 0 ? ` @ ${money(d.rate)}/h` : ""}
                               </div>
                             </div>
@@ -355,9 +355,9 @@ export default async function MyPayrollPage() {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl bg-[#faf6ef] px-2 py-2">
-      <div className="text-base font-bold text-[#1c1917]">{value}</div>
-      <div className="text-[10px] uppercase tracking-wide text-[#a8a29e]">{label}</div>
+    <div className="rounded-2xl border border-[#d4e5ff] bg-[#eaf2ff] px-2 py-2">
+      <div className="font-display text-base font-extrabold text-[var(--text-primary)]">{value}</div>
+      <div className="text-[10px] font-semibold uppercase tracking-wide text-[var(--text-secondary)]">{label}</div>
     </div>
   );
 }

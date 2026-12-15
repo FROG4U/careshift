@@ -7,7 +7,7 @@ export type WorkerOption = { id: string; name: string };
 /**
  * Export dropdown for a pay run: CSV or PDF, for everyone or one worker.
  * PDF uses the browser's print dialog (Save as PDF) against a print stylesheet
- * on the report page — no server-side PDF engine needed.
+ * on the report page - no server-side PDF engine needed.
  */
 export function ExportMenu({
   periodId,
@@ -62,7 +62,7 @@ export function ExportMenu({
             <select
               value={who}
               onChange={(e) => setWho(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand)]"
+              className="mt-1 w-full rounded-2xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/15"
             >
               <option value="">Everyone in this pay run</option>
               {workers.map((w) => (
@@ -80,7 +80,7 @@ export function ExportMenu({
           </p>
           <a
             href={csvUrl("summary")}
-            className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm whitespace-nowrap text-[var(--text-primary)] hover:bg-[var(--background)]"
+            className="flex items-center gap-2 rounded-xl px-2 py-2 text-sm whitespace-nowrap text-[var(--text-primary)] hover:bg-[var(--background)]"
             onClick={() => setOpen(false)}
           >
             <span className="material-symbols-rounded text-[18px] text-emerald-600">
@@ -90,7 +90,7 @@ export function ExportMenu({
           </a>
           <a
             href={csvUrl("detail")}
-            className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm whitespace-nowrap text-[var(--text-primary)] hover:bg-[var(--background)]"
+            className="flex items-center gap-2 rounded-xl px-2 py-2 text-sm whitespace-nowrap text-[var(--text-primary)] hover:bg-[var(--background)]"
             onClick={() => setOpen(false)}
           >
             <span className="material-symbols-rounded text-[18px] text-emerald-600">
@@ -101,7 +101,7 @@ export function ExportMenu({
 
           <a
             href={csvUrl("xero")}
-            className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm whitespace-nowrap text-[var(--text-primary)] hover:bg-[var(--background)]"
+            className="flex items-center gap-2 rounded-xl px-2 py-2 text-sm whitespace-nowrap text-[var(--text-primary)] hover:bg-[var(--background)]"
             onClick={() => setOpen(false)}
           >
             <span className="material-symbols-rounded text-[18px] text-emerald-600">
@@ -117,7 +117,7 @@ export function ExportMenu({
           </p>
           <button
             onClick={printPdf}
-            className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-sm whitespace-nowrap text-[var(--text-primary)] hover:bg-[var(--background)]"
+            className="flex w-full items-center gap-2 rounded-xl px-2 py-2 text-left text-sm whitespace-nowrap text-[var(--text-primary)] hover:bg-[var(--background)]"
           >
             <span className="material-symbols-rounded text-[18px] text-red-600">
               picture_as_pdf

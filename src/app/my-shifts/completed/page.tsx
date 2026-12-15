@@ -68,20 +68,24 @@ export default async function CompletedShiftsPage() {
     <div className="space-y-4 p-4">
       {/* Totals */}
       <div className="grid grid-cols-3 gap-3">
-        <Stat icon="event_available" value={shifts.length.toString()} label="shifts" />
-        <Stat icon="schedule" value={totalHours.toFixed(0)} label="hours" />
-        <Stat icon="directions_car" value={totalKm.toFixed(0)} label="km" />
+        <Stat icon="event_available" value={shifts.length.toString()} label="shifts" tone="blue" />
+        <Stat icon="schedule" value={totalHours.toFixed(0)} label="hours" tone="mint" />
+        <Stat icon="directions_car" value={totalKm.toFixed(0)} label="km" tone="violet" />
       </div>
 
       {shifts.length === 0 && (
-        <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-8 text-center text-sm text-[#a8a29e]">
-          No completed shifts yet. Finished shifts appear here.
+        <div className="rounded-[22px] border border-[var(--border)] bg-white p-10 text-center shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e9f9f0] text-emerald-600">
+            <span className="material-symbols-rounded text-[30px]">task_alt</span>
+          </span>
+          <p className="mt-3 font-bold text-[var(--text-primary)]">No completed shifts yet</p>
+          <p className="mt-1 text-sm text-[var(--text-muted)]">Finished shifts appear here.</p>
         </div>
       )}
 
       {[...groups.entries()].map(([month, list]) => (
         <section key={month}>
-          <h2 className="mb-2 px-1 text-xs font-semibold uppercase tracking-wide text-[#a8a29e]">
+          <h2 className="mb-2 px-1 text-xs font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
             {month}
           </h2>
           <div className="space-y-3">
@@ -91,18 +95,18 @@ export default async function CompletedShiftsPage() {
               return (
                 <div
                   key={s.id}
-                  className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
+                  className="rounded-[22px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]"
                 >
                   <div className="flex items-start justify-between">
                     <div>
-                      <div className="text-xs font-medium uppercase tracking-wide text-[#a8a29e]">
+                      <div className="text-xs font-medium uppercase tracking-wide text-[var(--text-muted)]">
                         {fmtDate(s.start)}
                       </div>
-                      <div className="text-base font-semibold text-[#1c1917]">
+                      <div className="text-base font-bold text-[var(--text-primary)]">
                         {s.client.firstName} {s.client.lastName}
                       </div>
                     </div>
-                    <span className="text-sm font-bold text-[var(--brand)]">
+                    <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-700">
                       {workedHours(s).toFixed(1)} h
                     </span>
                   </div>
@@ -134,8 +138,8 @@ export default async function CompletedShiftsPage() {
                   )}
 
                   {s.tasks.length > 0 && (
-                    <div className="mt-3 rounded-2xl bg-[#faf6ef] p-3">
-                      <div className="mb-1.5 text-xs font-semibold text-[#57534e]">
+                    <div className="mt-3 rounded-2xl border border-[#cceedd] bg-[#e9f9f0] p-3">
+                      <div className="mb-1.5 text-xs font-bold text-emerald-700">
                         Tasks · {s.tasks.filter((t) => t.completedAt).length} of{" "}
                         {s.tasks.length} done
                       </div>
@@ -176,7 +180,7 @@ export default async function CompletedShiftsPage() {
                       />
                     ) : (
                       <div id={`notes-${s.id}`}>
-                        <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-amber-600">
+                        <div className="mb-2 flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-700">
                           <span className="material-symbols-rounded text-[16px]">warning</span>
                           Shift notes needed for payroll
                         </div>
@@ -201,18 +205,23 @@ function Stat({
   icon,
   value,
   label,
+  tone,
 }: {
   icon: string;
   value: string;
   label: string;
+  tone: "blue" | "mint" | "violet";
 }) {
+  const tones = {
+    blue: "bg-[#eaf2ff] border-[#d4e5ff] text-[#2a6f8a]",
+    mint: "bg-[#e9f9f0] border-[#cceedd] text-emerald-600",
+    violet: "bg-[#f0edff] border-[#ddd5f7] text-violet-600",
+  } as const;
   return (
-    <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 text-center shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-      <span className="material-symbols-rounded text-[20px] text-[var(--brand)]">
-        {icon}
-      </span>
-      <div className="text-2xl font-bold text-[#1c1917]">{value}</div>
-      <div className="text-xs text-[#78716c]">{label}</div>
+    <div className={`rounded-[22px] border p-4 text-center ${tones[tone]}`}>
+      <span className="material-symbols-rounded text-[20px]">{icon}</span>
+      <div className="font-display text-3xl font-extrabold text-[var(--text-primary)]">{value}</div>
+      <div className="text-xs font-semibold text-[var(--text-secondary)]">{label}</div>
     </div>
   );
 }

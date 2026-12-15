@@ -86,8 +86,8 @@ export function PayLevelsClient({ rows }: { rows: PayLevelRow[] }) {
       </header>
 
       {rows.length === 0 ? (
-        <div className="rounded-[20px] border border-dashed border-[var(--border)] bg-white p-12 text-center">
-          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-[20px] bg-[var(--pastel-green)]">
+        <div className="rounded-[22px] border border-dashed border-[var(--border)] bg-white p-12 text-center">
+          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-[20px] bg-[#e9f9f0] border border-[#cceedd]">
             <span className="material-symbols-rounded text-[28px] text-green-600">stairs</span>
           </div>
           <p className="font-medium text-[var(--text-primary)]">No pay levels yet</p>
@@ -101,18 +101,18 @@ export function PayLevelsClient({ rows }: { rows: PayLevelRow[] }) {
             <button
               key={l.id}
               onClick={() => setEditing(l)}
-              className="block w-full rounded-[20px] border border-[var(--border)] bg-white p-5 text-left shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)] transition hover:border-[var(--brand)]"
+              className="block w-full rounded-[22px] border border-[var(--border)] bg-white p-5 text-left shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)] transition hover:border-[var(--brand)]"
             >
               <div className="mb-3 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <span className="font-bold text-[var(--text-primary)]">{l.name}</span>
                   {l.award && (
-                    <span className="rounded-full bg-[#f1ece3] px-2 py-0.5 text-xs font-medium text-[#57534e]">
+                    <span className="rounded-full bg-violet-100 px-2.5 py-1 text-xs font-semibold text-violet-700">
                       {l.award}
                     </span>
                   )}
                   {l.seeded && (
-                    <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-700">
+                    <span className="rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-amber-700">
                       Seeded · verify
                     </span>
                   )}
@@ -171,7 +171,7 @@ export function PayLevelsClient({ rows }: { rows: PayLevelRow[] }) {
           onClick={() => setEditing(null)}
         >
           <div
-            className="mt-12 w-full max-w-2xl rounded-[20px] bg-white p-6 shadow-xl"
+            className="mt-12 w-full max-w-2xl rounded-[22px] bg-white p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">

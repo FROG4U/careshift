@@ -38,7 +38,7 @@ export default async function TermsVersionPage({
     <div className="mx-auto max-w-4xl p-6 lg:p-8">
       <Link
         href="/terms"
-        className="mb-3 inline-flex items-center gap-1 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+        className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-white px-4 py-2 text-sm font-semibold text-[var(--text-secondary)] shadow-[0_1px_2px_rgba(28,25,23,0.04)] transition hover:text-[var(--text-primary)]"
       >
         <span className="material-symbols-rounded text-[18px]">arrow_back</span>
         All versions
@@ -51,11 +51,11 @@ export default async function TermsVersionPage({
               Version {version.version}
             </h1>
             <span
-              className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+              className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
                 version.status === "PUBLISHED"
-                  ? "bg-emerald-50 text-emerald-700"
+                  ? "bg-green-100 text-green-700"
                   : version.status === "DRAFT"
-                    ? "bg-amber-50 text-amber-700"
+                    ? "bg-amber-100 text-amber-700"
                     : "bg-[#f1ece3] text-[#78716c]"
               }`}
             >
@@ -93,26 +93,30 @@ export default async function TermsVersionPage({
           {report && (
             <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {[
-                ["Agreed", `${report.accepted.length}`],
-                ["Still to agree", `${report.outstanding.length}`],
-                ["Active workers", `${report.total}`],
-              ].map(([label, value]) => (
+                ["Agreed", `${report.accepted.length}`, "bg-[#e9f9f0] border-[#cceedd]", "text-[#15934f]"],
+                ["Still to agree", `${report.outstanding.length}`, "bg-[#fff4e0] border-[#f6e4bd]", "text-[#c77d12]"],
+                ["Active workers", `${report.total}`, "bg-[#eaf2ff] border-[#d4e5ff]", "text-[#2f6df6]"],
+              ].map(([label, value, accent, valueColor]) => (
                 <div
                   key={label}
-                  className="rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
+                  className={`rounded-[22px] border p-4 ${accent}`}
                 >
-                  <div className="text-xl font-bold text-[var(--text-primary)]">
+                  <div className={`text-2xl font-bold ${valueColor}`}>
                     {value}
                   </div>
-                  <div className="text-xs text-[var(--text-secondary)]">{label}</div>
+                  <div className="text-xs font-medium text-[var(--text-secondary)]">{label}</div>
                 </div>
               ))}
             </div>
           )}
 
           {report && report.accepted.length > 0 && (
-            <section className="mb-5 overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-              <div className="border-b border-[var(--border)] px-5 py-3">
+            <section className="mb-5 overflow-hidden rounded-[22px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+              <div className="flex items-center gap-2.5 border-b border-[var(--border)] px-5 py-3">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#e9f9f0] text-[#15934f]">
+                  <span className="material-symbols-rounded text-[18px]">draw</span>
+                </span>
+                <div>
                 <h2 className="text-sm font-bold text-[var(--text-primary)]">
                   Signature sheet
                 </h2>
@@ -120,6 +124,7 @@ export default async function TermsVersionPage({
                   Each row is that person agreeing to the wording below, at that
                   moment.
                 </p>
+                </div>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[34rem] text-sm">
@@ -173,8 +178,9 @@ export default async function TermsVersionPage({
           )}
 
           {report && report.outstanding.length > 0 && (
-            <section className="mb-5 rounded-[20px] border border-amber-200 bg-amber-50 p-4">
-              <h2 className="text-sm font-bold text-amber-900">
+            <section className="mb-5 rounded-[22px] border border-[#f6e4bd] bg-[#fff4e0] p-4">
+              <h2 className="flex items-center gap-2 text-sm font-bold text-amber-900">
+                <span className="material-symbols-rounded text-[18px]">pending</span>
                 Not agreed yet ({report.outstanding.length})
               </h2>
               <p className="mb-2 text-xs text-amber-800">
@@ -195,8 +201,8 @@ export default async function TermsVersionPage({
             </section>
           )}
 
-          <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-            <h2 className="mb-4 text-lg font-bold text-[var(--text-primary)]">
+          <section className="rounded-[22px] border border-[var(--border)] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+            <h2 className="mb-4 border-b border-[var(--border)] pb-3 text-lg font-bold text-[var(--text-primary)]">
               {version.title}
             </h2>
             <div

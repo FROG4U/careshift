@@ -59,8 +59,12 @@ export default async function AttendancePage({
   return (
     <div className="p-6 lg:p-8 max-w-6xl mx-auto">
       <header className="mb-5 flex flex-wrap items-start justify-between gap-3">
+        <div className="flex items-start gap-3">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#e9f9f0] text-emerald-600">
+          <span className="material-symbols-rounded text-[24px]">fact_check</span>
+        </span>
         <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)]">
           Attendance
         </h1>
         <p className="text-sm text-[var(--text-secondary)]">
@@ -70,6 +74,7 @@ export default async function AttendancePage({
           {cfg.earlyFinishGraceMin} min early. Staying past the end is a
           positive, never a penalty. Change the thresholds in Settings.
         </p>
+        </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
         <form method="GET" className="flex items-center gap-2">
@@ -104,8 +109,11 @@ export default async function AttendancePage({
         <AttendanceTable rows={rows} />
       </div>
       {/* Running-late reports */}
-      <section className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-        <div className="border-b border-[var(--border)] px-5 py-3">
+      <section className="overflow-hidden rounded-[22px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+        <div className="flex items-center gap-2.5 border-b border-[var(--border)] px-5 pt-5 pb-4">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#fff4e0] text-amber-600">
+            <span className="material-symbols-rounded text-[20px]">running_with_errors</span>
+          </span>
           <h2 className="font-bold text-[var(--text-primary)]">
             “Running late” reports{" "}
             <span className="font-medium text-[var(--text-muted)]">
@@ -136,7 +144,7 @@ export default async function AttendancePage({
                     {n.staff.firstName} {n.staff.lastName}
                     <span className="font-normal text-[var(--text-secondary)]">
                       {" "}
-                      — {n.shift.client.firstName} {n.shift.client.lastName}
+                      - {n.shift.client.firstName} {n.shift.client.lastName}
                     </span>
                   </div>
                   <div className="text-xs text-[var(--text-muted)]">
@@ -146,7 +154,7 @@ export default async function AttendancePage({
                   <p className="mt-1 text-sm text-[var(--text-secondary)]">
                     “{n.reason}”
                     {n.etaMin ? (
-                      <span className="ml-2 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700">
+                      <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-700">
                         ~{n.etaMin} min
                       </span>
                     ) : null}

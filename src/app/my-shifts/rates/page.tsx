@@ -42,31 +42,31 @@ export default async function MyRatesPage() {
 
   return (
     <div className="space-y-4 p-4">
-      <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
-        <h1 className="text-lg font-bold text-[#1c1917]">My pay rates</h1>
+      <div className="rounded-[22px] border border-[var(--border)] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+        <h1 className="font-display text-lg font-extrabold text-[var(--text-primary)]">My pay rates</h1>
         <div className="mt-3 space-y-2 text-sm">
           <div className="flex justify-between">
-            <span className="text-[#78716c]">Pay level</span>
-            <span className="font-semibold text-[#1c1917]">
+            <span className="text-[var(--text-secondary)]">Pay level</span>
+            <span className="font-semibold text-[var(--text-primary)]">
               {levelName ?? "Not set"}
             </span>
           </div>
           <div className="flex justify-between">
-            <span className="text-[#78716c]">Employment</span>
-            <span className="font-semibold text-[#1c1917]">
+            <span className="text-[var(--text-secondary)]">Employment</span>
+            <span className="font-semibold text-[var(--text-primary)]">
               {casual ? "Casual" : "Permanent"}
             </span>
           </div>
           <div className="flex justify-between">
-            <span className="text-[#78716c]">Mileage</span>
-            <span className="font-semibold text-[#1c1917]">
-              {mileageRate > 0 ? `${money(mileageRate)} / km` : "—"}
+            <span className="text-[var(--text-secondary)]">Mileage</span>
+            <span className="font-semibold text-[var(--text-primary)]">
+              {mileageRate > 0 ? `${money(mileageRate)} / km` : "-"}
             </span>
           </div>
         </div>
 
         {casual && (
-          <p className="mt-3 rounded-2xl bg-amber-50 px-3 py-2 text-xs text-amber-800">
+          <p className="mt-3 rounded-2xl border border-[#f6e4bd] bg-[#fff4e0] px-3 py-2 text-xs text-amber-800">
             You&apos;re casual, so the {Math.round(CASUAL_LOADING * 100)}% casual
             loading is already included in every rate below.
           </p>
@@ -74,45 +74,54 @@ export default async function MyRatesPage() {
       </div>
 
       {streams.length === 0 ? (
-        <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-8 text-center text-sm text-[#a8a29e]">
-          No pay rates set yet. Ask the office to assign your pay level.
+        <div className="rounded-[22px] border border-[var(--border)] bg-white p-10 text-center shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eaf2ff] text-[#2a6f8a]">
+            <span className="material-symbols-rounded text-[30px]">payments</span>
+          </span>
+          <p className="mt-3 font-bold text-[var(--text-primary)]">No pay rates set yet</p>
+          <p className="mt-1 text-sm text-[var(--text-muted)]">Ask the office to assign your pay level.</p>
         </div>
       ) : (
         streams.map((stream) => (
           <div
             key={stream}
-            className="overflow-hidden rounded-[20px] border border-[#e8e2d9] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]"
+            className="overflow-hidden rounded-[22px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]"
           >
-            <div className="flex items-center justify-between border-b border-[#f1ece3] px-4 py-3">
-              <h2 className="font-semibold text-[#1c1917]">
-                {STREAM_LABELS[stream]}
-              </h2>
+            <div className="flex items-center justify-between border-b border-[var(--border)] px-5 pt-5 pb-4">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#e9f9f0] text-emerald-600">
+                  <span className="material-symbols-rounded text-[18px]">payments</span>
+                </span>
+                <h2 className="font-bold text-[var(--text-primary)]">
+                  {STREAM_LABELS[stream]}
+                </h2>
+              </div>
               {DAY_TYPES.some((d) => overriddenKeys.has(`${stream}_${d}`)) && (
-                <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-blue-700">
+                <span className="rounded-full bg-blue-100 px-2.5 py-1 text-[11px] font-bold text-blue-700">
                   Agreed rate
                 </span>
               )}
             </div>
-            <ul className="divide-y divide-[#faf6ef]">
+            <ul className="divide-y divide-[var(--border)]">
               {DAY_TYPES.map((d) => {
                 const rate = hourlyRate(grid, stream, d as DayType);
                 if (!rate) return null;
                 return (
                   <li
                     key={d}
-                    className="flex items-center justify-between px-4 py-3"
+                    className="flex items-center justify-between px-5 py-3.5"
                   >
                     <div>
-                      <div className="text-sm font-medium text-[#292524]">
+                      <div className="text-sm font-semibold text-[var(--text-primary)]">
                         {DAY_TYPE_LABELS[d as DayType]}
                       </div>
-                      <div className="text-xs text-[#a8a29e]">
+                      <div className="text-xs text-[var(--text-muted)]">
                         {DAY_TYPE_HINTS[d as DayType]}
                       </div>
                     </div>
-                    <div className="text-base font-bold text-[#1c1917]">
+                    <div className="font-display text-base font-extrabold text-[var(--text-primary)]">
                       {money(rate)}
-                      <span className="text-xs font-medium text-[#a8a29e]">
+                      <span className="text-xs font-medium text-[var(--text-muted)]">
                         {" "}
                         /hr
                       </span>
@@ -125,7 +134,7 @@ export default async function MyRatesPage() {
         ))
       )}
 
-      <p className="px-1 pb-2 text-center text-xs text-[#a8a29e]">
+      <p className="px-1 pb-2 text-center text-xs text-[var(--text-muted)]">
         Rates are set by the office. If something looks wrong, message your
         manager — don&apos;t rely on this page for a payslip.
       </p>

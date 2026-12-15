@@ -99,7 +99,7 @@ export function BranchPermissions({
   }
 
   return (
-    <div className="mt-3 w-full overflow-x-auto rounded-2xl border border-[#e8e2d9] bg-[#faf6ef]/60">
+    <div className="mt-3 w-full overflow-x-auto rounded-[22px] border border-[#e8e2d9] bg-[#faf6ef]/60 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
       <table className="w-full min-w-[30rem] text-sm">
         <thead>
           <tr className="text-left text-[11px] font-semibold uppercase tracking-wide text-[#a8a29e]">
@@ -145,12 +145,12 @@ export function BranchPermissions({
         <button
           onClick={save}
           disabled={pending}
-          className="rounded-lg px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
+          className="rounded-2xl px-4 py-2 text-xs font-bold text-white transition hover:opacity-90 disabled:opacity-60"
           style={{ background: "var(--brand)" }}
         >
           {pending ? "Saving…" : "Save access"}
         </button>
-        {saved && <span className="text-xs font-medium text-emerald-600">Saved</span>}
+        {saved && <span className="rounded-full bg-green-100 px-2.5 py-1 text-xs font-semibold text-green-700">Saved</span>}
         {dirty && !saved && !nothing && (
           <span className="text-xs text-[#78716c]">Unsaved changes</span>
         )}

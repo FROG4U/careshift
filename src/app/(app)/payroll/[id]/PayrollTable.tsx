@@ -18,11 +18,11 @@ const money = (n: number) =>
 /** Colour per penalty band so public holidays / weekends stand out. */
 const bandStyle: Record<string, string> = {
   WEEKDAY: "bg-[#f1ece3] text-[#57534e]",
-  AFTERNOON_SHIFT: "bg-sky-50 text-sky-700",
-  NIGHT_SHIFT: "bg-indigo-50 text-indigo-700",
-  SATURDAY: "bg-amber-50 text-amber-700",
-  SUNDAY: "bg-orange-50 text-orange-700",
-  PUBLIC_HOLIDAY: "bg-rose-50 text-rose-700",
+  AFTERNOON_SHIFT: "bg-sky-100 text-sky-700",
+  NIGHT_SHIFT: "bg-indigo-100 text-indigo-700",
+  SATURDAY: "bg-amber-100 text-amber-700",
+  SUNDAY: "bg-orange-100 text-orange-700",
+  PUBLIC_HOLIDAY: "bg-rose-100 text-rose-700",
 };
 
 
@@ -152,7 +152,7 @@ export function PayrollTable({
         </div>
       )}
 
-    <section className="overflow-x-auto rounded-[20px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_10px_26px_-14px_rgba(28,25,23,0.18)]">
+    <section className="overflow-x-auto rounded-[22px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
       {report.length > 0 && (
         <div className="no-print flex items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-2.5 text-sm">
           <span className="text-[var(--text-secondary)]">
@@ -163,14 +163,14 @@ export function PayrollTable({
             onClick={() =>
               setOpen(allOpen ? new Set() : new Set(report.map((r) => r.staffId)))
             }
-            className="rounded-lg border border-[var(--border)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]"
+            className="rounded-xl border border-[var(--border)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]"
           >
             {allOpen ? "Hide shifts" : "Show every shift"}
           </button>
         </div>
       )}
       <table className="w-full text-sm">
-        <thead className="border-b border-[var(--border)] bg-[var(--background)] text-left text-xs uppercase tracking-wide text-[var(--text-secondary)]">
+        <thead className="border-b border-[var(--border)] bg-[var(--background)] text-left text-xs uppercase tracking-wide text-[var(--text-muted)]">
           <tr>
             <th className="px-5 py-3 font-medium">Worker</th>
             <th className="px-3 py-3 font-medium text-right">Shifts</th>
@@ -223,7 +223,7 @@ export function PayrollTable({
                       {Object.entries(r.bands).map(([band, h]) => (
                         <span
                           key={band}
-                          className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                          className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                             bandStyle[band] ?? "bg-[#f1ece3] text-[#57534e]"
                           }`}
                         >
@@ -284,7 +284,7 @@ export function PayrollTable({
                                 </td>
                                 <td className="px-3 py-2">
                                   <span
-                                    className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                                    className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                                       bandStyle[l.dayType] ??
                                       "bg-[#f1ece3] text-[#57534e]"
                                     }`}
@@ -321,13 +321,13 @@ export function PayrollTable({
                                   ) : null}
                                 </td>
                                 <td className="px-3 py-2 text-right tabular-nums">
-                                  {l.rate > 0 ? `${money(l.rate)}/h` : "—"}
+                                  {l.rate > 0 ? `${money(l.rate)}/h` : "-"}
                                 </td>
                                 <td className="px-3 py-2 text-right tabular-nums">
-                                  {l.km ? l.km.toFixed(1) : "—"}
+                                  {l.km ? l.km.toFixed(1) : "-"}
                                 </td>
                                 <td className="px-3 py-2 text-right tabular-nums">
-                                  {l.kmPay ? money(l.kmPay) : "—"}
+                                  {l.kmPay ? money(l.kmPay) : "-"}
                                 </td>
                                 <td className="px-3 py-2 text-right font-semibold tabular-nums">
                                   {money(l.pay)}
@@ -456,9 +456,9 @@ export function PayrollTable({
         </tbody>
 
         {report.length > 0 && (
-          <tfoot className="border-t-2 border-[var(--border)] bg-[var(--background)] font-bold">
+          <tfoot className="border-t-2 border-[var(--border)] bg-[#003146] font-bold text-white">
             <tr>
-              <td className="px-5 py-3 text-[var(--text-primary)]">Totals</td>
+              <td className="px-5 py-3 text-white">Totals</td>
               <td />
               <td className="px-3 py-3 text-right tabular-nums">
                 {totals.hours.toFixed(2)}
@@ -473,7 +473,7 @@ export function PayrollTable({
               <td className="px-3 py-3 text-right tabular-nums">
                 {money(totals.kmPay)}
               </td>
-              <td className="px-5 py-3 text-right tabular-nums">
+              <td className="px-5 py-3 text-right tabular-nums text-[#f0b429]">
                 {money(totals.total)}
               </td>
             </tr>
