@@ -37,7 +37,7 @@ export function RemovedAdmins({
   }
 
   return (
-    <section className="mt-6 rounded-2xl border border-[#e8e2d9] bg-white p-5 shadow-sm">
+    <section className="mt-6 rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-sm">
       <h2 className="text-sm font-bold text-[#1c1917]">Removed admins</h2>
       <p className="mt-0.5 text-xs text-[#78716c]">
         They can&apos;t log in. Their messages and incident reports are still on

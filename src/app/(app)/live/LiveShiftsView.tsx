@@ -99,8 +99,8 @@ export function LiveShiftsView({ shifts }: { shifts: LiveShift[] }) {
       </header>
 
       {sorted.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-white py-16 text-center shadow-sm">
-          <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--pastel-green)]">
+        <div className="flex flex-col items-center justify-center rounded-[20px] border border-[var(--border)] bg-white py-16 text-center shadow-sm">
+          <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-[20px] bg-[var(--pastel-green)]">
             <span className="material-symbols-rounded text-[28px] text-green-600">check_circle</span>
           </div>
           <p className="font-medium text-[var(--text-primary)]">No shifts live right now</p>
@@ -121,7 +121,7 @@ export function LiveShiftsView({ shifts }: { shifts: LiveShift[] }) {
             return (
               <div
                 key={s.id}
-                className={`overflow-hidden rounded-2xl border bg-white shadow-sm ${
+                className={`overflow-hidden rounded-[20px] border bg-white shadow-sm ${
                   attention ? "border-red-200" : "border-[var(--border)]"
                 }`}
               >

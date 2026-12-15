@@ -70,7 +70,7 @@ export function BranchesManager({ branches }: { branches: BranchRow[] }) {
   const missingState = branches.some((b) => !b.state);
 
   return (
-    <div className="max-w-lg rounded-2xl border border-[#e8e2d9] bg-white p-6 shadow-sm">
+    <div className="max-w-lg rounded-[20px] border border-[#e8e2d9] bg-white p-6 shadow-sm">
       <h2 className="mb-1 font-semibold text-[#1c1917]">Branches / locations</h2>
       <p className="mb-4 text-sm text-[#78716c]">
         Each branch gets its own Schedule calendar. Assign workers and

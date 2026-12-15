@@ -50,7 +50,7 @@ export default async function AvailabilityPage() {
           My time off
         </h2>
         {requests.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#e8e2d9] bg-white p-8 text-center text-sm text-[#a8a29e]">
+          <div className="rounded-[20px] border border-dashed border-[#e8e2d9] bg-white p-8 text-center text-sm text-[#a8a29e]">
             No time off requested yet.
           </div>
         ) : (
@@ -58,7 +58,7 @@ export default async function AvailabilityPage() {
             {requests.map((a) => (
               <div
                 key={a.id}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm"
+                className="flex items-center justify-between gap-3 rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm"
               >
                 <div className="min-w-0">
                   <div className="font-semibold text-[#1c1917]">{label(a)}</div>

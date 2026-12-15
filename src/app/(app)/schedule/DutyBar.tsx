@@ -124,7 +124,7 @@ export function DutyBar({
   }
 
   return (
-    <section className="mb-4 rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
+    <section className="mb-4 rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm">
       <header className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-sm font-bold text-[#1c1917]">

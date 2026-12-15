@@ -31,7 +31,7 @@ export default async function AdminGuidePage() {
         </p>
       </header>
 
-      <div className="mb-5 rounded-2xl border border-sky-200 bg-sky-50 p-4 text-sm text-[#44403c]">
+      <div className="mb-5 rounded-[20px] border border-sky-200 bg-sky-50 p-4 text-sm text-[#44403c]">
         <p className="font-semibold text-[#1c1917]">Why this page exists</p>
         <p className="mt-1">
           The numbers below come from your own Settings - the clock-in radius,

@@ -121,7 +121,7 @@ export default async function MyShiftsPage() {
         }`}
       >
         {/* Day + start time, in the branch's local clock */}
-        <div className="w-[52px] shrink-0 rounded-2xl border border-[#efe8dc] bg-[#faf6ef] py-1.5 text-center">
+        <div className="w-[52px] shrink-0 rounded-[20px] border border-[#efe8dc] bg-[#faf6ef] py-1.5 text-center">
           <div className="text-[10px] font-extrabold uppercase tracking-wide text-[#a8a29e]">
             {fmtInTz(s.start, tz, { weekday: "short" })}
           </div>

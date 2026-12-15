@@ -59,7 +59,7 @@ export function DeleteStaffButton({
           className="fixed inset-0 z-[70] flex items-center justify-center bg-black/50 p-4"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-sm rounded-[20px] bg-white p-6 shadow-2xl">
             <h3 className="text-base font-bold text-[#1c1917]">
               Delete {name}?
             </h3>

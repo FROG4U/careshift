@@ -119,19 +119,19 @@ export default async function SummaryPage({
 
         {/* Totals */}
         <div className="grid grid-cols-3 gap-3">
-          <div className="rounded-2xl border border-[#e8e2d9] bg-white p-4 text-center shadow-sm">
+          <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 text-center shadow-sm">
             <div className="text-2xl font-bold text-[#1c1917]">
               {totalHours.toFixed(1)}
             </div>
             <div className="text-xs text-[#78716c]">hours worked</div>
           </div>
-          <div className="rounded-2xl border border-[#e8e2d9] bg-white p-4 text-center shadow-sm">
+          <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 text-center shadow-sm">
             <div className="text-2xl font-bold text-[#1c1917]">
               {totalKm.toFixed(1)}
             </div>
             <div className="text-xs text-[#78716c]">km travelled</div>
           </div>
-          <div className="rounded-2xl border border-[#e8e2d9] bg-white p-4 text-center shadow-sm">
+          <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 text-center shadow-sm">
             <div className="text-2xl font-bold text-[#1c1917]">
               {shifts.length}
             </div>
@@ -140,7 +140,7 @@ export default async function SummaryPage({
         </div>
 
         {/* Per-client breakdown */}
-        <div className="rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
+        <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm">
           <h2 className="mb-3 text-sm font-semibold text-[#44403c]">
             By participant
           </h2>

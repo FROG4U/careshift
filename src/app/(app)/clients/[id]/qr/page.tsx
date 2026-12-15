@@ -106,7 +106,7 @@ export default async function ClientQrPage({
       </p>
 
       <section className="mt-6 grid gap-6 md:grid-cols-[260px_1fr]">
-        <div className="rounded-2xl border border-[var(--border)] bg-white p-5 text-center shadow-sm">
+        <div className="rounded-[20px] border border-[var(--border)] bg-white p-5 text-center shadow-sm">
           {svg ? (
             <>
               <div
@@ -174,7 +174,7 @@ export default async function ClientQrPage({
       </section>
 
       {/* ── The evidence trail ── */}
-      <section className="mt-8 rounded-2xl border border-[var(--border)] bg-white p-6 shadow-sm">
+      <section className="mt-8 rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-sm">
         <h2 className="mb-1 font-semibold text-[var(--text-primary)]">
           Card scans
         </h2>

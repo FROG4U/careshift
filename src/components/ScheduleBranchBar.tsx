@@ -71,7 +71,7 @@ export function ScheduleBranchBar({
           onClick={() => setOpen(false)}
         >
           <div
-            className="mt-24 w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl"
+            className="mt-24 w-full max-w-sm rounded-[20px] bg-white p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">

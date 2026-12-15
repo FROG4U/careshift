@@ -60,7 +60,7 @@ export function TermsEditor({
 
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl border border-[var(--border)] bg-white p-5 shadow-sm">
+      <div className="rounded-[20px] border border-[var(--border)] bg-white p-5 shadow-sm">
         <label className="block text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
           Title
         </label>
@@ -85,7 +85,7 @@ export function TermsEditor({
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-sm">
+      <div className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
         <div className="flex items-center gap-1 border-b border-[var(--border)] px-3 py-2">
           {(["edit", "preview"] as const).map((t) => (
             <button

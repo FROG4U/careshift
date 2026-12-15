@@ -127,7 +127,7 @@ export default async function MyPayPage() {
   return (
     <div className="space-y-4 p-4">
       {/* Headline */}
-      <div className="rounded-2xl bg-[var(--brand)] p-5 text-white shadow-sm">
+      <div className="rounded-[20px] bg-[var(--brand)] p-5 text-white shadow-sm">
         <div className="text-xs font-semibold uppercase tracking-wide opacity-70">
           {approved ? "Approved pay" : "Pay so far this period"}
         </div>
@@ -151,7 +151,7 @@ export default async function MyPayPage() {
       </div>
 
       {/* Breakdown of the total */}
-      <div className="rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
+      <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm">
         <div className="flex justify-between py-1.5 text-sm">
           <span className="text-[#78716c]">Shift pay</span>
           <span className="font-semibold text-[#1c1917]">
@@ -171,7 +171,7 @@ export default async function MyPayPage() {
       </div>
 
       {unpaidCount > 0 && (
-        <div className="flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+        <div className="flex items-start gap-2 rounded-[20px] border border-amber-200 bg-amber-50 p-4">
           <span className="material-symbols-rounded text-amber-600">warning</span>
           <p className="text-sm text-amber-800">
             <strong>
@@ -191,7 +191,7 @@ export default async function MyPayPage() {
         </h2>
 
         {lines.length === 0 ? (
-          <div className="rounded-2xl border border-[#e8e2d9] bg-white p-8 text-center text-sm text-[#a8a29e]">
+          <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-8 text-center text-sm text-[#a8a29e]">
             No completed shifts in this period yet.
           </div>
         ) : (
@@ -199,7 +199,7 @@ export default async function MyPayPage() {
             {lines.map(({ shift: s, line, needsNotes }) => (
               <div
                 key={s.id}
-                className="rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm"
+                className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">

@@ -279,7 +279,7 @@ export function ClockScreen() {
 
       <main className="mx-auto max-w-md px-5">
         {/* ── Where we stand ── */}
-        <div className="-mt-4 mb-5 rounded-2xl bg-white p-4 shadow-sm">
+        <div className="-mt-4 mb-5 rounded-[20px] bg-white p-4 shadow-sm">
           <div className="flex items-center gap-2 text-sm">
             <span
               className={`h-2.5 w-2.5 rounded-full ${
@@ -299,7 +299,7 @@ export function ClockScreen() {
 
         {/* ── Scanned with the phone's own camera ── */}
         {fromLink && (
-          <div className="mb-4 rounded-2xl border border-[#003146]/20 bg-white p-4 shadow-sm">
+          <div className="mb-4 rounded-[20px] border border-[#003146]/20 bg-white p-4 shadow-sm">
             <p className="font-bold text-[#292524]">Card scanned</p>
             <p className="mt-0.5 text-sm text-[#57534e]">
               Tap below to {running ? "finish" : "start"} the shift. Next time
@@ -344,7 +344,7 @@ export function ClockScreen() {
         {/* ── What just happened ── */}
         {result && (
           <div
-            className={`mt-5 rounded-2xl p-4 ${
+            className={`mt-5 rounded-[20px] p-4 ${
               result.ok
                 ? "bg-emerald-50 text-emerald-900"
                 : "bg-amber-50 text-amber-900"
@@ -362,7 +362,7 @@ export function ClockScreen() {
 
         {/* ── Still to send ── */}
         {waiting.length > 0 && (
-          <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+          <div className="mt-5 rounded-[20px] border border-amber-200 bg-amber-50 p-4">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="font-bold text-amber-900">
@@ -437,7 +437,7 @@ export function ClockScreen() {
               {today.map((s) => (
                 <li
                   key={s.id}
-                  className="rounded-2xl bg-white p-3 text-sm shadow-sm"
+                  className="rounded-[20px] bg-white p-3 text-sm shadow-sm"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-semibold text-[#292524]">

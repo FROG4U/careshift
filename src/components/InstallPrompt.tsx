@@ -67,7 +67,7 @@ export function InstallPrompt() {
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-[200] flex justify-center p-4 pb-24 sm:pb-4">
-      <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-white p-4 shadow-xl">
+      <div className="w-full max-w-md rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-xl">
         <div className="flex items-start gap-3">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--brand)] text-white">
             <span className="material-symbols-rounded">install_mobile</span>

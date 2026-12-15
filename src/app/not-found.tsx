@@ -10,8 +10,8 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-[var(--background,#faf8f5)] p-6">
-      <div className="w-full max-w-sm rounded-2xl border border-[#e8e2d9] bg-white p-7 text-center shadow-sm">
-        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f1ece3]">
+      <div className="w-full max-w-sm rounded-[20px] border border-[#e8e2d9] bg-white p-7 text-center shadow-sm">
+        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-[20px] bg-[#f1ece3]">
           <span className="material-symbols-rounded text-[24px] text-[#78716c]">
             help
           </span>

@@ -34,7 +34,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-[var(--border,#e5e7eb)] bg-white p-5 shadow-sm">
+    <section className="rounded-[20px] border border-[var(--border,#e5e7eb)] bg-white p-5 shadow-sm">
       <h2 className="mb-3 flex items-center gap-2 text-base font-bold text-[#1c1917]">
         <span
           className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white"

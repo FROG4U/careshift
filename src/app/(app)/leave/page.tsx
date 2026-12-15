@@ -61,7 +61,7 @@ export default async function LeavePage() {
       </header>
 
       {/* Pending */}
-      <section className="mb-6 overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-sm">
+      <section className="mb-6 overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
         <div className="border-b border-[var(--border)] px-5 py-3">
           <h2 className="font-bold text-[var(--text-primary)]">
             Awaiting approval{" "}
@@ -73,7 +73,7 @@ export default async function LeavePage() {
 
         {pending.length === 0 ? (
           <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-            <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--pastel-green)]">
+            <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-[20px] bg-[var(--pastel-green)]">
               <span className="material-symbols-rounded text-[28px] text-green-600">
                 check_circle
               </span>
@@ -139,7 +139,7 @@ export default async function LeavePage() {
 
       {/* History */}
       {decided.length > 0 && (
-        <section className="overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-sm">
+        <section className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
           <div className="border-b border-[var(--border)] px-5 py-3">
             <h2 className="font-bold text-[var(--text-primary)]">Recent decisions</h2>
           </div>

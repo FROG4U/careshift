@@ -52,7 +52,7 @@ export default async function NewIncidentPage() {
         My reports
       </Link>
 
-      <div className="rounded-2xl bg-[var(--brand)]/5 p-4">
+      <div className="rounded-[20px] bg-[var(--brand)]/5 p-4">
         <h1 className="text-lg font-bold text-[#1c1917]">Report an incident</h1>
         <p className="mt-1 text-sm text-[#57534e]">
           Fill this in as soon as you safely can. If someone is in danger,

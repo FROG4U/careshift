@@ -35,7 +35,7 @@ export function ShiftTasks({
   const allDone = done === optimistic.length;
 
   return (
-    <section className="rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
+    <section className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm">
       <div className="mb-3 flex items-center justify-between">
         <h2 className="font-bold text-[#1c1917]">Tasks for this shift</h2>
         <span

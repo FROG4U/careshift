@@ -188,7 +188,7 @@ function Stat({
   note?: string;
 }) {
   return (
-    <div className="rounded-2xl border border-[#f1ece3] bg-[#faf6ef]/60 px-3.5 py-3">
+    <div className="rounded-[20px] border border-[#f1ece3] bg-[#faf6ef]/60 px-3.5 py-3">
       <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#a8a29e]">
         <Icon name={icon} className={`text-[15px] ${accent}`} />
         {label}
@@ -312,7 +312,7 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
                     <Icon name="map" className="text-[18px] text-[var(--brand)]" />
                     Location &amp; travel
                   </div>
-                  <div className="overflow-hidden rounded-2xl ring-1 ring-[#e8e2d9]">
+                  <div className="overflow-hidden rounded-[20px] ring-1 ring-[#e8e2d9]">
                     <ShiftMap
                       center={data.center}
                       radiusM={data.radiusM}
@@ -337,7 +337,7 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
                   </div>
                 </div>
               ) : (
-                <div className="rounded-2xl bg-[#faf6ef] px-4 py-4 text-center text-xs text-[#a8a29e]">
+                <div className="rounded-[20px] bg-[#faf6ef] px-4 py-4 text-center text-xs text-[#a8a29e]">
                   No GPS location captured for this shift.
                 </div>
               )}
@@ -398,7 +398,7 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
 
               {/* Driving overview */}
               {data.driving && (
-                <div className="rounded-2xl border border-[#e8e2d9] p-4">
+                <div className="rounded-[20px] border border-[#e8e2d9] p-4">
                   <div className="mb-3 flex items-center gap-1.5 text-sm font-semibold text-[#44403c]">
                     <Icon name="speed" className="text-[18px] text-[var(--brand)]" />
                     Driving overview
@@ -491,7 +491,7 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
               )}
 
               {data.attempts.length > 0 && (
-                <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
+                <div className="rounded-[20px] border border-amber-200 bg-amber-50 p-4">
                   <div className="flex items-center gap-1.5 text-sm font-semibold text-amber-900">
                     <Icon name="report" className="text-[16px] text-amber-600" />
                     Clock-in/out problems ({data.attempts.length})
@@ -518,7 +518,7 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
                   const fd = new FormData(e.currentTarget);
                   run("SAVE", () => updateShiftDetail(fd));
                 }}
-                className="space-y-4 rounded-2xl border border-[#e8e2d9] p-4"
+                className="space-y-4 rounded-[20px] border border-[#e8e2d9] p-4"
               >
                 <input type="hidden" name="shiftId" value={data.id} />
                 <div className="flex items-center gap-1.5 text-sm font-semibold text-[#44403c]">

@@ -27,7 +27,7 @@ export function AddModal({
           onClick={() => setOpen(false)}
         >
           <div
-            className="mt-12 w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl"
+            className="mt-12 w-full max-w-lg rounded-[20px] bg-white p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">

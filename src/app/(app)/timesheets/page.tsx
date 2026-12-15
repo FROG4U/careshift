@@ -474,7 +474,7 @@ export default async function TimesheetsPage({
         </a>
       </form>
 
-      <div className="overflow-x-auto rounded-2xl border border-[#e8e2d9] bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-[20px] border border-[#e8e2d9] bg-white shadow-sm">
         <table className="w-full min-w-[820px] text-sm">
           <thead className="border-b border-[#e8e2d9] bg-[#faf6ef] text-left text-xs uppercase tracking-wide text-[#78716c]">
             <tr>

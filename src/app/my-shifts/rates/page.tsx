@@ -42,7 +42,7 @@ export default async function MyRatesPage() {
 
   return (
     <div className="space-y-4 p-4">
-      <div className="rounded-2xl border border-[#e8e2d9] bg-white p-5 shadow-sm">
+      <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-sm">
         <h1 className="text-lg font-bold text-[#1c1917]">My pay rates</h1>
         <div className="mt-3 space-y-2 text-sm">
           <div className="flex justify-between">
@@ -74,14 +74,14 @@ export default async function MyRatesPage() {
       </div>
 
       {streams.length === 0 ? (
-        <div className="rounded-2xl border border-[#e8e2d9] bg-white p-8 text-center text-sm text-[#a8a29e]">
+        <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-8 text-center text-sm text-[#a8a29e]">
           No pay rates set yet. Ask the office to assign your pay level.
         </div>
       ) : (
         streams.map((stream) => (
           <div
             key={stream}
-            className="overflow-hidden rounded-2xl border border-[#e8e2d9] bg-white shadow-sm"
+            className="overflow-hidden rounded-[20px] border border-[#e8e2d9] bg-white shadow-sm"
           >
             <div className="flex items-center justify-between border-b border-[#f1ece3] px-4 py-3">
               <h2 className="font-semibold text-[#1c1917]">

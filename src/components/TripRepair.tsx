@@ -19,7 +19,7 @@ export function TripRepair({ items }: { items: { id: string; label: string }[] }
   if (items.length === 0 && !result) return null;
 
   return (
-    <div className="mb-5 rounded-2xl border border-violet-200 bg-violet-50 p-4">
+    <div className="mb-5 rounded-[20px] border border-violet-200 bg-violet-50 p-4">
       {items.length > 0 && (
         <>
           <p className="text-sm font-semibold text-violet-900">

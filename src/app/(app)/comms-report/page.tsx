@@ -69,7 +69,7 @@ export default async function CommsReportPage({
 
       <form
         method="GET"
-        className="mb-5 rounded-2xl border border-[var(--border)] bg-white p-4 shadow-sm"
+        className="mb-5 rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-sm"
       >
         <input type="hidden" name="run" value="1" />
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -143,7 +143,7 @@ export default async function CommsReportPage({
 
       {report && (
         <>
-          <section className="mb-4 rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4">
+          <section className="mb-4 rounded-[20px] border border-[var(--border)] bg-[var(--background)] p-4">
             <h2 className="text-sm font-bold text-[var(--text-primary)]">
               Summary · {report.rangeLabel}
             </h2>
@@ -168,7 +168,7 @@ export default async function CommsReportPage({
           </section>
 
           {report.keyPoints.length > 0 && (
-            <section className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+            <section className="mb-4 rounded-[20px] border border-amber-200 bg-amber-50 p-4">
               <h2 className="text-sm font-bold text-amber-900">Key points</h2>
               <ul className="mt-2 space-y-2">
                 {report.keyPoints.map((m) => (
@@ -187,7 +187,7 @@ export default async function CommsReportPage({
             </section>
           )}
 
-          <section className="rounded-2xl border border-[var(--border)] bg-white p-4 shadow-sm">
+          <section className="rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-sm">
             <h2 className="mb-2 text-sm font-bold text-[var(--text-primary)]">
               Full record
             </h2>

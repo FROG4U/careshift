@@ -139,9 +139,9 @@ export function WorkerShell({
               }}
             >
               {photoUrl ? (
-                <img src={photoUrl} alt="" className="h-12 w-12 rounded-2xl object-cover" />
+                <img src={photoUrl} alt="" className="h-12 w-12 rounded-[20px] object-cover" />
               ) : (
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20 text-lg font-bold">
+                <div className="flex h-12 w-12 items-center justify-center rounded-[20px] bg-white/20 text-lg font-bold">
                   {firstName.charAt(0)}
                 </div>
               )}

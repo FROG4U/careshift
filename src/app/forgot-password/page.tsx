@@ -5,7 +5,7 @@ export default function ForgotPasswordPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-[var(--background,#faf8f5)] p-6">
       <div className="w-full max-w-sm">
-        <div className="rounded-2xl border border-[#e8e2d9] bg-white p-7 shadow-sm">
+        <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-7 shadow-sm">
           <h1 className="text-xl font-bold text-[#1c1917]">
             Forgot your password?
           </h1>

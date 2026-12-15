@@ -197,7 +197,7 @@ export default async function PayrollReportPage({
         ].map(([label, value]) => (
           <div
             key={label}
-            className="rounded-2xl border border-[var(--border)] bg-white p-4 shadow-sm"
+            className="rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-sm"
           >
             <div className="text-xl font-bold text-[var(--text-primary)]">
               {value}

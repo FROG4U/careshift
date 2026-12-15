@@ -96,7 +96,7 @@ export default async function ProfilePage() {
 
       {/* Leave balance — only when the office has enabled it */}
       {showLeave && leave && (
-        <section className="rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
+        <section className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm">
           <h2 className="mb-3 text-sm font-semibold text-[#44403c]">
             My leave ({new Date().getFullYear()})
           </h2>
@@ -116,7 +116,7 @@ export default async function ProfilePage() {
       )}
 
       {/* Details */}
-      <section className="overflow-hidden rounded-2xl border border-[#e8e2d9] bg-white shadow-sm">
+      <section className="overflow-hidden rounded-[20px] border border-[#e8e2d9] bg-white shadow-sm">
         <Row icon="mail" label="Email" value={staff?.email || session.email} />
         {staff?.phone && <Row icon="call" label="Mobile" value={staff.phone} />}
         {staff?.clearanceExpiry && (
@@ -129,14 +129,14 @@ export default async function ProfilePage() {
       </section>
 
       {/* Quick links */}
-      <section className="overflow-hidden rounded-2xl border border-[#e8e2d9] bg-white shadow-sm">
+      <section className="overflow-hidden rounded-[20px] border border-[#e8e2d9] bg-white shadow-sm">
         <LinkRow href="/my-shifts/summary" icon="schedule" label="My hours & mileage" />
         <LinkRow href="/install" icon="install_mobile" label="Get the app on my phone" />
       </section>
 
       {/* Sign out */}
       <form action={logoutAction}>
-        <button className="flex w-full items-center justify-center gap-2 rounded-2xl border border-red-200 bg-white py-3.5 text-sm font-semibold text-red-600 shadow-sm transition hover:bg-red-50">
+        <button className="flex w-full items-center justify-center gap-2 rounded-[20px] border border-red-200 bg-white py-3.5 text-sm font-semibold text-red-600 shadow-sm transition hover:bg-red-50">
           <span className="material-symbols-rounded text-[20px]">logout</span>
           Sign out
         </button>

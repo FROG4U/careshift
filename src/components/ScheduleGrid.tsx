@@ -383,7 +383,7 @@ export function ScheduleGrid({
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#e8e2d9] bg-white shadow-sm">
+    <div className="overflow-hidden rounded-[20px] border border-[#e8e2d9] bg-white shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f1ece3] px-3 py-2">
         <div className="flex items-center gap-3">
           {/* Group rows by staff or by participant */}
@@ -613,7 +613,7 @@ export function ScheduleGrid({
       {/* Add-shift modal */}
       {modal && (
         <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#1c1917]/40 p-4">
-          <div className="mt-12 w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+          <div className="mt-12 w-full max-w-md rounded-[20px] bg-white p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-semibold text-[#1c1917]">
                 New shift
@@ -770,7 +770,7 @@ export function ScheduleGrid({
           onClick={() => setEditShift(null)}
         >
           <div
-            className="mt-16 w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl"
+            className="mt-16 w-full max-w-sm rounded-[20px] bg-white p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-1 flex items-center justify-between">
@@ -1017,7 +1017,7 @@ export function ScheduleGrid({
           onClick={() => setCopyOpen(false)}
         >
           <div
-            className="mt-16 w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl"
+            className="mt-16 w-full max-w-sm rounded-[20px] bg-white p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-1 flex items-center justify-between">

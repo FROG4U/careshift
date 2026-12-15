@@ -45,7 +45,7 @@ export default async function WorkerTermsPage() {
       </header>
 
       {mine ? (
-        <div className="mb-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+        <div className="mb-5 rounded-[20px] border border-emerald-200 bg-emerald-50 p-4">
           <p className="text-sm font-semibold text-emerald-900">
             You agreed to this version
           </p>
@@ -69,14 +69,14 @@ export default async function WorkerTermsPage() {
           )}
         </div>
       ) : (
-        <div className="mb-5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+        <div className="mb-5 rounded-[20px] border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
           You have not agreed to this version yet. The pop-up appears next time
           you open the app.
         </div>
       )}
 
       <div
-        className="tc-body rounded-2xl border border-[var(--border)] bg-white p-5 text-sm shadow-sm"
+        className="tc-body rounded-[20px] border border-[var(--border)] bg-white p-5 text-sm shadow-sm"
         dangerouslySetInnerHTML={{ __html: renderTerms(terms.content) }}
       />
     </div>

@@ -127,7 +127,7 @@ export function PlanClient({
           return (
             <section
               key={day}
-              className="overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-sm"
+              className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-sm"
             >
               <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3">
                 <h2 className="font-bold text-[var(--text-primary)]">{dayName}</h2>
@@ -206,7 +206,7 @@ export function PlanClient({
           onClick={() => setEditing(null)}
         >
           <div
-            className="mt-12 w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"
+            className="mt-12 w-full max-w-md rounded-[20px] bg-white p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
@@ -303,7 +303,7 @@ function Chip({
 }) {
   return (
     <div
-      className={`flex items-center gap-3 rounded-2xl border px-4 py-3 ${
+      className={`flex items-center gap-3 rounded-[20px] border px-4 py-3 ${
         warn ? "border-amber-200 bg-amber-50" : "border-[var(--border)] bg-white"
       }`}
     >

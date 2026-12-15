@@ -86,7 +86,7 @@ export default async function PayLevelsPage() {
     <>
       {gaps.length > 0 && (
         <div className="mx-auto max-w-7xl px-6 pt-6 lg:px-8">
-          <div className="rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <div className="rounded-[20px] border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
             <p className="font-semibold">
               {gaps.length} worker{gaps.length === 1 ? " has" : "s have"} funding
               they work without an agreed rate

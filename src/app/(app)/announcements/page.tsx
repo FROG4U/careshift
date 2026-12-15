@@ -68,7 +68,7 @@ export default async function AnnouncementsPage() {
         </h2>
 
         {sent.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-[var(--border)] p-8 text-center text-sm text-[var(--text-muted)]">
+          <p className="rounded-[20px] border border-dashed border-[var(--border)] p-8 text-center text-sm text-[var(--text-muted)]">
             Nothing sent yet.
           </p>
         ) : (
@@ -82,7 +82,7 @@ export default async function AnnouncementsPage() {
               return (
                 <li
                   key={b.id}
-                  className="rounded-2xl border border-[var(--border)] bg-white p-4 shadow-sm"
+                  className="rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-sm"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">

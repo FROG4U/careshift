@@ -18,7 +18,7 @@ export function AcceptInvite({
 
   if (state?.ok) {
     return (
-      <div className="rounded-2xl border border-green-200 bg-green-50 p-6 text-center">
+      <div className="rounded-[20px] border border-green-200 bg-green-50 p-6 text-center">
         <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-green-600">
           <span className="material-symbols-rounded text-2xl">check</span>
         </div>

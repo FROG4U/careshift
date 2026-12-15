@@ -44,7 +44,7 @@ export function CreateRunForm({
   }
 
   return (
-    <div className="mb-5 rounded-2xl border border-[var(--border)] bg-white p-4 shadow-sm">
+    <div className="mb-5 rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-sm">
       <form ref={formRef} action={submit} className="flex flex-wrap items-end gap-3">
         <label className="block text-xs font-medium text-[var(--text-secondary)]">
           Pay period from

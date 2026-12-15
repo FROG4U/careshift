@@ -33,7 +33,7 @@ export default async function AdminsPage() {
           </h1>
           <p className="text-sm text-[#78716c]">Your admin account.</p>
         </header>
-        <section className="rounded-2xl border border-[#e8e2d9] bg-white p-5 shadow-sm">
+        <section className="rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-sm font-semibold text-[#1c1917]">
@@ -173,7 +173,7 @@ export default async function AdminsPage() {
       </header>
 
       {/* Invite an admin */}
-      <section className="mb-6 rounded-2xl border border-[#e8e2d9] bg-white p-5 shadow-sm">
+      <section className="mb-6 rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-sm">
         <h2 className="text-sm font-bold text-[#1c1917]">Invite an admin</h2>
         <p className="mt-0.5 text-xs text-[#78716c]">
           Creates a private link. They open it, set a password, then you approve
@@ -208,7 +208,7 @@ export default async function AdminsPage() {
 
       {/* Awaiting approval */}
       {pendingAdmins.length > 0 && (
-        <section className="mb-6 rounded-2xl border border-amber-200 bg-amber-50/50 p-5">
+        <section className="mb-6 rounded-[20px] border border-amber-200 bg-amber-50/50 p-5">
           <h2 className="text-sm font-bold text-[#1c1917]">Awaiting your approval</h2>
           <div className="mt-3 space-y-3">
             {pendingAdmins.map((u) => (
@@ -255,7 +255,7 @@ export default async function AdminsPage() {
       )}
 
       {/* Current admins */}
-      <section className="rounded-2xl border border-[#e8e2d9] bg-white p-5 shadow-sm">
+      <section className="rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-sm">
         <h2 className="text-sm font-bold text-[#1c1917]">Current admins</h2>
         <div className="mt-3 divide-y divide-[#f1ece3]">
           {admins.map((u) => {

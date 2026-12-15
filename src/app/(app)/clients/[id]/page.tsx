@@ -90,7 +90,7 @@ export default async function ClientProfilePage({
     sub?: string;
     tone?: "default" | "good" | "warn";
   }) => (
-    <div className="rounded-2xl border border-[var(--border)] bg-white p-4 shadow-sm">
+    <div className="rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-sm">
       <div className="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
         {label}
       </div>
@@ -122,7 +122,7 @@ export default async function ClientProfilePage({
       {/* Header */}
       <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--brand)] text-lg font-bold text-white">
+          <div className="flex h-14 w-14 items-center justify-center rounded-[20px] bg-[var(--brand)] text-lg font-bold text-white">
             {client.firstName[0]}
             {client.lastName[0]}
           </div>
@@ -186,7 +186,7 @@ export default async function ClientProfilePage({
       </header>
 
       {/* ── Budget ── */}
-      <section className="mb-6 rounded-2xl border border-[var(--border)] bg-white p-6 shadow-sm">
+      <section className="mb-6 rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-sm">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="font-semibold text-[var(--text-primary)]">
@@ -269,7 +269,7 @@ export default async function ClientProfilePage({
 
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         {/* ── Recent activity ── */}
-        <section className="rounded-2xl border border-[var(--border)] bg-white p-6 shadow-sm">
+        <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-sm">
           <h2 className="mb-4 font-semibold text-[var(--text-primary)]">
             Recent support (90 days)
           </h2>
@@ -326,7 +326,7 @@ export default async function ClientProfilePage({
 
         {/* ── Side column ── */}
         <div className="space-y-6">
-          <section className="rounded-2xl border border-[var(--border)] bg-white p-6 shadow-sm">
+          <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-sm">
             <h2 className="mb-3 font-semibold text-[var(--text-primary)]">
               Charge rates
               {overridden && (
@@ -355,7 +355,7 @@ export default async function ClientProfilePage({
             </ul>
           </section>
 
-          <section className="rounded-2xl border border-[var(--border)] bg-white p-6 shadow-sm">
+          <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-sm">
             <h2 className="mb-3 font-semibold text-[var(--text-primary)]">
               Support team
             </h2>
@@ -378,7 +378,7 @@ export default async function ClientProfilePage({
             )}
           </section>
 
-          <section className="rounded-2xl border border-[var(--border)] bg-white p-6 shadow-sm">
+          <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-sm">
             <h2 className="mb-3 font-semibold text-[var(--text-primary)]">
               Coming up
             </h2>
@@ -409,7 +409,7 @@ export default async function ClientProfilePage({
             )}
           </section>
 
-          <section className="rounded-2xl border border-[var(--border)] bg-white p-6 shadow-sm">
+          <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-sm">
             <h2 className="mb-3 font-semibold text-[var(--text-primary)]">
               Details
             </h2>

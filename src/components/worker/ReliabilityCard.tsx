@@ -54,7 +54,7 @@ export function ReliabilityCard({
   return (
     <>
       {/* ── Modern summary card ── */}
-      <section className="rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
+      <section className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm">
         <div className="flex items-center justify-between">
           <span className="text-sm font-semibold text-[#78716c]">My reliability</span>
           <button
@@ -116,7 +116,7 @@ export function ReliabilityCard({
               </button>
             </div>
 
-            <div className="flex items-center gap-3 rounded-2xl bg-[#faf6ef] p-4">
+            <div className="flex items-center gap-3 rounded-[20px] bg-[#faf6ef] p-4">
               <span className="text-4xl font-bold text-[#1c1917]">{score}%</span>
               <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${b.chip}`}>
                 {b.label}

@@ -187,7 +187,7 @@ export default async function PayrollPage({
       </header>
 
       {orphans.length > 0 && selected !== "none" && (
-        <div className="mb-5 flex flex-wrap items-center gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3">
+        <div className="mb-5 flex flex-wrap items-center gap-3 rounded-[20px] border border-red-200 bg-red-50 px-4 py-3">
           <p className="flex-1 text-sm text-red-800">
             <strong>
               {orphans.length} pay run{orphans.length === 1 ? " has" : "s have"} no
@@ -221,7 +221,7 @@ export default async function PayrollPage({
       />
 
       {branches.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[var(--border)] bg-white p-12 text-center">
+        <div className="rounded-[20px] border border-dashed border-[var(--border)] bg-white p-12 text-center">
           <p className="font-medium text-[var(--text-primary)]">No branches yet</p>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
             Create a branch schedule first - payroll is run per branch.
@@ -259,7 +259,7 @@ export default async function PayrollPage({
           </div>
 
           {selected === "none" ? (
-            <div className="mb-5 flex flex-wrap items-center gap-3 rounded-2xl border border-red-200 bg-white p-4 shadow-sm">
+            <div className="mb-5 flex flex-wrap items-center gap-3 rounded-[20px] border border-red-200 bg-white p-4 shadow-sm">
               <p className="flex-1 text-sm text-[var(--text-secondary)]">
                 Runs with no branch pay every worker in every branch, so they
                 can&apos;t be completed. Use the branch runs, and delete these
@@ -296,7 +296,7 @@ export default async function PayrollPage({
               </div>
 
               {view === "past" && (
-                <form className="mb-5 flex flex-wrap items-end gap-3 rounded-2xl border border-[var(--border)] bg-white p-4 shadow-sm">
+                <form className="mb-5 flex flex-wrap items-end gap-3 rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-sm">
                   <input type="hidden" name="branch" value={selected} />
                   <input type="hidden" name="tab" value="past" />
                   <label className="block text-xs font-medium text-[var(--text-secondary)]">
@@ -331,7 +331,7 @@ export default async function PayrollPage({
             </>
           )}
 
-          <section className="overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-sm">
+          <section className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
             <div className="border-b border-[var(--border)] px-5 py-3">
               <h2 className="font-bold text-[var(--text-primary)]">
                 {selected === "none"

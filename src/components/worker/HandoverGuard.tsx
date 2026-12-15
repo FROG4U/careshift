@@ -61,7 +61,7 @@ export function HandoverGuard({ handover }: { handover: PendingHandover }) {
           {whenLabel(handover.writtenAt)}
         </p>
 
-        <div className="mt-4 max-h-64 overflow-y-auto whitespace-pre-wrap rounded-2xl bg-[#faf6ef] p-4 text-sm text-[#292524]">
+        <div className="mt-4 max-h-64 overflow-y-auto whitespace-pre-wrap rounded-[20px] bg-[#faf6ef] p-4 text-sm text-[#292524]">
           {handover.body}
         </div>
 

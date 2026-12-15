@@ -217,7 +217,7 @@ export function StaffClient({
         )}
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
         <table className="w-full text-sm">
           <thead className="border-b border-[var(--border)] bg-[var(--background)] text-left text-xs uppercase tracking-wide text-[var(--text-secondary)]">
             <tr>
@@ -332,7 +332,7 @@ export function StaffClient({
 
       {editing && (
         <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#1c1917]/40 p-4">
-          <div className="mt-12 w-full max-w-2xl rounded-2xl bg-white p-6 shadow-xl">
+          <div className="mt-12 w-full max-w-2xl rounded-[20px] bg-white p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-bold text-[var(--text-primary)]">{isNew ? "New staff member" : "Edit staff member"}</h2>
               <button onClick={() => setEditing(null)} className="text-[var(--text-muted)] hover:text-[var(--text-primary)]">✕</button>

@@ -86,8 +86,8 @@ export function PayLevelsClient({ rows }: { rows: PayLevelRow[] }) {
       </header>
 
       {rows.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[var(--border)] bg-white p-12 text-center">
-          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--pastel-green)]">
+        <div className="rounded-[20px] border border-dashed border-[var(--border)] bg-white p-12 text-center">
+          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-[20px] bg-[var(--pastel-green)]">
             <span className="material-symbols-rounded text-[28px] text-green-600">stairs</span>
           </div>
           <p className="font-medium text-[var(--text-primary)]">No pay levels yet</p>
@@ -101,7 +101,7 @@ export function PayLevelsClient({ rows }: { rows: PayLevelRow[] }) {
             <button
               key={l.id}
               onClick={() => setEditing(l)}
-              className="block w-full rounded-2xl border border-[var(--border)] bg-white p-5 text-left shadow-sm transition hover:border-[var(--brand)]"
+              className="block w-full rounded-[20px] border border-[var(--border)] bg-white p-5 text-left shadow-sm transition hover:border-[var(--brand)]"
             >
               <div className="mb-3 flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -171,7 +171,7 @@ export function PayLevelsClient({ rows }: { rows: PayLevelRow[] }) {
           onClick={() => setEditing(null)}
         >
           <div
-            className="mt-12 w-full max-w-2xl rounded-2xl bg-white p-6 shadow-xl"
+            className="mt-12 w-full max-w-2xl rounded-[20px] bg-white p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">

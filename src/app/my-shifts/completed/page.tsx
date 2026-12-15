@@ -74,7 +74,7 @@ export default async function CompletedShiftsPage() {
       </div>
 
       {shifts.length === 0 && (
-        <div className="rounded-2xl border border-[#e8e2d9] bg-white p-8 text-center text-sm text-[#a8a29e]">
+        <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-8 text-center text-sm text-[#a8a29e]">
           No completed shifts yet. Finished shifts appear here.
         </div>
       )}
@@ -91,7 +91,7 @@ export default async function CompletedShiftsPage() {
               return (
                 <div
                   key={s.id}
-                  className="rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm"
+                  className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm"
                 >
                   <div className="flex items-start justify-between">
                     <div>
@@ -207,7 +207,7 @@ function Stat({
   label: string;
 }) {
   return (
-    <div className="rounded-2xl border border-[#e8e2d9] bg-white p-4 text-center shadow-sm">
+    <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 text-center shadow-sm">
       <span className="material-symbols-rounded text-[20px] text-[var(--brand)]">
         {icon}
       </span>

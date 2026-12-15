@@ -110,11 +110,11 @@ export default async function WorkerChatPage() {
       </div>
 
       {convos.length === 0 ? (
-        <div className="rounded-2xl border border-[#e8e2d9] bg-white p-8 text-center text-sm text-[#a8a29e]">
+        <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-8 text-center text-sm text-[#a8a29e]">
           No conversations yet. Tap the pencil to message someone in your team.
         </div>
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-[#e8e2d9] bg-white shadow-sm">
+        <div className="overflow-hidden rounded-[20px] border border-[#e8e2d9] bg-white shadow-sm">
           {convos.map((c) => (
             <Link
               key={c.id}

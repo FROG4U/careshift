@@ -63,7 +63,7 @@ export function InstallApp() {
 
   if (installed) {
     return (
-      <div className="rounded-2xl border border-green-200 bg-green-50 p-5 text-center">
+      <div className="rounded-[20px] border border-green-200 bg-green-50 p-5 text-center">
         <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-green-600">
           <span className="material-symbols-rounded text-2xl">check</span>
         </div>
@@ -93,7 +93,7 @@ export function InstallApp() {
       )}
 
       {platform === "ios" && (
-        <div className="rounded-2xl border border-[var(--border)] bg-white p-5">
+        <div className="rounded-[20px] border border-[var(--border)] bg-white p-5">
           <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
             <span className="material-symbols-rounded text-[20px] text-[var(--brand)]">ios_share</span>
             On iPhone (Safari)
@@ -115,7 +115,7 @@ export function InstallApp() {
       )}
 
       {platform === "android" && !deferred && (
-        <div className="rounded-2xl border border-[var(--border)] bg-white p-5">
+        <div className="rounded-[20px] border border-[var(--border)] bg-white p-5">
           <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
             <span className="material-symbols-rounded text-[20px] text-[var(--brand)]">android</span>
             On Android / Samsung (Chrome)
@@ -135,7 +135,7 @@ export function InstallApp() {
       )}
 
       {platform === "desktop" && !deferred && (
-        <div className="rounded-2xl border border-[var(--border)] bg-white p-5 text-sm text-[var(--text-secondary)]">
+        <div className="rounded-[20px] border border-[var(--border)] bg-white p-5 text-sm text-[var(--text-secondary)]">
           <p className="mb-3 font-semibold text-[var(--text-primary)]">
             Open this on your phone to install
           </p>

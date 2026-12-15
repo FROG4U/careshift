@@ -110,7 +110,7 @@ export default async function IncidentsPage({
       </div>
 
       {incidents.length === 0 ? (
-        <div className="rounded-2xl border border-[#e8e2d9] bg-white p-10 text-center text-sm text-[#a8a29e]">
+        <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-10 text-center text-sm text-[#a8a29e]">
           No incidents recorded.
         </div>
       ) : (
@@ -119,7 +119,7 @@ export default async function IncidentsPage({
             <Link
               key={i.id}
               href={`/incidents/${i.id}`}
-              className="block rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm transition hover:shadow-md"
+              className="block rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm transition hover:shadow-md"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">

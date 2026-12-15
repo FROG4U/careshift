@@ -225,7 +225,7 @@ export function QrScan({
           <div className="h-[62vw] max-h-[320px] w-[62vw] max-w-[320px] rounded-3xl border-4 border-white/80 shadow-[0_0_0_9999px_rgba(0,0,0,0.45)]" />
         </div>
         {error && (
-          <div className="absolute inset-x-4 top-6 rounded-2xl bg-white p-4 text-sm text-[#292524] shadow-lg">
+          <div className="absolute inset-x-4 top-6 rounded-[20px] bg-white p-4 text-sm text-[#292524] shadow-lg">
             {error}
           </div>
         )}

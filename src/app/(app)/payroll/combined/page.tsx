@@ -178,7 +178,7 @@ export default async function CombinedPayRunPage({
             money(totals.wagePay * tenant.superRate),
           ],
         ].map(([label, value]) => (
-          <div key={label} className="rounded-2xl border border-[var(--border)] bg-white p-4 shadow-sm">
+          <div key={label} className="rounded-[20px] border border-[var(--border)] bg-white p-4 shadow-sm">
             <div className="text-xl font-bold text-[var(--text-primary)]">{value}</div>
             <div className="text-xs text-[var(--text-secondary)]">{label}</div>
           </div>

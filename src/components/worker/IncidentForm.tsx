@@ -124,7 +124,7 @@ export function IncidentForm({
 
   return (
     <form action={formAction} className="space-y-5">
-      <div className="rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
+      <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm">
         <label className={label}>What kind of incident was it? *</label>
         <select
           name="type"
@@ -165,7 +165,7 @@ export function IncidentForm({
         )}
       </div>
 
-      <div className="space-y-4 rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
+      <div className="space-y-4 rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm">
         <div>
           <label className={label}>When did it happen? *</label>
           <input
@@ -226,7 +226,7 @@ export function IncidentForm({
         </div>
       </div>
 
-      <div className="space-y-4 rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
+      <div className="space-y-4 rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm">
         <div>
           <label className={label}>What happened? *</label>
           <textarea
@@ -287,7 +287,7 @@ export function IncidentForm({
         </div>
       </div>
 
-      <div className="space-y-4 rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
+      <div className="space-y-4 rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm">
         <label className="flex items-center gap-3 text-sm font-medium text-[#44403c]">
           <input
             type="checkbox"
@@ -317,7 +317,7 @@ export function IncidentForm({
       </div>
 
       {/* Photos */}
-      <div className="rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
+      <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm">
         <label className={label}>Photos</label>
         <p className="mb-3 text-xs text-[#78716c]">
           Add photos if they help show what happened (up to 6), then say what
@@ -409,7 +409,7 @@ export function IncidentForm({
 
       <button
         disabled={submitting}
-        className="w-full rounded-2xl bg-[var(--brand)] px-4 py-4 text-base font-bold text-white shadow-sm transition active:scale-[0.99] disabled:opacity-60"
+        className="w-full rounded-[20px] bg-[var(--brand)] px-4 py-4 text-base font-bold text-white shadow-sm transition active:scale-[0.99] disabled:opacity-60"
       >
         {submitting ? "Sending…" : "Submit incident report"}
       </button>

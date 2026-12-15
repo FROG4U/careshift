@@ -44,7 +44,7 @@ export function AttendanceTable({ rows }: { rows: WorkerRow[] }) {
     branch === "ALL" ? rows : rows.filter((r) => r.branch === branch);
 
   return (
-    <section className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-white shadow-sm">
+    <section className="overflow-x-auto rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
       <div className="border-b border-[var(--border)] px-5 py-3">
         <h2 className="font-bold text-[var(--text-primary)]">
           Worker reliability

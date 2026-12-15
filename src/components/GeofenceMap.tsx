@@ -3,7 +3,7 @@
  *  map tile provider (a real map can be layered on later). */
 export function GeofenceMap({ label }: { label?: string }) {
   return (
-    <div className="relative h-48 w-full overflow-hidden rounded-2xl bg-gradient-to-br from-sky-50 via-[#faf6ef] to-emerald-50">
+    <div className="relative h-48 w-full overflow-hidden rounded-[20px] bg-gradient-to-br from-sky-50 via-[#faf6ef] to-emerald-50">
       {/* faux streets */}
       <svg
         className="absolute inset-0 h-full w-full text-[#e8e2d9]"

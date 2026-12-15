@@ -22,7 +22,7 @@ export function DayShiftRepair({
   if (items.length === 0 && !result) return null;
 
   return (
-    <div className="mb-5 rounded-2xl border border-red-200 bg-red-50 p-4">
+    <div className="mb-5 rounded-[20px] border border-red-200 bg-red-50 p-4">
       {items.length > 0 && (
         <>
           <p className="text-sm font-semibold text-red-800">

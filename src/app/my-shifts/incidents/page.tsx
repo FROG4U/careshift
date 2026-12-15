@@ -27,7 +27,7 @@ export default async function MyIncidentsPage({
   return (
     <div className="space-y-4 p-4">
       {filed && (
-        <div className="flex items-start gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+        <div className="flex items-start gap-2 rounded-[20px] border border-emerald-200 bg-emerald-50 p-4">
           <span className="material-symbols-rounded text-emerald-600">
             check_circle
           </span>
@@ -40,14 +40,14 @@ export default async function MyIncidentsPage({
 
       <Link
         href="/my-shifts/incidents/new"
-        className="flex items-center justify-center gap-2 rounded-2xl bg-[var(--brand)] px-4 py-4 text-base font-bold text-white shadow-sm active:scale-[0.99]"
+        className="flex items-center justify-center gap-2 rounded-[20px] bg-[var(--brand)] px-4 py-4 text-base font-bold text-white shadow-sm active:scale-[0.99]"
       >
         <span className="material-symbols-rounded">report</span>
         Report an incident
       </Link>
 
       {incidents.length === 0 ? (
-        <div className="rounded-2xl border border-[#e8e2d9] bg-white p-8 text-center text-sm text-[#a8a29e]">
+        <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-8 text-center text-sm text-[#a8a29e]">
           You haven&apos;t reported any incidents. Anything you report appears
           here so you can see what happened with it.
         </div>
@@ -59,7 +59,7 @@ export default async function MyIncidentsPage({
           {incidents.map((i) => (
             <div
               key={i.id}
-              className="rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm"
+              className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">

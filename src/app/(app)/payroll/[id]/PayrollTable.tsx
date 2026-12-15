@@ -152,7 +152,7 @@ export function PayrollTable({
         </div>
       )}
 
-    <section className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-white shadow-sm">
+    <section className="overflow-x-auto rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
       {report.length > 0 && (
         <div className="no-print flex items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-2.5 text-sm">
           <span className="text-[var(--text-secondary)]">

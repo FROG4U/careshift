@@ -510,12 +510,12 @@ export function Thread({
                     </div>
                   )}
                   {m.deleted ? (
-                    <div className="rounded-2xl border border-dashed border-[var(--border)] px-3.5 py-2 text-[13px] italic text-[var(--text-muted)]">
+                    <div className="rounded-[20px] border border-dashed border-[var(--border)] px-3.5 py-2 text-[13px] italic text-[var(--text-muted)]">
                       This message was deleted
                     </div>
                   ) : (
                   <div
-                    className={`bubble ${mine ? "bubble-me" : "bubble-them"} whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2 text-[15px] leading-snug ${
+                    className={`bubble ${mine ? "bubble-me" : "bubble-them"} whitespace-pre-wrap break-words rounded-[20px] px-3.5 py-2 text-[15px] leading-snug ${
                       mine
                         ? "bg-[var(--brand)] text-white"
                         : "bg-white text-[var(--text-primary)] shadow-sm"
@@ -604,7 +604,7 @@ export function Thread({
         {/* Someone is typing */}
         {typing.length > 0 && (
           <div className="flex justify-start">
-            <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md bg-white px-3 py-2 shadow-sm">
+            <div className="flex items-center gap-1.5 rounded-[20px] rounded-bl-md bg-white px-3 py-2 shadow-sm">
               <span className="flex gap-1">
                 <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#a8a29e] [animation-delay:-0.3s]" />
                 <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#a8a29e] [animation-delay:-0.15s]" />
@@ -622,7 +622,7 @@ export function Thread({
         {/* Sent, awaiting the server */}
         {pending.map((o) => (
           <div key={o.key} className="flex justify-end">
-            <div className="max-w-[75%] rounded-2xl rounded-br-md bg-[var(--brand)]/70 px-3.5 py-2 text-white">
+            <div className="max-w-[75%] rounded-[20px] rounded-br-md bg-[var(--brand)]/70 px-3.5 py-2 text-white">
               {o.attachmentUrl && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -740,7 +740,7 @@ export function Thread({
             }}
             rows={1}
             placeholder="Message…  use @ to mention"
-            className="max-h-28 flex-1 resize-none rounded-2xl border border-[var(--border)] bg-[var(--background)] px-3.5 py-2 text-[15px] outline-none focus:border-[var(--brand)]"
+            className="max-h-28 flex-1 resize-none rounded-[20px] border border-[var(--border)] bg-[var(--background)] px-3.5 py-2 text-[15px] outline-none focus:border-[var(--brand)]"
           />
           <button
             onClick={send}

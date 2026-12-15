@@ -51,7 +51,7 @@ export function TeamClient({
         </button>
       </header>
 
-      <section className="overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-sm">
+      <section className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
         <div className="border-b border-[var(--border)] px-5 py-3">
           <h2 className="font-bold text-[var(--text-primary)]">
             Allocated workers{" "}
@@ -63,7 +63,7 @@ export function TeamClient({
 
         {allocated.length === 0 ? (
           <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-            <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50">
+            <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-[20px] bg-amber-50">
               <span className="material-symbols-rounded text-[28px] text-amber-500">
                 group_off
               </span>
@@ -115,7 +115,7 @@ export function TeamClient({
           onClick={() => setPicking(false)}
         >
           <div
-            className="mt-12 w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"
+            className="mt-12 w-full max-w-md rounded-[20px] bg-white p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">

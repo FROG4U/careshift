@@ -143,7 +143,7 @@ export default async function ScansPage({
       </div>
 
       {repeat.length > 0 && (
-        <div className="mb-5 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+        <div className="mb-5 rounded-[20px] border border-amber-200 bg-amber-50 p-4">
           <p className="flex items-center gap-2 font-semibold text-amber-900">
             <span className="material-symbols-rounded text-[20px]">person_alert</span>
             Keeps happening
@@ -163,7 +163,7 @@ export default async function ScansPage({
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-2xl border border-[#e8e2d9] bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-[20px] border border-[#e8e2d9] bg-white shadow-sm">
         <table className="w-full min-w-[760px] text-sm">
           <thead className="border-b border-[#e8e2d9] bg-[#faf6ef] text-left text-xs uppercase tracking-wide text-[#78716c]">
             <tr>

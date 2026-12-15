@@ -54,7 +54,7 @@ export default async function TermsPage() {
       </header>
 
       {versions.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-[var(--border)] bg-white p-8 text-center">
+        <div className="rounded-[20px] border border-dashed border-[var(--border)] bg-white p-8 text-center">
           <span className="material-symbols-rounded text-[40px] text-[var(--brand)]">
             contract
           </span>
@@ -74,7 +74,7 @@ export default async function TermsPage() {
       )}
 
       {live && (
-        <div className="mb-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+        <div className="mb-5 rounded-[20px] border border-emerald-200 bg-emerald-50 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">
@@ -96,7 +96,7 @@ export default async function TermsPage() {
       )}
 
       {versions.length > 0 && (
-      <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-sm">
+      <div className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
         <table className="w-full text-sm">
           <thead className="border-b border-[var(--border)] bg-[var(--background)] text-left text-xs uppercase tracking-wide text-[var(--text-secondary)]">
             <tr>

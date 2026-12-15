@@ -117,7 +117,7 @@ export function HolidaysClient({
         ))}
       </div>
 
-      <section className="overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-sm">
+      <section className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-white shadow-sm">
         <table className="w-full text-sm">
           <thead className="border-b border-[var(--border)] bg-[var(--background)] text-left text-xs uppercase tracking-wide text-[var(--text-secondary)]">
             <tr>
@@ -176,7 +176,7 @@ export function HolidaysClient({
           onClick={() => setShowImport(false)}
         >
           <div
-            className="mt-12 w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl"
+            className="mt-12 w-full max-w-lg rounded-[20px] bg-white p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
@@ -284,7 +284,7 @@ export function HolidaysClient({
           onClick={() => setEditing(null)}
         >
           <div
-            className="mt-12 w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"
+            className="mt-12 w-full max-w-md rounded-[20px] bg-white p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">

@@ -33,7 +33,7 @@ export function LeaveEditButton({
           onClick={() => setOpen(false)}
         >
           <div
-            className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-2xl"
+            className="w-full max-w-sm rounded-[20px] bg-white p-5 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="mb-4 text-lg font-bold text-[var(--text-primary)]">

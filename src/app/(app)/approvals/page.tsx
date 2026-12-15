@@ -53,7 +53,7 @@ export default async function ApprovalsPage() {
       </header>
 
       {pending.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#d6cec2] bg-white p-12 text-center">
+        <div className="rounded-[20px] border border-dashed border-[#d6cec2] bg-white p-12 text-center">
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#f1ece3] text-[#a8a29e]">
             <span className="material-symbols-rounded text-2xl">how_to_reg</span>
           </div>
@@ -67,7 +67,7 @@ export default async function ApprovalsPage() {
           {pending.map((u) => (
             <div
               key={u.id}
-              className="rounded-2xl border border-[#e8e2d9] bg-white p-5 shadow-sm"
+              className="rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-sm"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>

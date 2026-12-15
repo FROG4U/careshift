@@ -69,7 +69,7 @@ export function EmojiPicker({
 
       {open && (
         <div
-          className={`absolute bottom-11 z-50 w-64 rounded-2xl border border-[var(--border)] bg-white p-2 shadow-xl ${
+          className={`absolute bottom-11 z-50 w-64 rounded-[20px] border border-[var(--border)] bg-white p-2 shadow-xl ${
             align === "right" ? "right-0" : "left-0"
           }`}
         >

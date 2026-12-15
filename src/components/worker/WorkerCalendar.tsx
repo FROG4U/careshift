@@ -147,7 +147,7 @@ export function WorkerCalendar({ shifts }: { shifts: CalShift[] }) {
           })}
         </h2>
         {selectedShifts.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#e8e2d9] bg-white p-6 text-center text-sm text-[#a8a29e]">
+          <div className="rounded-[20px] border border-dashed border-[#e8e2d9] bg-white p-6 text-center text-sm text-[#a8a29e]">
             No shifts on this day.
           </div>
         ) : (
@@ -155,7 +155,7 @@ export function WorkerCalendar({ shifts }: { shifts: CalShift[] }) {
             {selectedShifts.map((s) => (
               <div
                 key={s.id}
-                className="flex gap-3 rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm"
+                className="flex gap-3 rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm"
               >
                 <div
                   className="w-1 shrink-0 rounded-full"

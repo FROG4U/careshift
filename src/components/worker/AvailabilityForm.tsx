@@ -31,7 +31,7 @@ export function AvailabilityForm() {
   }
 
   return (
-    <section className="rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm">
+    <section className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm">
       <h2 className="text-sm font-bold text-[#1c1917]">Add time off</h2>
       <p className="mt-0.5 text-xs text-[#a8a29e]">
         Tell the office when you're not available. They'll approve it and won't

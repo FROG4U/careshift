@@ -90,7 +90,7 @@ export default async function IncidentDetailPage({
       </header>
 
       {incident.reportable && incident.status !== "CLOSED" && (
-        <div className="mb-5 flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 p-4">
+        <div className="mb-5 flex items-start gap-2 rounded-[20px] border border-red-200 bg-red-50 p-4">
           <span className="material-symbols-rounded text-red-600">gavel</span>
           <p className="text-sm text-red-800">
             <strong>This is a reportable incident.</strong> It must be notified
@@ -104,7 +104,7 @@ export default async function IncidentDetailPage({
       )}
 
       <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
-        <div className="rounded-2xl border border-[#e8e2d9] bg-white p-5 shadow-sm">
+        <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-sm">
           <Row label="What happened">{incident.description}</Row>
           <Row label="When">{fmtDateTime(incident.occurredAt)}</Row>
           {incident.location && <Row label="Where">{incident.location}</Row>}
@@ -187,7 +187,7 @@ export default async function IncidentDetailPage({
         </div>
 
         <div className="space-y-5">
-          <div className="rounded-2xl border border-[#e8e2d9] bg-white p-5 shadow-sm">
+          <div className="rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-sm">
             <h2 className="mb-3 font-semibold text-[#1c1917]">Who</h2>
             <Row label="Participant">
               {incident.client
@@ -209,7 +209,7 @@ export default async function IncidentDetailPage({
 
           <form
             action={updateIncident}
-            className="rounded-2xl border border-[#e8e2d9] bg-white p-5 shadow-sm"
+            className="rounded-[20px] border border-[#e8e2d9] bg-white p-5 shadow-sm"
           >
             <input type="hidden" name="id" value={incident.id} />
             <h2 className="mb-3 font-semibold text-[#1c1917]">Office review</h2>

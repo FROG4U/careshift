@@ -127,7 +127,7 @@ export default async function SalesPage({
     tone?: "revenue" | "cost" | "profit";
   }) => (
     <div
-      className={`rounded-2xl p-5 shadow-sm ${
+      className={`rounded-[20px] p-5 shadow-sm ${
         tone === "profit"
           ? "bg-[var(--brand)] text-white"
           : "border border-[var(--border)] bg-white"
@@ -242,7 +242,7 @@ export default async function SalesPage({
         {/* Custom range + participant + branch */}
         <form
           method="get"
-          className="flex flex-wrap items-end gap-2 rounded-2xl border border-[var(--border)] bg-white p-3"
+          className="flex flex-wrap items-end gap-2 rounded-[20px] border border-[var(--border)] bg-white p-3"
         >
           <label className="text-xs font-semibold text-[var(--text-secondary)]">
             From
@@ -361,7 +361,7 @@ export default async function SalesPage({
       )}
 
       {/* Trend */}
-      <section className="mb-6 rounded-2xl border border-[var(--border)] bg-white p-6 shadow-sm">
+      <section className="mb-6 rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-sm">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="font-semibold text-[var(--text-primary)]">
             Income vs cost
@@ -424,7 +424,7 @@ export default async function SalesPage({
       </div>
 
       {shifts.length === 0 && (
-        <p className="mt-6 rounded-2xl border border-[var(--border)] bg-white p-10 text-center text-sm text-[var(--text-secondary)]">
+        <p className="mt-6 rounded-[20px] border border-[var(--border)] bg-white p-10 text-center text-sm text-[var(--text-secondary)]">
           No completed shifts in this period.
         </p>
       )}
@@ -450,7 +450,7 @@ function Breakdown({
   const peak = Math.max(1, ...rows.map(([, t]) => Math.abs(metric(t))));
 
   return (
-    <section className="rounded-2xl border border-[var(--border)] bg-white p-6 shadow-sm">
+    <section className="rounded-[20px] border border-[var(--border)] bg-white p-6 shadow-sm">
       <h2 className="mb-4 font-semibold text-[var(--text-primary)]">{title}</h2>
       {rows.length === 0 ? (
         <p className="text-sm text-[var(--text-secondary)]">Nothing yet.</p>

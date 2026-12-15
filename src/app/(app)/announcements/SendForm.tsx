@@ -53,7 +53,7 @@ export function SendForm({
   return (
     <form
       action={submit}
-      className="space-y-4 rounded-2xl border border-[var(--border)] bg-white p-5 shadow-sm"
+      className="space-y-4 rounded-[20px] border border-[var(--border)] bg-white p-5 shadow-sm"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-xs font-medium text-[var(--text-secondary)]">

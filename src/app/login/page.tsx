@@ -47,7 +47,7 @@ export default function LoginPage() {
             <img
               src="/logo.png"
               alt="Pristine Care Group"
-              className="mb-4 h-14 w-14 rounded-2xl shadow-md"
+              className="mb-4 h-14 w-14 rounded-[20px] shadow-md"
             />
             <h1
               className="text-2xl font-bold tracking-tight"

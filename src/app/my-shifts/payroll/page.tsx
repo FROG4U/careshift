@@ -88,7 +88,7 @@ export default async function MyPayrollPage() {
       </p>
 
       {lines.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#d6cec2] bg-white p-8 text-center">
+        <div className="rounded-[20px] border border-dashed border-[#d6cec2] bg-white p-8 text-center">
           <span className="material-symbols-rounded text-[32px] text-[#d6cec2]">
             payments
           </span>
@@ -105,7 +105,7 @@ export default async function MyPayrollPage() {
           {lines.map((l) => (
             <section
               key={l.id}
-              className="rounded-2xl border border-[#e8e2d9] bg-white p-4 shadow-sm"
+              className="rounded-[20px] border border-[#e8e2d9] bg-white p-4 shadow-sm"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>

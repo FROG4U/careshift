@@ -61,7 +61,7 @@ export default async function PendingShiftsPage() {
           {dutyInvites.map((i) => (
             <div
               key={i.id}
-              className="rounded-2xl border-2 border-sky-200 bg-sky-50/60 p-5 shadow-sm"
+              className="rounded-[20px] border-2 border-sky-200 bg-sky-50/60 p-5 shadow-sm"
             >
               <div className="mb-1 text-xs font-medium uppercase tracking-wide text-sky-700">
                 {DUTY_LABELS[i.duty.kind as DutyKind] ?? i.duty.kind} ·{" "}
@@ -94,7 +94,7 @@ export default async function PendingShiftsPage() {
       )}
 
       {offers.length === 0 && dutyInvites.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#e8e2d9] bg-white p-10 text-center">
+        <div className="rounded-[20px] border border-dashed border-[#e8e2d9] bg-white p-10 text-center">
           <span className="material-symbols-rounded text-[40px] text-[#d6cec2]">
             inbox
           </span>
@@ -110,7 +110,7 @@ export default async function PendingShiftsPage() {
           {offers.map((s) => (
             <div
               key={s.id}
-              className="rounded-2xl border-2 border-amber-200 bg-amber-50/50 p-5 shadow-sm"
+              className="rounded-[20px] border-2 border-amber-200 bg-amber-50/50 p-5 shadow-sm"
             >
               <div className="mb-1 text-xs font-medium uppercase tracking-wide text-amber-600">
                 {fmtDate(s.start)}

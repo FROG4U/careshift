@@ -138,11 +138,11 @@ export function AdminSidebar({
           <img
             src={logoUrl}
             alt={tenantName}
-            className="h-10 w-10 rounded-2xl object-cover shadow-md"
+            className="h-10 w-10 rounded-[20px] object-cover shadow-md"
           />
         ) : (
           <div
-            className="flex h-10 w-10 items-center justify-center rounded-2xl text-sm font-bold text-white shadow-md"
+            className="flex h-10 w-10 items-center justify-center rounded-[20px] text-sm font-bold text-white shadow-md"
             style={{ background: "var(--accent, #886949)" }}
           >
             {tenantName[0]}

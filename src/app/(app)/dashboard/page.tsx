@@ -200,7 +200,7 @@ export default async function DashboardPage() {
 
             {onShift.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-12 text-center px-6">
-                <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--background)]">
+                <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-[20px] bg-[var(--background)]">
                   <span className="material-symbols-rounded text-[28px] text-[var(--text-muted)]">
                     bedtime
                   </span>
@@ -271,7 +271,7 @@ export default async function DashboardPage() {
 
             {todayShifts.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-14 text-center px-6">
-                <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--pastel-blue)]">
+                <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-[20px] bg-[var(--pastel-blue)]">
                   <span
                     className="material-symbols-rounded text-[28px] text-blue-500"
                     style={{ fontVariationSettings: "'FILL' 1" }}
@@ -334,7 +334,7 @@ export default async function DashboardPage() {
 
             {needs.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-10 text-center px-5">
-                <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50">
+                <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-[20px] bg-emerald-50">
                   <span
                     className="material-symbols-rounded text-[24px] text-emerald-500"
                     style={{ fontVariationSettings: "'FILL' 1" }}
@@ -392,7 +392,7 @@ export default async function DashboardPage() {
 
             {activity.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-10 text-center px-5">
-                <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--background)]">
+                <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-[20px] bg-[var(--background)]">
                   <span className="material-symbols-rounded text-[24px] text-[var(--text-muted)]">
                     hourglass_empty
                   </span>

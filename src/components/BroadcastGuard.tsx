@@ -66,7 +66,7 @@ export function BroadcastGuard({ item }: { item: PendingBroadcast }) {
           {whenLabel(item.sentAt)}
         </p>
 
-        <div className="mt-4 max-h-72 overflow-y-auto whitespace-pre-wrap rounded-2xl bg-[#faf6ef] p-4 text-sm leading-relaxed text-[#292524]">
+        <div className="mt-4 max-h-72 overflow-y-auto whitespace-pre-wrap rounded-[20px] bg-[#faf6ef] p-4 text-sm leading-relaxed text-[#292524]">
           {item.body}
         </div>
 

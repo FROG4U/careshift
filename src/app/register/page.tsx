@@ -39,7 +39,7 @@ export default function RegisterPage() {
       <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--background)]">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-3.5">
           <Link href="/register" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[var(--brand)] text-sm font-bold text-white shadow-sm">
+            <span className="flex h-9 w-9 items-center justify-center rounded-[20px] bg-[var(--brand)] text-sm font-bold text-white shadow-sm">
               P
             </span>
             <span className="text-base font-bold tracking-tight text-[var(--text-primary)]">
@@ -88,7 +88,7 @@ export default function RegisterPage() {
                 {STEPS.map((s, i) => (
                   <li key={s.title} className="flex gap-4">
                     <div className="relative flex flex-col items-center">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-[var(--brand)] shadow-sm ring-1 ring-[var(--border)]">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[20px] bg-white text-[var(--brand)] shadow-sm ring-1 ring-[var(--border)]">
                         <span className="material-symbols-rounded text-[22px]">{s.icon}</span>
                       </span>
                       {i < STEPS.length - 1 && (
