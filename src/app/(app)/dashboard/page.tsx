@@ -95,7 +95,7 @@ export default async function DashboardPage() {
           <Link
             key={s.label}
             href={s.href}
-            className="card-hover rounded-2xl bg-white border border-[var(--border)] p-5 shadow-sm flex flex-col gap-3"
+            className="card-hover rounded-[22px] bg-white border border-[var(--border)] p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)] flex flex-col gap-3"
           >
             <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${s.iconBg}`}>
               <span className={`material-symbols-rounded text-[20px] ${s.pastel.split(" ")[1]}`}
@@ -104,7 +104,7 @@ export default async function DashboardPage() {
               </span>
             </div>
             <div>
-              <div className="text-3xl font-bold text-[var(--text-primary)]">{s.value}</div>
+              <div className="text-4xl font-extrabold font-display text-[var(--text-primary)]">{s.value}</div>
               <div className="mt-0.5 text-sm text-[var(--text-secondary)]">{s.label}</div>
             </div>
           </Link>
@@ -115,7 +115,7 @@ export default async function DashboardPage() {
       <div className="grid gap-6 lg:grid-cols-3">
 
         {/* Today's schedule */}
-        <section className="lg:col-span-2 rounded-2xl bg-white border border-[var(--border)] shadow-sm overflow-hidden">
+        <section className="lg:col-span-2 rounded-[22px] bg-white border border-[var(--border)] shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)] overflow-hidden">
           <div className="flex items-center justify-between px-5 pt-5 pb-4 border-b border-[var(--border)]">
             <div className="flex items-center gap-2">
               <span className="material-symbols-rounded text-[20px] text-[var(--brand)]"
@@ -184,7 +184,7 @@ export default async function DashboardPage() {
         <div className="flex flex-col gap-6">
 
           {/* Today's activity */}
-          <section className="rounded-2xl bg-white border border-[var(--border)] shadow-sm overflow-hidden">
+          <section className="rounded-[22px] bg-white border border-[var(--border)] shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)] overflow-hidden">
             <div className="flex items-center gap-2 px-5 pt-5 pb-4 border-b border-[var(--border)]">
               <span className="material-symbols-rounded text-[20px] text-[var(--brand)]"
                 style={{ fontVariationSettings: "'FILL' 1" }}>
@@ -233,7 +233,7 @@ export default async function DashboardPage() {
           </section>
 
           {/* Quick actions */}
-          <section className="rounded-2xl bg-white border border-[var(--border)] shadow-sm p-5">
+          <section className="rounded-[22px] bg-white border border-[var(--border)] shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)] p-5">
             <h2 className="font-bold text-[var(--text-primary)] mb-4">Quick Actions</h2>
             <div className="flex flex-col gap-2">
               {[
