@@ -924,7 +924,7 @@ export default async function TimesheetsPage({
                   {/* Status + actions */}
                   <div className="flex items-center justify-between gap-3 border-t border-[var(--border)] pt-3 lg:w-auto lg:justify-end lg:border-t-0 lg:pt-0">
                     {needsNotes ? (
-                      <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700">
+                      <span className="inline-flex h-8 items-center gap-1 whitespace-nowrap rounded-full bg-amber-100 px-3 text-xs font-semibold text-amber-700">
                         <span
                           className="material-symbols-rounded text-[13px] leading-none"
                           style={{ fontVariationSettings: "'FILL' 1" }}
@@ -935,7 +935,7 @@ export default async function TimesheetsPage({
                       </span>
                     ) : (
                       <span
-                        className={`whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium ${approvalStyle[s.approval]}`}
+                        className={`inline-flex h-8 items-center whitespace-nowrap rounded-full px-3 text-xs font-medium ${approvalStyle[s.approval]}`}
                       >
                         {s.approval.toLowerCase()}
                       </span>
@@ -947,14 +947,14 @@ export default async function TimesheetsPage({
                           <form action={setApproval}>
                             <input type="hidden" name="shiftId" value={s.id} />
                             <input type="hidden" name="approval" value="APPROVED" />
-                            <button className="rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700">
+                            <button className="inline-flex h-8 items-center rounded-xl bg-emerald-600 px-3 text-xs font-bold text-white transition hover:bg-emerald-700">
                               Approve
                             </button>
                           </form>
                           <form action={setApproval}>
                             <input type="hidden" name="shiftId" value={s.id} />
                             <input type="hidden" name="approval" value="REJECTED" />
-                            <button className="rounded-xl border border-[var(--border)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--background)]">
+                            <button className="inline-flex h-8 items-center rounded-xl border border-[var(--border)] bg-white px-3 text-xs font-semibold text-[var(--text-secondary)] transition hover:bg-[var(--background)]">
                               Reject
                             </button>
                           </form>

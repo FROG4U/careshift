@@ -254,7 +254,7 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-1 rounded-xl border border-[var(--border)] px-2.5 py-1 text-xs font-semibold text-[var(--text-secondary)] transition hover:border-[var(--text-muted)] hover:bg-[var(--background)]"
+        className="inline-flex h-8 items-center gap-1 rounded-xl border border-[var(--border)] bg-white px-3 text-xs font-semibold text-[var(--text-secondary)] transition hover:border-[var(--text-muted)] hover:bg-[var(--background)]"
       >
         <Icon name="visibility" className="text-[15px]" />
         View
