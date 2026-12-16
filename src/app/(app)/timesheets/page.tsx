@@ -508,8 +508,8 @@ export default async function TimesheetsPage({
               <th className="px-5 py-3 font-semibold">Clocked</th>
               <th className="px-5 py-3 font-semibold">Worked</th>
               <th className="px-5 py-3 font-semibold">Mileage</th>
-              <th className="px-5 py-3 font-semibold">Status</th>
-              <th className="sticky right-0 z-20 bg-[var(--background)] px-5 py-3 font-semibold shadow-[-8px_0_12px_-8px_rgba(28,25,23,0.12)]">Actions</th>
+              <th className="sticky right-[260px] z-20 bg-[var(--background)] px-5 py-3 font-semibold shadow-[-8px_0_12px_-8px_rgba(28,25,23,0.12)]">Status</th>
+              <th className="sticky right-0 z-20 w-[260px] bg-[var(--background)] px-5 py-3 font-semibold">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--border)]">
@@ -908,7 +908,7 @@ export default async function TimesheetsPage({
                       <span className="text-[var(--text-muted)]">-</span>
                     )}
                   </td>
-                  <td className="px-5 py-3">
+                  <td className="sticky right-[260px] z-10 bg-white px-5 py-3 shadow-[-8px_0_12px_-8px_rgba(28,25,23,0.12)] group-hover:bg-[var(--background)]">
                     {needsNotes ? (
                       <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700">
                         <span
@@ -927,7 +927,7 @@ export default async function TimesheetsPage({
                       </span>
                     )}
                   </td>
-                  <td className="sticky right-0 z-10 bg-white px-5 py-3 shadow-[-8px_0_12px_-8px_rgba(28,25,23,0.12)] group-hover:bg-[var(--background)]">
+                  <td className="sticky right-0 z-10 w-[260px] bg-white px-5 py-3 group-hover:bg-[var(--background)]">
                     <div className="flex items-center justify-end gap-2">
                       <ShiftDetail data={detail} />
                       {!needsNotes && s.approval === "PENDING" && (
