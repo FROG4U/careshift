@@ -498,62 +498,40 @@ export default async function TimesheetsPage({
         </a>
       </form>
 
-      <div className="overflow-x-auto rounded-[22px] border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_14px_30px_-18px_rgba(28,25,23,0.22)]">
-        <table className="w-full min-w-[820px] text-sm">
-          <thead className="border-b border-[var(--border)] bg-[var(--background)] text-left text-xs uppercase tracking-wide text-[var(--text-muted)]">
-            <tr>
-              <th className="px-5 py-3 font-semibold">Worker</th>
-              <th className="px-5 py-3 font-semibold">Participant</th>
-              <th className="px-5 py-3 font-semibold">Date</th>
-              <th className="px-5 py-3 font-semibold">Clocked</th>
-              <th className="px-5 py-3 font-semibold">Worked</th>
-              <th className="px-5 py-3 font-semibold">Mileage</th>
-              <th className="sticky right-[260px] z-20 bg-[var(--background)] px-5 py-3 font-semibold shadow-[-8px_0_12px_-8px_rgba(28,25,23,0.12)]">Status</th>
-              <th className="sticky right-0 z-20 w-[260px] bg-[var(--background)] px-5 py-3 font-semibold">Actions</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[var(--border)]">
+      <div className="space-y-2.5">
             {entries.map((entry) => {
               // A section heading, spanning the table. The queue gets the
               // amber treatment because it is the part with work in it.
               if (entry.kind === "header") {
                 return (
-                  <tr
+                  <div
                     key={entry.key}
-                    className={entry.queue ? "bg-amber-50" : "bg-[#faf6ef]"}
+                    className={`mt-5 flex flex-wrap items-center gap-2 rounded-xl px-4 py-2.5 first:mt-0 ${
+                      entry.queue
+                        ? "border border-amber-200 bg-amber-50"
+                        : "border border-[#e8e2d9] bg-[#faf6ef]"
+                    }`}
                   >
-                    <th
-                      colSpan={8}
-                      scope="colgroup"
-                      className={`px-5 py-2.5 text-left ${
-                        entry.queue
-                          ? "border-y border-amber-200"
-                          : "border-y border-[#e8e2d9]"
+                    {entry.queue && (
+                      <span className="material-symbols-rounded text-[18px] text-amber-600">
+                        pending_actions
+                      </span>
+                    )}
+                    <span
+                      className={`text-sm font-bold ${
+                        entry.queue ? "text-amber-900" : "text-[#44403c]"
                       }`}
                     >
-                      <span className="flex flex-wrap items-center gap-2">
-                        {entry.queue && (
-                          <span className="material-symbols-rounded text-[18px] text-amber-600">
-                            pending_actions
-                          </span>
-                        )}
-                        <span
-                          className={`text-sm font-bold ${
-                            entry.queue ? "text-amber-900" : "text-[#44403c]"
-                          }`}
-                        >
-                          {entry.title}
-                        </span>
-                        <span
-                          className={`text-xs font-medium ${
-                            entry.queue ? "text-amber-700" : "text-[#78716c]"
-                          }`}
-                        >
-                          {entry.note}
-                        </span>
-                      </span>
-                    </th>
-                  </tr>
+                      {entry.title}
+                    </span>
+                    <span
+                      className={`text-xs font-medium ${
+                        entry.queue ? "text-amber-700" : "text-[#78716c]"
+                      }`}
+                    >
+                      {entry.note}
+                    </span>
+                  </div>
                 );
               }
 
@@ -810,107 +788,143 @@ export default async function TimesheetsPage({
                   : null,
               };
               return (
-                <tr key={s.id} className="group align-top hover:bg-[var(--background)]">
-                  <td className="px-5 py-3">
-                    {s.staff ? (
-                      <div className="flex items-center gap-2">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--brand)] text-xs font-bold text-white">
-                          {initials(s.staff.firstName, s.staff.lastName)}
-                        </span>
-                        <span className="whitespace-nowrap text-[var(--text-primary)]">
-                          {s.staff.firstName} {s.staff.lastName}
-                        </span>
+                <div
+                  key={s.id}
+                  className="flex flex-col gap-4 rounded-2xl border border-[var(--border)] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_10px_24px_-18px_rgba(28,25,23,0.2)] transition hover:border-[#d8d2ea] lg:flex-row lg:items-center"
+                >
+                  {/* Who: worker name, participant in a box, note */}
+                  <div className="flex min-w-0 items-start gap-3 lg:w-[250px] lg:shrink-0">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand)] text-xs font-bold text-white">
+                      {s.staff ? initials(s.staff.firstName, s.staff.lastName) : "—"}
+                    </span>
+                    <div className="min-w-0">
+                      <div className="font-semibold text-[var(--text-primary)]">
+                        {s.staff
+                          ? `${s.staff.firstName} ${s.staff.lastName}`
+                          : "Unassigned"}
                       </div>
-                    ) : (
-                      "-"
-                    )}
-                  </td>
-                  <td className="px-5 py-3 text-[#57534e]">
-                    <div className="whitespace-nowrap">
-                      {s.client.firstName} {s.client.lastName}
+                      <span className="mt-1 inline-flex max-w-full items-center gap-1 rounded-lg bg-[var(--background)] px-2 py-0.5 text-xs font-medium text-[#57534e]">
+                        <span
+                          className="material-symbols-rounded text-[13px] leading-none"
+                          style={{ fontVariationSettings: "'FILL' 0" }}
+                        >
+                          person
+                        </span>
+                        <span className="truncate">
+                          {s.client.firstName} {s.client.lastName}
+                        </span>
+                      </span>
+                      {s.progressNote && (
+                        <div
+                          className="mt-1 max-w-[230px] truncate text-xs text-[#a8a29e]"
+                          title={s.progressNote}
+                        >
+                          “{s.progressNote}”
+                        </div>
+                      )}
                     </div>
-                    {s.progressNote && (
-                      <div className="mt-0.5 max-w-[200px] truncate text-xs text-[#a8a29e]" title={s.progressNote}>
-                        “{s.progressNote}”
+                  </div>
+
+                  {/* Facts: date, clocked, worked, mileage */}
+                  <div className="flex flex-1 flex-wrap items-start gap-x-6 gap-y-3">
+                    <div className="min-w-[92px]">
+                      <div className="text-[10px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                        Date
                       </div>
-                    )}
-                  </td>
-                  <td className="px-5 py-3 whitespace-nowrap text-[#57534e]">
-                    {fmtDate(s.start)}
-                    {holidayName && (
-                      <div className="mt-0.5 rounded-md bg-rose-50 px-1.5 py-0.5 text-[10px] font-semibold text-rose-700">
-                        {holidayName}
+                      <div className="whitespace-nowrap text-sm text-[#44403c]">
+                        {fmtDate(s.start)}
                       </div>
-                    )}
-                  </td>
-                  <td className="px-5 py-3">
-                    {s.clockInAt ? (
-                      <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-emerald-50 px-2.5 py-1 font-medium text-emerald-700">
-                        <span
-                          className="material-symbols-rounded text-[15px] leading-none"
-                          style={{ fontVariationSettings: "'FILL' 0" }}
-                        >
-                          schedule
-                        </span>
-                        {fmtTime(s.clockInAt)}-
-                        {s.clockOutAt ? fmtTime(s.clockOutAt) : "…"}
-                      </span>
-                    ) : (
-                      <span className="text-[var(--text-muted)]">-</span>
-                    )}
-                  </td>
-                  <td className="px-5 py-3 font-medium text-[#44403c]">
-                    {net.toFixed(2)}h
-                    {breakHrs > 0 && (
-                      <div className="text-xs font-normal text-amber-600">
-                        −{breakHrs.toFixed(2)}h break
-                      </div>
-                    )}
-                    {trimmed && (
-                      <div
-                        className="text-xs font-normal text-[#a8a29e]"
-                        title="Pay follows the rostered times unless the extra time is authorised."
-                      >
-                        clocked {clockedNet.toFixed(2)}h
-                      </div>
-                    )}
-                    {outsideRosterMin > 5 && (
-                      <div
-                        className="text-xs font-normal text-sky-700"
-                        title="Clocked outside the rostered window - open the shift to check the rota"
-                      >
-                        roster mismatch
-                      </div>
-                    )}
-                    {overrunMin > 0 &&
-                      (paidExtraMin > 0 ? (
-                        <div className="text-xs font-normal text-emerald-700">
-                          +{paidExtraMin}m authorised
+                      {holidayName && (
+                        <div className="mt-0.5 inline-block rounded-md bg-rose-50 px-1.5 py-0.5 text-[10px] font-semibold text-rose-700">
+                          {holidayName}
                         </div>
+                      )}
+                    </div>
+
+                    <div>
+                      <div className="text-[10px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                        Clocked
+                      </div>
+                      {s.clockInAt ? (
+                        <span className="mt-0.5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-emerald-50 px-2.5 py-1 text-sm font-medium text-emerald-700">
+                          <span
+                            className="material-symbols-rounded text-[15px] leading-none"
+                            style={{ fontVariationSettings: "'FILL' 0" }}
+                          >
+                            schedule
+                          </span>
+                          {fmtTime(s.clockInAt)}-
+                          {s.clockOutAt ? fmtTime(s.clockOutAt) : "…"}
+                        </span>
                       ) : (
-                        <div className="text-xs font-normal text-amber-600">
-                          ran {overrunMin}m over, not paid
+                        <span className="text-sm text-[var(--text-muted)]">-</span>
+                      )}
+                    </div>
+
+                    <div>
+                      <div className="text-[10px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                        Worked
+                      </div>
+                      <div className="text-sm font-medium text-[#44403c]">
+                        {net.toFixed(2)}h
+                      </div>
+                      {breakHrs > 0 && (
+                        <div className="text-xs text-amber-600">
+                          −{breakHrs.toFixed(2)}h break
                         </div>
-                      ))}
-                  </td>
-                  <td className="px-5 py-3">
-                    {km > 0 ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-lg bg-violet-50 px-2.5 py-1 font-medium text-violet-700">
-                        <span
-                          className="material-symbols-rounded text-[15px] leading-none"
-                          style={{ fontVariationSettings: "'FILL' 0" }}
+                      )}
+                      {trimmed && (
+                        <div
+                          className="text-xs text-[#a8a29e]"
+                          title="Pay follows the rostered times unless the extra time is authorised."
                         >
-                          directions_car
+                          clocked {clockedNet.toFixed(2)}h
+                        </div>
+                      )}
+                      {outsideRosterMin > 5 && (
+                        <div
+                          className="text-xs text-sky-700"
+                          title="Clocked outside the rostered window - open the shift to check the rota"
+                        >
+                          roster mismatch
+                        </div>
+                      )}
+                      {overrunMin > 0 &&
+                        (paidExtraMin > 0 ? (
+                          <div className="text-xs text-emerald-700">
+                            +{paidExtraMin}m authorised
+                          </div>
+                        ) : (
+                          <div className="text-xs text-amber-600">
+                            ran {overrunMin}m over, not paid
+                          </div>
+                        ))}
+                    </div>
+
+                    <div>
+                      <div className="text-[10px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                        Mileage
+                      </div>
+                      {km > 0 ? (
+                        <span className="mt-0.5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-violet-50 px-2.5 py-1 text-sm font-medium text-violet-700">
+                          <span
+                            className="material-symbols-rounded text-[15px] leading-none"
+                            style={{ fontVariationSettings: "'FILL' 0" }}
+                          >
+                            directions_car
+                          </span>
+                          {km.toFixed(1)} km
                         </span>
-                        {km.toFixed(1)} km
-                      </span>
-                    ) : (
-                      <span className="text-[var(--text-muted)]">-</span>
-                    )}
-                  </td>
-                  <td className="sticky right-[260px] z-10 bg-white px-5 py-3 shadow-[-8px_0_12px_-8px_rgba(28,25,23,0.12)] group-hover:bg-[var(--background)]">
+                      ) : (
+                        <span className="text-sm text-[var(--text-muted)]">-</span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Status + actions */}
+                  <div className="flex items-center justify-between gap-3 border-t border-[var(--border)] pt-3 lg:w-auto lg:justify-end lg:border-t-0 lg:pt-0">
                     {needsNotes ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700">
+                      <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700">
                         <span
                           className="material-symbols-rounded text-[13px] leading-none"
                           style={{ fontVariationSettings: "'FILL' 1" }}
@@ -921,14 +935,12 @@ export default async function TimesheetsPage({
                       </span>
                     ) : (
                       <span
-                        className={`rounded-full px-2 py-1 text-xs font-medium ${approvalStyle[s.approval]}`}
+                        className={`whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium ${approvalStyle[s.approval]}`}
                       >
                         {s.approval.toLowerCase()}
                       </span>
                     )}
-                  </td>
-                  <td className="sticky right-0 z-10 w-[260px] bg-white px-5 py-3 group-hover:bg-[var(--background)]">
-                    <div className="flex items-center justify-end gap-2">
+                    <div className="flex items-center gap-2">
                       <ShiftDetail data={detail} />
                       {!needsNotes && s.approval === "PENDING" && (
                         <>
@@ -949,21 +961,17 @@ export default async function TimesheetsPage({
                         </>
                       )}
                     </div>
-                  </td>
-                </tr>
+                  </div>
+                </div>
               );
               })(s);
             })}
             {shifts.length === 0 && (
-              <tr>
-                <td colSpan={8} className="px-5 py-10 text-center text-[var(--text-muted)]">
-                  No completed shifts yet. Once a worker clocks out, timesheets
-                  appear here.
-                </td>
-              </tr>
+              <div className="rounded-2xl border border-[var(--border)] bg-white px-5 py-10 text-center text-[var(--text-muted)]">
+                No completed shifts yet. Once a worker clocks out, timesheets
+                appear here.
+              </div>
             )}
-          </tbody>
-        </table>
       </div>
     </div>
   );
