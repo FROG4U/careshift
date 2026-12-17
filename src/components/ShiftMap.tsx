@@ -54,12 +54,19 @@ function classifyPath(path: LatLng[]): Quality[] {
   const gaps: number[] = [];
   for (let i = 1; i < path.length; i++) gaps.push(metres(path[i - 1], path[i]));
   if (!gaps.length) return [];
-  const sorted = [...gaps].sort((a, b) => a - b);
-  const median = sorted[Math.floor(sorted.length / 2)] || 0;
-  // Floors stop a tiny, slow-moving route from false-flagging, while the
-  // multiples catch a true discontinuity relative to this drive's cadence.
-  const looseT = Math.max(150, median * 3);
-  const dropT = Math.max(400, median * 6);
+  // Reference cadence = median of the MOVING gaps only. Points logged while the
+  // vehicle is stopped cluster together (near-zero gaps); including them drags
+  // the reference down so that normal driving spacing looks like a dropout.
+  const moving = gaps.filter((g) => g > 15).sort((a, b) => a - b);
+  const all = [...gaps].sort((a, b) => a - b);
+  const ref =
+    (moving.length ? moving[Math.floor(moving.length / 2)] : all[Math.floor(all.length / 2)]) ||
+    100;
+  // High absolute floors so ordinary driving cadence (often 100-400 m between
+  // fixes at speed) stays "good"; a gap several times the drive's own typical
+  // spacing is a genuine signal drop where the line just jumps straight across.
+  const looseT = Math.max(300, ref * 3);
+  const dropT = Math.max(800, ref * 6);
   return gaps.map((g) => (g > dropT ? "drop" : g > looseT ? "loose" : "good"));
 }
 
