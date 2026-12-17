@@ -43,10 +43,24 @@ const SEG = {
 const CASING = "#0b2027";
 
 type Quality = keyof typeof SEG;
-function quality(gapM: number): Quality {
-  if (gapM > 150) return "drop";
-  if (gapM > 60) return "loose";
-  return "good";
+
+/** Classify each segment of a path by GPS accuracy, ADAPTIVELY: a steadily
+ *  tracked drive logs points at a roughly constant cadence, so we judge each
+ *  gap against that drive's own typical (median) spacing rather than a fixed
+ *  distance. Normal cadence -> "good"; a gap several times longer than typical
+ *  (a real dropout where the line just jumps straight across) -> "loose"/"drop".
+ *  Returns one Quality per segment (length = path.length - 1). */
+function classifyPath(path: LatLng[]): Quality[] {
+  const gaps: number[] = [];
+  for (let i = 1; i < path.length; i++) gaps.push(metres(path[i - 1], path[i]));
+  if (!gaps.length) return [];
+  const sorted = [...gaps].sort((a, b) => a - b);
+  const median = sorted[Math.floor(sorted.length / 2)] || 0;
+  // Floors stop a tiny, slow-moving route from false-flagging, while the
+  // multiples catch a true discontinuity relative to this drive's cadence.
+  const looseT = Math.max(150, median * 3);
+  const dropT = Math.max(400, median * 6);
+  return gaps.map((g) => (g > dropT ? "drop" : g > looseT ? "loose" : "good"));
 }
 
 /** A clean, modern map showing the clock-in/out points, the participant's
@@ -74,12 +88,8 @@ export function ShiftMap({
   const mapRef = useRef<unknown>(null);
 
   // Does any trip have a signal-drop (estimated) stretch? Drives the legend.
-  const hasDrop = trips.some((t) => {
-    for (let i = 1; i < t.path.length; i++) {
-      if (metres(t.path[i - 1], t.path[i]) > 150) return true;
-    }
-    return false;
-  });
+  const hasDrop = trips.some((t) => classifyPath(t.path).includes("drop"));
+  const hasLoose = trips.some((t) => classifyPath(t.path).includes("loose"));
   const totalKm = trips.reduce((s, t) => s + (t.km || 0), 0);
 
   useEffect(() => {
@@ -181,10 +191,10 @@ export function ShiftMap({
             lineJoin: "round",
           }).addTo(map);
 
-          // Each segment coloured + styled by GPS point-spacing (accuracy).
+          // Each segment coloured + styled by GPS accuracy (adaptive).
+          const classes = classifyPath(path);
           for (let i = 1; i < path.length; i++) {
-            const gap = metres(path[i - 1], path[i]);
-            const q = quality(gap);
+            const q = classes[i - 1];
             L.polyline(
               [
                 [path[i - 1].lat, path[i - 1].lng],
@@ -309,7 +319,7 @@ export function ShiftMap({
           <span style={{ fontWeight: 800 }}>{totalKm.toFixed(1)} km</span>
           <span style={{ opacity: 0.35 }}>|</span>
           <Swatch color={SEG.good} label="GPS good" />
-          <Swatch color={SEG.loose} label="loose" />
+          {hasLoose && <Swatch color={SEG.loose} label="loose" />}
           {hasDrop && <Swatch color={SEG.drop} label="estimated" dashed />}
         </div>
       )}
