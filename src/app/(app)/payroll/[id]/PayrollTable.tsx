@@ -26,26 +26,76 @@ const bandStyle: Record<string, string> = {
 };
 
 
-/** The actual pay lines: a band at one rate is one line, whatever else varies. */
-function earningLines(r: WorkerRow) {
-  const map = new Map<
-    string,
-    { band: string; stream: string; rate: number; hours: number }
-  >();
+type EarnRow = {
+  key: string;
+  main: string;
+  sub: string;
+  hours: number;
+  rate: number;
+  iso?: string;
+};
+
+/** Weekend bands drive the Xero "Missing Hours Weekends" split for back-pay. */
+const isWeekendBand = (band: string) =>
+  band === "SATURDAY" || band === "SUNDAY";
+
+/**
+ * The pay lines for the figures block. Regular participant shifts group by
+ * band + stream + rate (one line per rate). Meetings/supervision/training and
+ * back-pay are itemised on their own dated lines instead of being folded into
+ * the band total, each tagged with the Xero earnings rate to enter it under:
+ * back-pay -> "Missing Hours Weekday/Weekends", a meeting -> its normal band rate.
+ */
+function earningLines(r: WorkerRow): EarnRow[] {
+  const regular = new Map<string, EarnRow>();
+  const meetings: EarnRow[] = [];
+  const back: EarnRow[] = [];
+
   for (const l of r.lines) {
-    const key = `${l.dayType}|${l.stream}|${l.rate}`;
-    const cur = map.get(key) ?? {
-      band: l.dayType,
-      stream: l.stream,
-      rate: l.rate,
-      hours: 0,
-    };
-    cur.hours += l.hours;
-    map.set(key, cur);
+    const bandLabel = DAY_TYPE_LABELS[l.dayType as DayType] ?? l.dayType;
+    if (l.backPay) {
+      back.push({
+        key: `bp-${l.id}`,
+        main: `Back-pay - ${l.dateLabel}`,
+        sub: `${streamLabel(l.stream)} · Xero: Missing Hours ${
+          isWeekendBand(l.dayType) ? "Weekends" : "Weekday"
+        }`,
+        hours: l.hours,
+        rate: l.rate,
+        iso: l.startIso,
+      });
+    } else if (l.internal) {
+      meetings.push({
+        key: `mtg-${l.id}`,
+        main: `Meeting - ${l.dateLabel}`,
+        sub: `${streamLabel(l.stream)} · Xero: ${bandLabel}`,
+        hours: l.hours,
+        rate: l.rate,
+        iso: l.startIso,
+      });
+    } else {
+      const key = `${l.dayType}|${l.stream}|${l.rate}`;
+      const cur =
+        regular.get(key) ?? {
+          key,
+          main: bandLabel,
+          sub: streamLabel(l.stream),
+          hours: 0,
+          rate: l.rate,
+        };
+      cur.hours += l.hours;
+      regular.set(key, cur);
+    }
   }
-  return [...map.values()].sort(
-    (a, b) => a.band.localeCompare(b.band) || b.rate - a.rate,
+
+  const reg = [...regular.values()].sort(
+    (a, b) => a.main.localeCompare(b.main) || b.rate - a.rate,
   );
+  const byIso = (a: EarnRow, b: EarnRow) =>
+    (a.iso ?? "").localeCompare(b.iso ?? "");
+  meetings.sort(byIso);
+  back.sort(byIso);
+  return [...reg, ...meetings, ...back];
 }
 
 /**
@@ -375,13 +425,13 @@ export function PayrollTable({
                             <tbody className="tabular-nums">
                               {earningLines(r).map((e) => (
                                 <tr
-                                  key={`${e.band}|${e.stream}|${e.rate}`}
+                                  key={e.key}
                                   className="border-t border-[var(--border)]"
                                 >
                                   <td className="py-1.5">
-                                    {DAY_TYPE_LABELS[e.band as DayType] ?? e.band}
+                                    {e.main}
                                     <span className="ml-1 text-[var(--text-secondary)]">
-                                      · {streamLabel(e.stream)}
+                                      · {e.sub}
                                     </span>
                                   </td>
                                   <td className="py-1.5 text-right font-semibold">
