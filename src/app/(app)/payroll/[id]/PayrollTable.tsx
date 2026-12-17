@@ -223,7 +223,7 @@ export function PayrollTable({
                       {Object.entries(r.bands).map(([band, h]) => (
                         <span
                           key={band}
-                          className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                          className={`inline-block whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                             bandStyle[band] ?? "bg-[#f1ece3] text-[#57534e]"
                           }`}
                         >
@@ -273,41 +273,43 @@ export function PayrollTable({
                           <tbody className="divide-y divide-[var(--border)]">
                             {r.lines.map((l) => (
                               <tr key={l.id}>
-                                <td className="px-3 py-2 font-medium text-[var(--text-primary)]">
+                                <td className="whitespace-nowrap px-3 py-2 font-medium text-[var(--text-primary)]">
                                   {l.dateLabel}
                                 </td>
-                                <td className="px-3 py-2 text-[var(--text-secondary)]">
+                                <td className="whitespace-nowrap px-3 py-2 text-[var(--text-secondary)]">
                                   {l.timeLabel}
                                 </td>
                                 <td className="px-3 py-2 text-[var(--text-secondary)]">
                                   {l.clientName}
                                 </td>
                                 <td className="px-3 py-2">
-                                  <span
-                                    className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                                      bandStyle[l.dayType] ??
-                                      "bg-[#f1ece3] text-[#57534e]"
-                                    }`}
-                                  >
-                                    {DAY_TYPE_LABELS[l.dayType as DayType] ??
-                                      l.dayType}
-                                  </span>
-                                  <span className="ml-1 text-[11px] text-[var(--text-secondary)]">
-                                    {streamLabel(l.stream)}
-                                  </span>
-                                  {l.rateFromLevel && (
+                                  <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
                                     <span
-                                      className="ml-1 rounded px-1 text-[10px] font-semibold text-amber-700"
-                                      title="No agreed rate for this funding and day - the pay level's rate was used"
+                                      className={`inline-block whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                                        bandStyle[l.dayType] ??
+                                        "bg-[#f1ece3] text-[#57534e]"
+                                      }`}
                                     >
-                                      level rate
+                                      {DAY_TYPE_LABELS[l.dayType as DayType] ??
+                                        l.dayType}
                                     </span>
-                                  )}
-                                  {l.holidayName && (
-                                    <span className="ml-1 text-[11px] text-rose-700">
-                                      {l.holidayName}
+                                    <span className="whitespace-nowrap text-[11px] text-[var(--text-secondary)]">
+                                      {streamLabel(l.stream)}
                                     </span>
-                                  )}
+                                    {l.rateFromLevel && (
+                                      <span
+                                        className="whitespace-nowrap rounded px-1 text-[10px] font-semibold text-amber-700"
+                                        title="No agreed rate for this funding and day - the pay level's rate was used"
+                                      >
+                                        level rate
+                                      </span>
+                                    )}
+                                    {l.holidayName && (
+                                      <span className="whitespace-nowrap text-[11px] text-rose-700">
+                                        {l.holidayName}
+                                      </span>
+                                    )}
+                                  </div>
                                 </td>
                                 <td className="px-3 py-2 text-right tabular-nums">
                                   {l.hours.toFixed(2)}
