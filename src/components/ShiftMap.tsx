@@ -6,8 +6,51 @@ import "leaflet/dist/leaflet.css";
 export type LatLng = { lat: number; lng: number };
 export type Trip = { purpose: string | null; km: number; path: LatLng[] };
 
-/** A small OpenStreetMap (Leaflet) map showing the clock-in/out points, the
- *  participant's geofence, and any transport routes. Client-only. */
+/** Metres between two points (haversine). Used to judge GPS point-spacing so
+ *  the route can be coloured by how trustworthy each segment is. */
+function metres(a: LatLng, b: LatLng): number {
+  const R = 6371000;
+  const dLat = ((b.lat - a.lat) * Math.PI) / 180;
+  const dLng = ((b.lng - a.lng) * Math.PI) / 180;
+  const la1 = (a.lat * Math.PI) / 180;
+  const la2 = (b.lat * Math.PI) / 180;
+  const h =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(la1) * Math.cos(la2) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+/** Compass bearing a->b in degrees (0 = north), for rotating a direction arrow. */
+function bearing(a: LatLng, b: LatLng): number {
+  const la1 = (a.lat * Math.PI) / 180;
+  const la2 = (b.lat * Math.PI) / 180;
+  const dLng = ((b.lng - a.lng) * Math.PI) / 180;
+  const y = Math.sin(dLng) * Math.cos(la2);
+  const x =
+    Math.cos(la1) * Math.sin(la2) -
+    Math.sin(la1) * Math.cos(la2) * Math.cos(dLng);
+  return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+}
+
+// Route-accuracy palette. "good" = tight GPS fixes, "loose" = a moderate gap
+// between fixes, "drop" = a big jump where signal was lost and the line is just
+// a straight estimate between two far-apart points.
+const SEG = {
+  good: "#15803d",
+  loose: "#d97706",
+  drop: "#dc2626",
+};
+const CASING = "#0b2027";
+
+type Quality = keyof typeof SEG;
+function quality(gapM: number): Quality {
+  if (gapM > 150) return "drop";
+  if (gapM > 60) return "loose";
+  return "good";
+}
+
+/** A clean, modern map showing the clock-in/out points, the participant's
+ *  geofence, and any transport routes coloured by GPS route accuracy. */
 export function ShiftMap({
   center,
   radiusM,
@@ -30,6 +73,15 @@ export function ShiftMap({
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<unknown>(null);
 
+  // Does any trip have a signal-drop (estimated) stretch? Drives the legend.
+  const hasDrop = trips.some((t) => {
+    for (let i = 1; i < t.path.length; i++) {
+      if (metres(t.path[i - 1], t.path[i]) > 150) return true;
+    }
+    return false;
+  });
+  const totalKm = trips.reduce((s, t) => s + (t.km || 0), 0);
+
   useEffect(() => {
     let cancelled = false;
     (async () => {
@@ -41,16 +93,21 @@ export function ShiftMap({
       const el = ref.current as HTMLDivElement & { _leaflet_id?: number };
       if (el._leaflet_id != null) delete el._leaflet_id;
 
-      const map = L.map(ref.current, { scrollWheelZoom: false });
+      const map = L.map(ref.current, {
+        scrollWheelZoom: false,
+        zoomControl: true,
+        attributionControl: true,
+      });
       mapRef.current = map;
-      // Clean, modern, colourful basemap (Carto Voyager) — free, no key.
+
+      // Clean, muted basemap (Esri Light Gray Canvas) — free, no API key, and
+      // deliberately low-contrast so the coloured route and pins stand out.
+      // Note the {z}/{y}/{x} order (y before x) for ArcGIS tiles.
       L.tileLayer(
-        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
         {
-          // OpenStreetMap asks for this credit; CARTO's free tiles now need a
-          // key and were showing "API KEY REQUIRED" over the map.
           maxZoom: 19,
-          attribution: "&copy; OpenStreetMap contributors",
+          attribution: "Tiles &copy; Esri",
         },
       ).addTo(map);
 
@@ -59,80 +116,144 @@ export function ShiftMap({
       if (center) {
         L.circle([center.lat, center.lng], {
           radius: radiusM ?? 100,
-          color: "#0f766e",
+          color: "#003146",
           weight: 1,
-          fillColor: "#0f766e",
-          fillOpacity: 0.08,
+          fillColor: "#003146",
+          fillOpacity: 0.07,
         }).addTo(map);
-        L.circleMarker([center.lat, center.lng], {
-          radius: 6,
-          color: "#0f766e",
-          fillColor: "#0f766e",
-          fillOpacity: 1,
-        })
+        // House marker for the participant's home.
+        const home = L.divIcon({
+          className: "",
+          iconSize: [26, 26],
+          iconAnchor: [13, 13],
+          html:
+            '<div style="width:26px;height:26px;border-radius:50%;background:#003146;' +
+            'display:flex;align-items:center;justify-content:center;' +
+            'box-shadow:0 1px 4px rgba(0,0,0,.35);border:2px solid #fff">' +
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" ' +
+            'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></div>',
+        });
+        L.marker([center.lat, center.lng], { icon: home, interactive: !!centerLabel })
           .addTo(map)
           .bindTooltip(
             centerLabel ?? "Client location",
             centerLabel
-              ? { permanent: true, direction: "top", offset: [0, -6] }
+              ? { permanent: true, direction: "top", offset: [0, -14] }
               : undefined,
           );
         pts.push([center.lat, center.lng]);
       }
+
+      const pin = (fill: string, label: string): import("leaflet").DivIcon =>
+        L.divIcon({
+          className: "",
+          iconSize: [16, 16],
+          iconAnchor: [8, 8],
+          html:
+            `<div style="width:16px;height:16px;border-radius:50%;background:${fill};` +
+            `border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)" title="${label}"></div>`,
+        });
+
       if (clockIn) {
-        L.circleMarker([clockIn.lat, clockIn.lng], {
-          radius: 7,
-          color: "#fff",
-          weight: 2,
-          fillColor: "#059669",
-          fillOpacity: 1,
-        })
+        L.marker([clockIn.lat, clockIn.lng], { icon: pin("#059669", "Clock in") })
           .addTo(map)
           .bindTooltip("Clock in");
         pts.push([clockIn.lat, clockIn.lng]);
       }
       if (clockOut) {
-        L.circleMarker([clockOut.lat, clockOut.lng], {
-          radius: 7,
-          color: "#fff",
-          weight: 2,
-          fillColor: "#dc2626",
-          fillOpacity: 1,
-        })
+        L.marker([clockOut.lat, clockOut.lng], { icon: pin("#dc2626", "Clock out") })
           .addTo(map)
           .bindTooltip("Clock out");
         pts.push([clockOut.lat, clockOut.lng]);
       }
-      for (const t of trips) {
-        const line = t.path.map((p) => [p.lat, p.lng] as [number, number]);
-        if (line.length >= 2) {
-          L.polyline(line, { color: "#7c3aed", weight: 4, opacity: 0.85 }).addTo(map);
-        }
-        if (line.length) {
-          L.circleMarker(line[0], {
+
+      trips.forEach((t, ti) => {
+        const path = t.path;
+        if (path.length >= 2) {
+          const latlngs = path.map((p) => [p.lat, p.lng] as [number, number]);
+          // Dark casing underneath for a crisp "driving line" look.
+          L.polyline(latlngs, {
+            color: CASING,
+            weight: 7,
+            opacity: 0.35,
+            lineCap: "round",
+            lineJoin: "round",
+          }).addTo(map);
+
+          // Each segment coloured + styled by GPS point-spacing (accuracy).
+          for (let i = 1; i < path.length; i++) {
+            const gap = metres(path[i - 1], path[i]);
+            const q = quality(gap);
+            L.polyline(
+              [
+                [path[i - 1].lat, path[i - 1].lng],
+                [path[i].lat, path[i].lng],
+              ],
+              {
+                color: SEG[q],
+                weight: 4.5,
+                opacity: 0.95,
+                lineCap: "round",
+                lineJoin: "round",
+                dashArray: q === "drop" ? "4 7" : undefined,
+              },
+            ).addTo(map);
+          }
+
+          // Direction arrows at a few points along the route.
+          const step = Math.max(1, Math.round((path.length - 1) / 6));
+          for (let i = step; i < path.length; i += step) {
+            const b = bearing(path[i - 1], path[i]);
+            const arrow = L.divIcon({
+              className: "",
+              iconSize: [16, 16],
+              iconAnchor: [8, 8],
+              html:
+                `<div style="transform:rotate(${b}deg);width:16px;height:16px;` +
+                'display:flex;align-items:center;justify-content:center;color:#0b2027;' +
+                'font-size:13px;line-height:1;text-shadow:0 0 2px #fff,0 0 2px #fff">&#9650;</div>',
+            });
+            L.marker([path[i].lat, path[i].lng], {
+              icon: arrow,
+              interactive: false,
+              keyboard: false,
+            }).addTo(map);
+          }
+
+          // Numbered start dot (handles multiple trips in one shift).
+          const startDot = L.divIcon({
+            className: "",
+            iconSize: [20, 20],
+            iconAnchor: [10, 10],
+            html:
+              '<div style="width:20px;height:20px;border-radius:50%;background:#003146;' +
+              'color:#fff;font:700 11px system-ui;display:flex;align-items:center;' +
+              'justify-content:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)">' +
+              `${ti + 1}</div>`,
+          });
+          L.marker([path[0].lat, path[0].lng], { icon: startDot })
+            .addTo(map)
+            .bindTooltip(
+              `Trip ${ti + 1} start${t.purpose ? ` · ${t.purpose}` : ""}`,
+            );
+          L.circleMarker([path[path.length - 1].lat, path[path.length - 1].lng], {
             radius: 5,
-            color: "#7c3aed",
-            fillColor: "#fff",
+            color: "#fff",
+            weight: 2,
+            fillColor: "#003146",
             fillOpacity: 1,
           })
             .addTo(map)
-            .bindTooltip(`Trip start${t.purpose ? ` · ${t.purpose}` : ""}`);
-          L.circleMarker(line[line.length - 1], {
-            radius: 5,
-            color: "#7c3aed",
-            fillColor: "#7c3aed",
-            fillOpacity: 1,
-          })
-            .addTo(map)
-            .bindTooltip(`Trip end · ${t.km.toFixed(1)} km`);
-          line.forEach((ll) => pts.push(ll));
+            .bindTooltip(`Trip ${ti + 1} end · ${t.km.toFixed(1)} km`);
+          latlngs.forEach((ll) => pts.push(ll));
         }
-      }
+      });
 
       const bounds = pts.length > 1 ? L.latLngBounds(pts) : null;
       const fit = () => {
         map.invalidateSize();
-        if (bounds) map.fitBounds(bounds, { padding: [24, 24], maxZoom: 16, animate: false });
+        if (bounds) map.fitBounds(bounds, { padding: [28, 28], maxZoom: 16, animate: false });
         else if (pts.length === 1) map.setView(pts[0], 15, { animate: false });
         else map.setView([-25.3, 133.8], 4);
       };
@@ -157,15 +278,65 @@ export function ShiftMap({
   // panes can't paint on top of drawers/modals.
   return (
     <div
-      ref={ref}
-      className={`w-full bg-[#f1ece3] ${rounded ? "rounded-2xl" : ""}`}
-      style={{
-        height: heightPx,
-        minHeight: heightPx,
-        isolation: "isolate",
-        position: "relative",
-        zIndex: 0,
-      }}
-    />
+      className={`relative w-full ${rounded ? "rounded-2xl overflow-hidden" : ""}`}
+      style={{ isolation: "isolate", position: "relative", zIndex: 0 }}
+    >
+      <div
+        ref={ref}
+        className="w-full bg-[#eef1f3]"
+        style={{ height: heightPx, minHeight: heightPx }}
+      />
+      {(trips.length > 0 || totalKm > 0) && (
+        <div
+          style={{
+            position: "absolute",
+            left: 10,
+            bottom: 10,
+            zIndex: 800,
+            pointerEvents: "none",
+            display: "flex",
+            flexWrap: "wrap",
+            gap: 6,
+            alignItems: "center",
+            background: "rgba(255,255,255,.92)",
+            borderRadius: 10,
+            padding: "6px 9px",
+            boxShadow: "0 1px 6px rgba(0,0,0,.18)",
+            font: "600 11px system-ui, sans-serif",
+            color: "#0b2027",
+          }}
+        >
+          <span style={{ fontWeight: 800 }}>{totalKm.toFixed(1)} km</span>
+          <span style={{ opacity: 0.35 }}>|</span>
+          <Swatch color={SEG.good} label="GPS good" />
+          <Swatch color={SEG.loose} label="loose" />
+          {hasDrop && <Swatch color={SEG.drop} label="estimated" dashed />}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Swatch({
+  color,
+  label,
+  dashed,
+}: {
+  color: string;
+  label: string;
+  dashed?: boolean;
+}) {
+  return (
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+      <span
+        style={{
+          width: 14,
+          height: 0,
+          borderTop: `3px ${dashed ? "dashed" : "solid"} ${color}`,
+          display: "inline-block",
+        }}
+      />
+      <span style={{ color: "#334155", fontWeight: 600 }}>{label}</span>
+    </span>
   );
 }

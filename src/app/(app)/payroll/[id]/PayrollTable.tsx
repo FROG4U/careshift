@@ -44,7 +44,8 @@ const isWeekendBand = (band: string) =>
  * band + stream + rate (one line per rate). Meetings/supervision/training and
  * back-pay are itemised on their own dated lines instead of being folded into
  * the band total, each tagged with the Xero earnings rate to enter it under:
- * back-pay -> "Missing Hours Weekday/Weekends", a meeting -> its normal band rate.
+ * a back-paid meeting/supervision -> "Back Pay [Meetings]", other back-pay ->
+ * "Missing Hours Weekday/Weekends", a current meeting -> its normal band rate.
  */
 function earningLines(r: WorkerRow): EarnRow[] {
   const regular = new Map<string, EarnRow>();
@@ -54,12 +55,16 @@ function earningLines(r: WorkerRow): EarnRow[] {
   for (const l of r.lines) {
     const bandLabel = DAY_TYPE_LABELS[l.dayType as DayType] ?? l.dayType;
     if (l.backPay) {
+      // A back-paid meeting/supervision/training goes to Xero's dedicated
+      // "Back Pay [Meetings]" rate; a back-paid regular shift goes to the
+      // "Missing Hours Weekday/Weekends" rate split by the original day.
+      const xeroRate = l.internal
+        ? "Back Pay [Meetings]"
+        : `Missing Hours ${isWeekendBand(l.dayType) ? "Weekends" : "Weekday"}`;
       back.push({
         key: `bp-${l.id}`,
-        main: `Back-pay - ${l.dateLabel}`,
-        sub: `${streamLabel(l.stream)} · Xero: Missing Hours ${
-          isWeekendBand(l.dayType) ? "Weekends" : "Weekday"
-        }`,
+        main: `Back-pay${l.internal ? " meeting" : ""} - ${l.dateLabel}`,
+        sub: `${streamLabel(l.stream)} · Xero: ${xeroRate}`,
         hours: l.hours,
         rate: l.rate,
         iso: l.startIso,
