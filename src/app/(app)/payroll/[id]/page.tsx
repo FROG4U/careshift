@@ -184,7 +184,7 @@ export default async function PayrollReportPage({
       )}
 
       {/* Summary */}
-      <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
+      <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-5">
         {([
           ["Total hours", `${totals.hours.toFixed(2)} h`, "schedule", "bg-[#eaf2ff] border-[#d4e5ff]"],
           ["Total mileage", `${totals.km.toFixed(1)} km`, "directions_car", "bg-[#e9f9f0] border-[#cceedd]"],
@@ -222,7 +222,7 @@ export default async function PayrollReportPage({
                 </div>
               </div>
               <div
-                className={`mt-1.5 font-display text-4xl font-extrabold tabular-nums leading-tight ${
+                className={`mt-1.5 font-display text-3xl font-extrabold tracking-tight tabular-nums leading-tight ${
                   dark ? "text-[#f0b429]" : "text-[var(--text-primary)]"
                 }`}
               >
