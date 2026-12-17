@@ -589,6 +589,20 @@ export default async function TimesheetsPage({
               const center = pt(s.client.lat, s.client.lng);
               const clockIn = pt(s.clockInLat, s.clockInLng);
               const clockOut = pt(s.clockOutLat, s.clockOutLng);
+              // Straight-line metres between two points, for judging whether a
+              // trip ended back at the client or somewhere else (e.g. a worker's
+              // own address), so paid travel can be checked as client-dedicated.
+              const metresBetween = (a: LatLng, b: LatLng): number => {
+                const R = 6371000;
+                const dLat = ((b.lat - a.lat) * Math.PI) / 180;
+                const dLng = ((b.lng - a.lng) * Math.PI) / 180;
+                const la1 = (a.lat * Math.PI) / 180;
+                const la2 = (b.lat * Math.PI) / 180;
+                const h =
+                  Math.sin(dLat / 2) ** 2 +
+                  Math.cos(la1) * Math.cos(la2) * Math.sin(dLng / 2) ** 2;
+                return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+              };
               const trips = s.transports.map((t) => {
                 let path = t.points.map((p) => ({ lat: p.lat, lng: p.lng }));
                 if (path.length === 0) {
@@ -754,11 +768,20 @@ export default async function TimesheetsPage({
                 clockIn,
                 clockOut,
                 trips,
-                transports: s.transports.map((t) => ({
-                  id: t.id,
-                  purpose: t.purpose,
-                  km: t.km,
-                })),
+                transports: s.transports.map((t) => {
+                  const endPt = pt(t.endLat, t.endLng);
+                  return {
+                    id: t.id,
+                    purpose: t.purpose,
+                    km: t.km,
+                    startLabel: t.startAt ? fmtTime(t.startAt) : null,
+                    endLabel: t.endAt ? fmtTime(t.endAt) : null,
+                    endAwayM:
+                      center && endPt
+                        ? Math.round(metresBetween(center, endPt))
+                        : null,
+                  };
+                }),
                 overrunMin,
                 holidayName,
                 outsideRosterMin,

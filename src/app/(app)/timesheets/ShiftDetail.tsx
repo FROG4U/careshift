@@ -126,7 +126,17 @@ export type ShiftDetailData = {
   clockIn: LatLng | null;
   clockOut: LatLng | null;
   trips: Trip[];
-  transports: { id: string; purpose: string | null; km: number }[];
+  transports: {
+    id: string;
+    purpose: string | null;
+    km: number;
+    /** When the trip began/ended (participant's local time), for the journey. */
+    startLabel?: string | null;
+    endLabel?: string | null;
+    /** Straight-line metres from the client's home to where the trip ended -
+     *  used to flag a drive that finished away from the client. */
+    endAwayM?: number | null;
+  }[];
   driving: {
     /** False when the GPS trail is too sparse to judge speed at all. */
     reliable: boolean;
@@ -407,8 +417,25 @@ export function ShiftDetail({ data }: { data: ShiftDetailData }) {
                                 {t.km.toFixed(1)} km
                               </span>
                             </div>
-                            <div className="text-xs text-[var(--text-secondary)]">
-                              Drove the participant
+                            <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--text-secondary)]">
+                              {(t.startLabel || t.endLabel) && (
+                                <span className="tabular-nums">
+                                  {t.startLabel ?? "?"}
+                                  {t.endLabel ? ` - ${t.endLabel}` : ""}
+                                </span>
+                              )}
+                              {typeof t.endAwayM === "number" &&
+                              t.endAwayM > Math.max(data.radiusM, 250) ? (
+                                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-1.5 py-0.5 font-medium text-amber-800">
+                                  ends{" "}
+                                  {t.endAwayM >= 1000
+                                    ? `${(t.endAwayM / 1000).toFixed(1)} km`
+                                    : `${t.endAwayM} m`}{" "}
+                                  from client
+                                </span>
+                              ) : (
+                                <span>Drove the participant</span>
+                              )}
                             </div>
                           </div>
                         </li>
